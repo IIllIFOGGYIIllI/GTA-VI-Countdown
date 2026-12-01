@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "reviewedAt": "2026-12-02",
-  "policy": "Story, activity, chapter and completion reveals must remain request-on-click and must not be cached by the service worker. Source facts are reviewed, paraphrased, and each page cites its external reference.",
+  "policy": "Reviewed walkthrough summaries. Detailed guides and completion targets are only loaded after deliberate visitor reveal. Strict Spoiler Lock blocks these requests. The website does not precache or persist this spoiler JSON.",
   "entries": {
     "unwanted-attention": {
       "title": "Unwanted Attention — Chapter 1 Mission Walkthrough",
@@ -396,6 +396,285 @@
       "source": {
         "label": "Just a Scratch — PowerPyx",
         "url": "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/"
+      }
+    },
+    "feng-shui": {
+      "title": "Feng Shui — Chapter 1 Mission Guide",
+      "warning": "Chapter 1 objectives and the location of the mission are revealed below.",
+      "items": [
+        "Finish Island Dreams and check for the follow-up message that directs you to Jason's house in Key Lento.",
+        "Meet Cal at the house and follow the interaction prompts to begin rearranging the room.",
+        "Move the television, coffee table, couch and chair as prompted; check the remaining objective text when an item is hard to select.",
+        "Sit down and interact with the in-game game systems when prompted. The sequence introduces Tenebrae Lux and Street Trash III.",
+        "Allow the mission to finish before leaving the house. Your next chapter objectives will appear in the mission list."
+      ],
+      "note": "This is a practical summary of the documented objectives, not dialogue or a scene transcript.",
+      "source": {
+        "label": "Feng Shui walkthrough — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/"
+      }
+    },
+    "coming-home": {
+      "title": "Coming Home — Chapter 1 Mission Guide",
+      "warning": "Specific Chapter 1 character developments, activities and locations are revealed.",
+      "items": [
+        "After completing Feng Shui, check your phone for Lucia's call about her release; wait for the next call rather than driving to the facility too early.",
+        "Optional preparation errands are available before collecting Lucia. If you want to experience them, complete them before the main objective.",
+        "Drive to Hamlet Correctional Facility when the objective becomes available, then use the indicated vehicle.",
+        "Follow the waypoint to the Rusty Anchor and interact with the bartender to order the required drinks.",
+        "Continue following the on-screen prompts for the social activities in the bar, including dancing and pool.",
+        "When the situation changes, follow the next objective rather than abandoning the area."
+      ],
+      "note": "The external source includes narrative scenes. Use the in-game prompt list to follow objectives without reading a full plot recap.",
+      "source": {
+        "label": "Coming Home walkthrough — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/"
+      }
+    },
+    "shirleys-rum": {
+      "title": "Get Shirley's Rum — Optional Chapter 1 Errand",
+      "warning": "This reveals a time-limited side mission, its location and what to do.",
+      "items": [
+        "After unlocking Pipework in Chapter 1, look for neighbour Shirley near Jason's Key Lento home.",
+        "Talk to Shirley and accept her request; the nearby Three Sheets Liquor store becomes marked.",
+        "Go to the store, focus on the clerk using the prompted interaction and ask for Shirley's rum.",
+        "Bring the rum back to Shirley to complete the task.",
+        "If you want Shirley's second optional errand, consider doing it before Tourist Trap begins; the Shirley tasks become unavailable beyond that point."
+      ],
+      "note": "The Shirley tasks are missable experiences, but they are not required for trophies or the 100% checklist.",
+      "source": {
+        "label": "Get Shirley's Rum walkthrough — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/"
+      }
+    },
+    "bigger-fish": {
+      "title": "Catch A Bigger Fish — Fishing Side Activity",
+      "warning": "Reveals the trigger, target fish and location for Cal's optional challenge.",
+      "items": [
+        "After Feng Shui, read Cal's message and look for the fishing marker at Gambit Bay.",
+        "Travel to the indicated water area in a boat and use the vehicle menu to lower the anchor.",
+        "Equip your fishing rod and choose a suitable small saltwater lure.",
+        "Cast, wait for a bite and work the fish using the rod and reeling prompts.",
+        "Catch a stoplight parrotfish that weighs more than 2 lb, then send the result to Cal using the indicated button."
+      ],
+      "note": "The task may become temporarily unavailable during story progression. The source indicates it can return later, so do not assume you permanently missed the trophy.",
+      "source": {
+        "label": "Catch A Bigger Fish guide — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/"
+      }
+    },
+    "completion-tracker": {
+      "title": "100% Completion — Detailed Category Tracker",
+      "kind": "tracker",
+      "warning": "This exposes game activities, collectible types and guide targets. It does not represent your official game-save completion percentage.",
+      "reviewedAt": "2026-12-02",
+      "groups": [
+        {
+          "id": "story",
+          "title": "Story & Tasks",
+          "description": "Missions, criminal activities and cumulative fencing totals.",
+          "items": [
+            {
+              "id": "story",
+              "label": "Main Story Completed",
+              "target": 1,
+              "note": "Finish the story once"
+            },
+            {
+              "id": "optional",
+              "label": "Optional Tasks",
+              "target": 100
+            },
+            {
+              "id": "gang",
+              "label": "Gang Operations",
+              "target": 39
+            },
+            {
+              "id": "bank",
+              "label": "Bank Jobs Fully Completed",
+              "target": 22
+            },
+            {
+              "id": "payday",
+              "label": "Payday Loan Jobs",
+              "target": 7
+            },
+            {
+              "id": "smash",
+              "label": "Smash 'n' Grabs",
+              "target": 34
+            },
+            {
+              "id": "stickups",
+              "label": "Stick Ups",
+              "target": 50
+            },
+            {
+              "id": "narcotics",
+              "label": "Narcotics Fenced",
+              "target": 100000,
+              "unit": "$"
+            },
+            {
+              "id": "jewellery",
+              "label": "Jewellery Fenced",
+              "target": 100000,
+              "unit": "$"
+            },
+            {
+              "id": "marked",
+              "label": "Marked Bills Fenced",
+              "target": 250000,
+              "unit": "$"
+            },
+            {
+              "id": "vaults",
+              "label": "Vaults Hit",
+              "target": 8
+            },
+            {
+              "id": "car-value",
+              "label": "Vehicles Fenced",
+              "target": 200000,
+              "unit": "$"
+            }
+          ]
+        },
+        {
+          "id": "exploration",
+          "title": "Exploration & Activities",
+          "description": "Collectible sets, driving, sports, challenges and skill-based activities.",
+          "items": [
+            {
+              "id": "kenton",
+              "label": "Kenton Sets",
+              "target": 5
+            },
+            {
+              "id": "cards",
+              "label": "Collectible Card Sets",
+              "target": 15
+            },
+            {
+              "id": "locations",
+              "label": "WAiNK Locations Scanned",
+              "target": 100
+            },
+            {
+              "id": "underwater",
+              "label": "Underwater Discoveries",
+              "target": 33
+            },
+            {
+              "id": "magazines",
+              "label": "Magazines, Books & Comics",
+              "target": 30
+            },
+            {
+              "id": "meditation",
+              "label": "Meditation Spots",
+              "target": 15
+            },
+            {
+              "id": "flamingos",
+              "label": "Cocaine Flamingos",
+              "target": 100
+            },
+            {
+              "id": "playlists",
+              "label": "Unique Playlists",
+              "target": 2
+            },
+            {
+              "id": "styles",
+              "label": "Discovered Styles",
+              "target": 70
+            },
+            {
+              "id": "races",
+              "label": "Unique Races Won",
+              "target": 30
+            },
+            {
+              "id": "race-golds",
+              "label": "Race Challenge Gold Medals",
+              "target": 10
+            },
+            {
+              "id": "range-golds",
+              "label": "Shooting Range Gold Medals",
+              "target": 42
+            },
+            {
+              "id": "arcade",
+              "label": "Video Games Played",
+              "target": 4
+            },
+            {
+              "id": "pool",
+              "label": "Pool Opponents Defeated",
+              "target": 5
+            },
+            {
+              "id": "minigolf",
+              "label": "Mini Golf Locations Played",
+              "target": 2
+            },
+            {
+              "id": "hoops",
+              "label": "Basketball Hoops",
+              "target": 90
+            },
+            {
+              "id": "drones",
+              "label": "Drone Time Trials",
+              "target": 42
+            },
+            {
+              "id": "stunts",
+              "label": "Stunts Completed",
+              "target": 300
+            },
+            {
+              "id": "challenges",
+              "label": "Challenges",
+              "target": 70
+            },
+            {
+              "id": "bret",
+              "label": "Bret's Target Decks",
+              "target": 15
+            }
+          ]
+        },
+        {
+          "id": "discovery",
+          "title": "Discovery",
+          "description": "Scan and study unique vehicles, weapons and animals.",
+          "items": [
+            {
+              "id": "vehicles",
+              "label": "Base Model Vehicles Scanned",
+              "target": 200
+            },
+            {
+              "id": "weapons",
+              "label": "Standard Issue Weapons Found",
+              "target": 50
+            },
+            {
+              "id": "animals",
+              "label": "Animal Types Studied",
+              "target": 100
+            }
+          ]
+        }
+      ],
+      "note": "Targets are transcribed as goals from the cited 18 November 2026 PowerPyx checklist. They may change with game patches. The completion count shown here is only how many categories you have entered at the published target—not Rockstar's official 100% or trophy status.",
+      "source": {
+        "label": "Detailed 100% checklist — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
       }
     }
   }
