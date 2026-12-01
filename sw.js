@@ -30,6 +30,7 @@ const CORE=[
   "./assets/site-pages.css?v=4.1.0",
   "./assets/story-journal.css?v=4.3.0",
   "./assets/guides.css?v=4.5.0",
+  "./assets/guides-tracker.js?v=4.5.0",
   "./assets/guides.js?v=4.5.1",
   "./assets/guides-tracker.js?v=4.5.0",
   "./assets/leonida-map.css?v=4.2.0",
