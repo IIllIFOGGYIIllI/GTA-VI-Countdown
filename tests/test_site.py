@@ -13,6 +13,11 @@ PAGE_SECTIONS={
     'player-hub.html':{'player-hub','player-checklist','player-resources'},
     'leonida-map.html':{'leonida-map'},
     'story-journal.html':{'story-intro','story-chapter-one','story-next'},
+    'guides.html':{'guides-intro','guides-policy','guide-directory'},
+    'guide-beginners.html':{'guide-beginners'},
+    'guide-money-police.html':{'guide-money-police'},
+    'guide-missions.html':{'guide-missions'},
+    'guide-completion.html':{'guide-completion','guide-completion-tips','guide-planner'},
     'launch-info.html':{'launch-hub','milestones'},
     'launch-kit.html':{'launch-kit'},
     'after-launch.html':{'after-launch','after-news','after-explore','after-checklist'},
@@ -28,6 +33,11 @@ MODULES={
     'player-hub.html':{'assets/player-hub.js'},
     'leonida-map.html':{'assets/leonida-map.js'},
     'story-journal.html':set(),
+    'guides.html':{'assets/guides.js'},
+    'guide-beginners.html':{'assets/guides.js'},
+    'guide-money-police.html':{'assets/guides.js'},
+    'guide-missions.html':{'assets/guides.js'},
+    'guide-completion.html':{'assets/guides.js'},
     'launch-info.html':{'assets/region-clock.js'},
     'launch-kit.html':{'assets/region-clock.js','assets/launch-week.js'},
     'after-launch.html':{'assets/region-clock.js','assets/after-launch.js'},
@@ -93,6 +103,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('href="./countdown-archive.html"',self.pages[f])
                 self.assertIn('href="./leonida-map.html"',self.pages[f])
                 self.assertIn('href="./story-journal.html"',self.pages[f])
+                self.assertIn('href="./guides.html"',self.pages[f])
                 self.assertIn('<link rel="canonical"',self.pages[f])
                 self.assertTrue(any('Vice City' in h or 'GTA VI' in h or 'Leonida' in h or 'Launch' in h or 'Official' in h or 'Countdown' in h
                                     for h in p.headings))
@@ -151,7 +162,7 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v5",sw)
+        self.assertIn("vice-city-hub-v6",sw)
     def test_pwa_and_multiroute_shortcuts(self):
         m=json.loads((ROOT/'manifest.webmanifest').read_text(encoding='utf-8'))
         urls={x['url'] for x in m['shortcuts']}
@@ -163,6 +174,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('./countdown-archive.html',urls)
         self.assertIn('./leonida-map.html',urls)
         self.assertIn('./story-journal.html',urls)
+        self.assertIn('./guides.html',urls)
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         for file in PAGE_SECTIONS:self.assertIn('./'+file,sw)
         for asset in ('assets/news.js','assets/media.js','assets/region-clock.js',
@@ -180,7 +192,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="after-news-grid"',html)
         self.assertIn('data-after-task="console"',html)
         self.assertIn('assets/after-launch.css?v=1.0.1',html)
-        self.assertIn('assets/hub-home.css?v=4.3.0',home)
+        self.assertIn('assets/hub-home.css?v=4.4.0',home)
         self.assertIn('vice:tick',js)
         self.assertIn('window.ViceCountdown',js)
         self.assertIn('vc-first-session-v1',js)
@@ -266,6 +278,38 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('data/official-guide.json',sw.split('];',1)[0])
         self.assertNotIn('data/screenshots.json',sw.split('];',1)[0])
 
+    def test_guides_standalone_and_spoiler_data_not_precached(self):
+        sw=(ROOT/'sw.js').read_text(encoding='utf-8')
+        source=(ROOT/'assets/guides.js').read_text(encoding='utf-8')
+        data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['schema'],1)
+        self.assertEqual(len(data['entries']),4)
+        self.assertIn('unwanted-attention',data['entries'])
+        self.assertIn('chapter-one-warning',data['entries'])
+        self.assertIn('completion-details',data['entries'])
+        self.assertIn('vice-launch-preferences-v1', (ROOT/'assets/site-pages.js').read_text(encoding='utf-8'))
+        self.assertIn('vc-strict-spoilers',source)
+        self.assertIn('data-guide-reveal',source)
+        self.assertIn("cache:'no-store'",source)
+        self.assertIn('guides-spoilers.json',sw)
+        self.assertNotIn('guides-spoilers.json',sw.split('];',1)[0])
+        self.assertIn("url.pathname.endsWith('/data/guides-spoilers.json')",sw)
+        self.assertIn('id="guide-directory"',self.pages['guides.html'])
+        self.assertIn('id="guides-search"',self.pages['guides.html'])
+        self.assertIn('data-guide-reveal="unwanted-attention"',self.pages['guide-missions.html'])
+        self.assertIn('data-guide-reveal="chapter-one-warning"',self.pages['guide-missions.html'])
+        self.assertIn('data-guide-reveal="late-money"',self.pages['guide-money-police.html'])
+        self.assertIn('data-guide-reveal="completion-details"',self.pages['guide-completion.html'])
+        for file in ('guides.html','guide-beginners.html','guide-money-police.html',
+                     'guide-missions.html','guide-completion.html'):
+            self.assertIn('assets/guides.js?v=4.4.0',self.pages[file])
+            self.assertIn('assets/guides.css?v=4.4.0',self.pages[file])
+            self.assertIn('href="./guides.html"',self.pages[file])
+            self.assertNotIn('The Story Shield',self.pages[file])
+        self.assertIn('id="guide-planner"',self.pages['guide-completion.html'])
+        self.assertNotIn('impound lot in Hamlet',self.pages['guide-missions.html'].lower())
+        self.assertIn('href="./guides.html#guide-directory"',self.pages['index.html'])
+
     def test_classic_vice_city_history_and_spoiler_reveal(self):
         page=self.pages['vice-city-history.html']
         self.assertIn('The History Of',page)
@@ -306,7 +350,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v5',worker)
+        self.assertIn('vice-city-hub-v6',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
         self.assertIn('vice-city-history.js?v=3.4.3',worker)
         # The historical images can be fetched normally, but optional GTA VI
@@ -384,7 +428,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('GrandFireworks',cinema)
         self.assertIn('assets/cinematic-launch.js?v=3.7.0',home)
         for page in self.pages.values():
-            self.assertIn('assets/site-pages.js?v=4.3.0',page)
+            self.assertIn('assets/site-pages.js?v=4.4.0',page)
 
     def test_obs_browser_scene_isolation_and_release_contract(self):
         scenes=('starting','countdown','ending')
