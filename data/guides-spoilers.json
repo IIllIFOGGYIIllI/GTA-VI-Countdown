@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reviewedAt": "2026-12-02",
-  "policy": "Manual review. Story detail is not pre-cached, rendered or fetched until a visitor intentionally reveals the matching guide entry. All external sources may include further spoilers.",
+  "policy": "Story, activity, chapter and completion reveals must remain request-on-click and must not be cached by the service worker. Source facts are reviewed, paraphrased, and each page cites its external reference.",
   "entries": {
     "unwanted-attention": {
       "title": "Unwanted Attention — Chapter 1 Mission Walkthrough",
@@ -66,6 +66,297 @@
         "label": "100% Completion checklist — PowerPyx",
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
       }
+    },
+    "completion-master-tracker": {
+      "title": "35-Requirement Completion Tracker",
+      "warning": "This section reveals named late-game requirements, activities and quantities. It is a manually maintained companion, not a live game-save synchronisation.",
+      "note": "Based on PowerPyx's post-launch 35-requirement checklist. Requirements and amounts may change with patches; confirm against Progress > Stats > 100% Completion.",
+      "source": {
+        "label": "PowerPyx — Complete 100% checklist",
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+      },
+      "requirements": [
+        {
+          "id": "r01",
+          "category": "story",
+          "label": "Main story finished",
+          "target": 1,
+          "hint": "Flag this after the final story mission.",
+          "unit": "checkbox"
+        },
+        {
+          "id": "r02",
+          "category": "story",
+          "label": "Optional assignments",
+          "target": 100,
+          "hint": "Purple markers, side jobs and qualifying activities contribute.",
+          "unit": "count"
+        },
+        {
+          "id": "r03",
+          "category": "story",
+          "label": "Gang operations cleared",
+          "target": 39,
+          "hint": "Loot each operation's key valuables to record a clear.",
+          "unit": "count"
+        },
+        {
+          "id": "r04",
+          "category": "story",
+          "label": "Bank robberies completed",
+          "target": 22,
+          "hint": "Complete the full bank-job objectives.",
+          "unit": "count"
+        },
+        {
+          "id": "r05",
+          "category": "story",
+          "label": "Payday-loan jobs completed",
+          "target": 7,
+          "hint": "Finish all of the tracked payday-loan jobs.",
+          "unit": "count"
+        },
+        {
+          "id": "r06",
+          "category": "story",
+          "label": "Smash-and-grab jobs",
+          "target": 34,
+          "hint": "Complete any 34 of the available 35.",
+          "unit": "count"
+        },
+        {
+          "id": "r07",
+          "category": "story",
+          "label": "Store stick-ups",
+          "target": 50,
+          "hint": "Record 50 distinct completed stick-ups.",
+          "unit": "count"
+        },
+        {
+          "id": "r08",
+          "category": "story",
+          "label": "Narcotics sold to fences",
+          "target": 100000,
+          "hint": "Cumulative sale value in dollars.",
+          "unit": "currency"
+        },
+        {
+          "id": "r09",
+          "category": "story",
+          "label": "Jewellery sold to fences",
+          "target": 100000,
+          "hint": "Cumulative sale value in dollars.",
+          "unit": "currency"
+        },
+        {
+          "id": "r10",
+          "category": "story",
+          "label": "Marked bills sold to fences",
+          "target": 250000,
+          "hint": "Cumulative sale value in dollars.",
+          "unit": "currency"
+        },
+        {
+          "id": "r11",
+          "category": "story",
+          "label": "Vault jobs",
+          "target": 8,
+          "hint": "Complete the vault objectives.",
+          "unit": "count"
+        },
+        {
+          "id": "r12",
+          "category": "story",
+          "label": "Vehicles sold to fences",
+          "target": 200000,
+          "hint": "Cumulative sale value in dollars.",
+          "unit": "currency"
+        },
+        {
+          "id": "r13",
+          "category": "explore",
+          "label": "Kenton treasure sets",
+          "target": 5,
+          "hint": "Five of the seven available sets are enough.",
+          "unit": "count"
+        },
+        {
+          "id": "r14",
+          "category": "explore",
+          "label": "Collectible card sets",
+          "target": 15,
+          "hint": "Choose any 15 of the 18 full sets.",
+          "unit": "count"
+        },
+        {
+          "id": "r15",
+          "category": "explore",
+          "label": "WAiNK landmarks and locations",
+          "target": 100,
+          "hint": "Look for a scan prompt while exploring on foot.",
+          "unit": "count"
+        },
+        {
+          "id": "r16",
+          "category": "explore",
+          "label": "Underwater discoveries",
+          "target": 33,
+          "hint": "All 33 are required for this target.",
+          "unit": "count"
+        },
+        {
+          "id": "r17",
+          "category": "explore",
+          "label": "Magazines, books and comics",
+          "target": 30,
+          "hint": "Collect any 30 from the available 34.",
+          "unit": "count"
+        },
+        {
+          "id": "r18",
+          "category": "explore",
+          "label": "Meditation sessions",
+          "target": 15,
+          "hint": "Both protagonists can sometimes contribute separately.",
+          "unit": "count"
+        },
+        {
+          "id": "r19",
+          "category": "explore",
+          "label": "Cocaine flamingos",
+          "target": 100,
+          "hint": "Find the qualifying figures; a guide can help distinguish them from decoration.",
+          "unit": "count"
+        },
+        {
+          "id": "r20",
+          "category": "explore",
+          "label": "Unique playlists",
+          "target": 2,
+          "hint": "Scan the relevant music posters.",
+          "unit": "count"
+        },
+        {
+          "id": "r21",
+          "category": "explore",
+          "label": "Personal styles discovered",
+          "target": 70,
+          "hint": "Styles span different items, including watches and tattoos.",
+          "unit": "count"
+        },
+        {
+          "id": "r22",
+          "category": "explore",
+          "label": "Unique race victories",
+          "target": 30,
+          "hint": "You can choose 30 from the available race pool.",
+          "unit": "count"
+        },
+        {
+          "id": "r23",
+          "category": "explore",
+          "label": "Race challenge gold medals",
+          "target": 10,
+          "hint": "Ten gold ratings across different challenges.",
+          "unit": "count"
+        },
+        {
+          "id": "r24",
+          "category": "explore",
+          "label": "Shooting-range gold medals",
+          "target": 42,
+          "hint": "All target gold medals in the shooting-range requirements.",
+          "unit": "count"
+        },
+        {
+          "id": "r25",
+          "category": "explore",
+          "label": "Video games tried",
+          "target": 4,
+          "hint": "Launch each of the four tracked games.",
+          "unit": "count"
+        },
+        {
+          "id": "r26",
+          "category": "explore",
+          "label": "Pool opponents beaten",
+          "target": 5,
+          "hint": "Win against five distinct opponents.",
+          "unit": "count"
+        },
+        {
+          "id": "r27",
+          "category": "explore",
+          "label": "Mini-golf venues played",
+          "target": 2,
+          "hint": "Visit and play at two of three venues.",
+          "unit": "count"
+        },
+        {
+          "id": "r28",
+          "category": "explore",
+          "label": "Basketball hoops scored",
+          "target": 90,
+          "hint": "Make shots at distinct hoops, not one repeatedly.",
+          "unit": "count"
+        },
+        {
+          "id": "r29",
+          "category": "explore",
+          "label": "Drone time trials",
+          "target": 42,
+          "hint": "Finish the required trials across their venues.",
+          "unit": "count"
+        },
+        {
+          "id": "r30",
+          "category": "explore",
+          "label": "Stunts performed",
+          "target": 300,
+          "hint": "Any 300 of 397 across jump, bridge, flight and base-jump types.",
+          "unit": "count"
+        },
+        {
+          "id": "r31",
+          "category": "explore",
+          "label": "General challenges",
+          "target": 70,
+          "hint": "Complete any 70 of the available 80.",
+          "unit": "count"
+        },
+        {
+          "id": "r32",
+          "category": "explore",
+          "label": "Bret target decks",
+          "target": 15,
+          "hint": "Finish each deck in the relevant activity.",
+          "unit": "count"
+        },
+        {
+          "id": "r33",
+          "category": "discovery",
+          "label": "Vehicle models scanned",
+          "target": 200,
+          "hint": "Scan different base models with WAiNK; revisit boats and aircraft.",
+          "unit": "count"
+        },
+        {
+          "id": "r34",
+          "category": "discovery",
+          "label": "Standard-issue weapons found",
+          "target": 50,
+          "hint": "Discover 50 different qualifying weapons.",
+          "unit": "count"
+        },
+        {
+          "id": "r35",
+          "category": "discovery",
+          "label": "Animal species studied",
+          "target": 100,
+          "hint": "Study with binoculars or other permitted methods; hunting usually isn't needed.",
+          "unit": "count"
+        }
+      ]
     }
   }
 }
