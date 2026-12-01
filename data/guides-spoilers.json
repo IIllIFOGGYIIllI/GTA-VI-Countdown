@@ -7,18 +7,19 @@
       "title": "Unwanted Attention — Chapter 1 Mission Walkthrough",
       "warning": "Reveals a target car, locations, police mechanics and a cash reward.",
       "items": [
-        "Preparation: start as Jason after Gone Fishing. Cal's marker is on the beach in northern Key Lento. Keep the mission vehicle intact for the drive to Hamlet.",
-        "Reach the impound. Climb the outer fence, then cross the containers to enter the rear area while keeping an eye on patrolling guards.",
-        "Identify the red Imponte Phoenix at the back of the impound, attached to a tow vehicle. Detach it using the towing vehicle's interaction before entering the Phoenix.",
-        "Drive toward the gate and wait for it to open. Police attention during the exit is expected; concentrate on getting clear rather than trying to finish unnoticed.",
-        "Leave the flashing search zone on the minimap. Use several turns to break sightlines, then a longer route to gain distance; avoid wrecking the Phoenix.",
-        "Once clear, follow the new marker to Pay 'n' Spray and respray the car to lower its recognition.",
-        "Deliver the Phoenix to Brian's garage. Go into the back room and collect the $150 mission payment.",
-        "Follow the remaining appearance prompts—adjust accessories and purchase clothing—so that the game can demonstrate how disguises affect recognition."
+        "Start with Cal near Key Lento, then follow the mission route to the impound in Hamlet. Cal adds the police radio scanner to your phone on the way.",
+        "Before entering, make sure your escape vehicle has enough room to leave. Climb into the impound via the available fence and container route.",
+        "Locate the red Imponte Phoenix near the back of the lot, attached to a tow vehicle. Scanning vehicles with WAiNK can help confirm the target.",
+        "Use the towing vehicle interaction to release the Phoenix. Be careful around guards: alerting them can bring an additional police response.",
+        "Get into the Phoenix and leave the impound. Once police are pursuing you, concentrate on creating distance and breaking line of sight.",
+        "Stay out of the search area until the active chase ends. Watch your vehicle recognition and do not double back through waiting patrols.",
+        "Drive to the marked Pay ’n’ Spray in Hamlet and respray the Phoenix to reduce its recognised appearance.",
+        "Take the car to Brian's marked garage and finish the handover; PowerPyx lists a $150 drop-off reward.",
+        "Follow the final prompts about changing accessories and acquiring an outfit to lower how recognisable Jason is after the mission."
       ],
-      "note": "If the impound gate seems stuck, approach it in the target car and give it time to open. If the police catch up, prioritize distance and maintaining a usable vehicle rather than stopping to fight. The reward also includes a police radio scanner.",
+      "note": "If the target car will not move, check whether it is still attached to the tow vehicle. If heat does not clear, focus on losing active pursuit before visiting Pay 'n' Spray. Objective order follows the post-launch PowerPyx walkthrough; exact interaction prompts may differ by platform.",
       "source": {
-        "label": "Unwanted Attention — PowerPyx",
+        "label": "PowerPyx — Unwanted Attention mission objectives",
         "url": "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/"
       }
     },
@@ -26,15 +27,16 @@
       "title": "Chapter 1 — Recalibration: Point of No Return",
       "warning": "Explicit Chapter 1 transition spoilers, including the mission name and a change of home.",
       "items": [
-        "Before starting Recalibration (Talk to Lucia), create a separate manual save and keep it untouched.",
-        "Finish any Chapter 1-exclusive optional errands you want to experience before proceeding.",
-        "The mission starts a linked sequence that restricts ordinary free-roam until Chapter 2.",
-        "Guides report that your original Key Lento home becomes permanently unavailable after this transition; plan your saved game accordingly.",
-        "If you want to replay the chapter's earlier locations and activities later, use that manual save rather than relying on mission replay."
+        "PowerPyx identifies Recalibration (Talk to Lucia) as the late Chapter 1 transition that leads into a continuous series of missions and restricts free-roam before Chapter 2.",
+        "Create a dedicated manual save around this transition, preferably before entering the mission. Keep an earlier Chapter 1 save in another slot if you want to revisit side content.",
+        "Finish personal errands you care about in Key Lento before proceeding. The chapter's original home becomes unavailable later in the story.",
+        "Do not rely on the autosave to recover access to old chapter locations and events. Loading an earlier manual slot can replace the current autosave.",
+        "PowerPyx reports that pocket cash is lost during the transition and separately recommends using Family Savings; this is a consequential financial choice because the same source also says deposited savings cannot be withdrawn later.",
+        "Continue when you are ready for a longer, connected mission sequence. The story does not require you to complete every optional Chapter 1 errand first."
       ],
-      "note": "The official 100% checklist does not require every Chapter 1 side errand; the warning is about preserving your own experience, not forcing completion.",
+      "note": "This reveal includes concrete Chapter 1 progression consequences and financial warnings, not a detailed story synopsis. Keep any earlier save before taking action.",
       "source": {
-        "label": "Chapter 1 Recalibration walkthrough — PowerPyx",
+        "label": "PowerPyx — Recalibration walkthrough and point-of-no-return warning",
         "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
       }
     },
