@@ -464,6 +464,211 @@
         "label": "Catch A Bigger Fish guide — PowerPyx",
         "url": "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/"
       }
+    },
+    "chapter-2-milestones": {
+      "title": "Chapter 2 — Selected Mission Milestones",
+      "warning": "Chapter 2 mission names, optional questlines and chapter transition details.",
+      "items": [
+        "Opening story: What’s in the Bag?, Take Care of Jason, Overnight Charges, and Just Moved In.",
+        "Early progression: Girl’s Trip, Moses, New Look, How Do I Look?, Painkiller Supplier and Ambulance Chaser.",
+        "Mid-chapter: Behind on Payments, Slam Dunk, Daily Driver, Breakfast Run and Coffee Break.",
+        "Optional opportunities include the McKittrick Farm and Kyle errands, Billy’s Mud Club jobs, and Bret’s Veteran Hunted quest (Jason only).",
+        "Later progression: Prepare for Vice City, Afternoon Delight and Checking Out, leading into the next chapter."
+      ],
+      "note": "Selected milestones, not an exhaustive mission index. The walkthrough source lists optional tasks and may present missions in a different order.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-2-preparation": {
+      "title": "Chapter 2 — Optional Activities And Safe Preparation",
+      "warning": "Names of optional quest givers and unlocks that become available in this chapter.",
+      "items": [
+        "Consider starting Kyle’s McKittrick Farm errands and following up when the next message arrives.",
+        "After Coffee Break, Jason can receive Bret Vogel’s Veteran Hunted introduction, which starts a longer challenge chain.",
+        "Billy’s optional Mud Club and robbery missions provide alternative activities; some story transitions temporarily affect availability.",
+        "Before Checking Out, preserve a manual save and check whether any time-sensitive icons are still on your map."
+      ],
+      "note": "Optional mission availability can change with in-game time. The 100% checklist does not require every optional mission.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-3-milestones": {
+      "title": "Chapter 3 — Selected Mission Milestones",
+      "warning": "Chapter 3 mission names and details of a major heist chain.",
+      "items": [
+        "Opening sequence: Welcome to Vice City, Dealer’s Choice, Dubious Provenance and Mami Knows Best.",
+        "Interleaved activity: Here, Kitty Kitty, Boobie Time, Car Service, First Impressions and Crosstown Traffic.",
+        "Heist preparations include Sinfrontera National Bank, Security Expert, Heist Planning, Safe Word and Hidden Charges.",
+        "Further work includes The Missing Link, Cooties, Bricked Up and South Leonida Real Estate.",
+        "The chapter’s major heist culmination is The Cartel Heist."
+      ],
+      "note": "Not every listed event is compulsory or available to both playable characters. Follow the in-game mission prompt and source for exact prerequisites.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-3-preparation": {
+      "title": "Chapter 3 — Choices And Time-Sensitive Side Content",
+      "warning": "Names of specific Chapter 3 optional strands, payments and decisions.",
+      "items": [
+        "Dealer’s Choice includes a product-quality decision that can affect the payout.",
+        "Dubious Provenance contains a trust decision; guide sources report it can affect later follow-up missions.",
+        "Yago’s street-racing strand includes Race Against Yago, identified as time-sensitive and missable.",
+        "Several marked missions are character-specific: pay attention to Jason-only and Lucia-only tags.",
+        "Before beginning the Cartel Heist preparation finale, save and check open optional map icons."
+      ],
+      "note": "Some choice consequences are community-documented, not officially enumerated by Rockstar.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-4-milestones": {
+      "title": "Chapter 4 — Selected Mission Milestones",
+      "warning": "Chapter 4 story titles, important operations and late-chapter developments.",
+      "items": [
+        "Early stages include Ocean Beach, Another Life, Company Cars, Lawyer Up, Heavy Lifting and Party Hard.",
+        "Story missions include Child’s Play and Headliners, with several preparation objectives in between.",
+        "A major chain is labelled VCIA Takedown, including its own preliminary work and final operation.",
+        "Late progression includes Tie Up Loose Ends, Sunset and Starting From Zero.",
+        "Some missions are character-specific. You may have to switch between Jason and Lucia to continue the relevant thread."
+      ],
+      "note": "Selected milestones are intended as navigation help, not a full tactical walkthrough.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-4-preparation": {
+      "title": "Chapter 4 — Protecting Optional Content",
+      "warning": "Specific optional missions and how their availability may change.",
+      "items": [
+        "The optional mission This Is a Free Call From… is marked as time-sensitive and Lucia-only in the walkthrough index.",
+        "Some optional side stories, such as Eddie Acosta’s party, appear during this chapter.",
+        "Keep a manual save before large multi-mission operations and track both protagonists’ pending objectives.",
+        "When the map appears quiet, check phone messages and pending missions rather than assuming a mission is blocked."
+      ],
+      "note": "Time-sensitive optional content is not generally required for trophies or 100% completion.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-5-milestones": {
+      "title": "Chapter 5 — The Final Mission Sequence",
+      "warning": "Final-chapter mission names, progression and finale preparation.",
+      "items": [
+        "The chapter’s listed milestones include Bird in the Hand, Taking Liberties, Doggie Bag and VC Baby.",
+        "Later progression includes Operation Savage Glory, Honest Abe, Unfinished Business and Pay Abe’s Fee.",
+        "Protective Custody introduces a major decision point before The End of the Road.",
+        "The End of the Road leads into the game’s ending outcomes, which depend on selected choices and prior progression.",
+        "Preserve a dedicated pre-finale manual save if you want to compare paths; no traditional mission replay is documented."
+      ],
+      "note": "The source lists all major milestones, but detailed branch consequences are kept under a separate final-ending reveal.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "chapter-5-preparation": {
+      "title": "Chapter 5 — Before A Major Decision",
+      "warning": "The names of final objectives and key progression systems affecting endings.",
+      "items": [
+        "Create a manual save before Protective Custody. Do not overwrite it until you are happy with the outcome.",
+        "Check your relationship and criminal-profile status and your BuckMe savings if you want to understand how earlier play may affect the finale.",
+        "Prepare resources and finish any optional tasks you care about before selecting a finale prompt.",
+        "The choice may result in a different epilogue. We do not describe any ending here; use the separate high-spoiler ending guide only if you want those details."
+      ],
+      "note": "The factors are described in post-launch community guides; avoid treating any single ‘best ending’ claim as Rockstar’s canon.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      }
+    },
+    "choices-payouts": {
+      "title": "Choices — Immediate Payouts And Follow-Ups",
+      "warning": "Names of early decisions that can alter earnings or side missions.",
+      "items": [
+        "In Buck Me, telling Lucia about Jason’s savings is reported to improve their relationship.",
+        "In Hey Arnold!, either resolution leads to the same immediate cash reward, according to the choice guide.",
+        "During Dealer’s Choice, the ‘pure’ product option is reported to pay more than the cut version.",
+        "Dubious Provenance includes a trust decision; the source reports that some responses can close later follow-up events.",
+        "Some decisions affect only the current scene rather than a permanent story branch."
+      ],
+      "note": "These are third-party reported effects. Use a manual save to compare decisions; the game has no standard mission replay.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://openleonida.com/guides/gta-vi-choices-consequences/"
+      }
+    },
+    "choices-finale": {
+      "title": "Finale — Consequences And Planning",
+      "warning": "Major spoilers for the last chapters and the final decision systems.",
+      "items": [
+        "According to post-launch guides, the late story asks you to choose among consequential outcomes rather than a single automatic finale.",
+        "Relationship status, criminal profiles and accumulated savings may contribute to the result of some endings.",
+        "Some branches lead to prison or character deaths; others allow later reunions or different family scenes.",
+        "Use a separate save before Protective Custody and again before The End of the Road when the game allows one.",
+        "The endings are not universally ranked, and an outcome that feels best depends on which story you want."
+      ],
+      "note": "This is an orientation, not an exhaustive endings matrix. For specific final prompts, use the separate explicit bridge breakdown.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings-end-of-the-road-swim-for-it-no-surrender/"
+      }
+    },
+    "choices-bridge": {
+      "title": "The End Of The Road — Bridge Outcomes",
+      "warning": "Extremely high spoilers: named final choices and what happens to Jason and Lucia.",
+      "items": [
+        "At one possible bridge confrontation, the key initial prompt is ‘Swim for it’ or ‘No Surrender’.",
+        "Choosing ‘No Surrender’ leads to a violent escape attempt in which both protagonists die, according to PC Gamer.",
+        "Choosing ‘Swim for it’ creates a timed second interaction: Lucia may be prompted to ‘Exit’ the vehicle.",
+        "If you choose Swim for it and complete the Exit interaction, Jason is arrested and Lucia remains free; their later reunion depends on other progress.",
+        "If you choose Swim for it but do not complete Exit, the protagonists can both be killed.",
+        "PC Gamer reports that with a particular $2 million BuckMe savings setup before Protective Custody, the swimming path can instead lead to Jason’s release and a family reunion."
+      ],
+      "note": "This describes one set of ending locations and does not cover every possible finale. Spoiler source contains screenshots and detailed epilogue content.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings-end-of-the-road-swim-for-it-no-surrender/"
+      }
+    },
+    "trophy-story-examples": {
+      "title": "Trophies — Story-Related Examples",
+      "warning": "Specific story trophy names and the missions that unlock them.",
+      "items": [
+        "Just Like Paradise is tied to Gone Fishing, while Paradise Lost is tied to completing the first chapter.",
+        "Trust unlocks after Breakfast Run; Break the Bank is linked to The Cartel Heist.",
+        "Family Matters is tied to Child’s Play; Hi-Jacked is linked to the VCIA Takedown.",
+        "Snow Storm relates to Operation Savage Glory; A Long Road requires the 100% checklist.",
+        "Several other trophies involve side stories and activities rather than the main mission route."
+      ],
+      "note": "A selection of guide examples, not the complete 55-trophy list. Refer to PowerPyx for every trophy.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"
+      }
+    },
+    "trophy-finale": {
+      "title": "Final-Story Trophy Warning",
+      "warning": "Named late-story trophies and their unlock conditions.",
+      "items": [
+        "The main story contains automatic chapter-related trophies; completing the story provides several without special challenges.",
+        "The trophy You Gotta Know When to Get Off is listed as a story-related gold trophy in the PowerPyx roadmap.",
+        "Finishing the story is required for the 100% tracker to become visible in the Progress menu.",
+        "PowerPyx reports no missable trophies, but you can preserve manual saves to revisit alternate story material for enjoyment."
+      ],
+      "note": "If you wish to avoid final-act names and events, keep the reveal closed.",
+      "source": {
+        "label": "View Detailed Source (May Contain More Spoilers)",
+        "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"
+      }
     }
   }
 }
