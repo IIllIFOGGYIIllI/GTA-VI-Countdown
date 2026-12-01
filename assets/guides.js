@@ -97,4 +97,50 @@ const saveProgress=()=>{
 for(const input of progress){input.checked=saved.includes(input.dataset.guideCheck);input.addEventListener('change',saveProgress);}
 $('guide-reset')?.addEventListener('click',()=>{for(const input of progress)input.checked=false;try{localStorage.removeItem(key);}catch{}renderProgress();});
 if(progress.length)renderProgress();
+/* Manual numeric 100% targets. Never claims to read console game-save data. */
+const targetInputs=[...document.querySelectorAll('input[data-guide-target]')];
+const targetStatus=$('guide-target-status');
+const targetKey='vc-guide-targets-v1';
+let targetSaved={};
+try{
+ const parsed=JSON.parse(localStorage.getItem(targetKey)||'{}');
+ if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))targetSaved=parsed;
+}catch{}
+const normalise=(input,value)=>{
+ const goal=Number(input.dataset.goal);
+ const n=Number(value);
+ return Number.isFinite(n)?Math.min(goal,Math.max(0,Math.floor(n))):0;
+};
+const renderTargets=()=>{
+ let done=0;
+ for(const input of targetInputs){
+  const goal=Number(input.dataset.goal),count=normalise(input,input.value);
+  const bar=input.closest('.guide-target')?.querySelector('progress');
+  if(bar)bar.value=count;
+  input.setAttribute('aria-valuetext',count+' of '+goal);
+  if(count===goal)done++;
+ }
+ if(targetStatus)targetStatus.textContent=done+' of '+targetInputs.length+' goals reached · saved on this device only';
+};
+if(targetInputs.length){
+ for(const input of targetInputs){
+  input.value=String(normalise(input,targetSaved[input.dataset.guideTarget]??0));
+  input.addEventListener('input',()=>{
+   const values={};
+   for(const field of targetInputs)values[field.dataset.guideTarget]=normalise(field,field.value);
+   try{localStorage.setItem(targetKey,JSON.stringify(values));}
+   catch{if(targetStatus)targetStatus.textContent='Browser storage unavailable; progress may not persist';}
+   renderTargets();
+  });
+  input.addEventListener('change',()=>{
+   input.value=String(normalise(input,input.value));renderTargets();
+  });
+ }
+ $('guide-target-reset')?.addEventListener('click',()=>{
+  for(const input of targetInputs)input.value='0';
+  try{localStorage.removeItem(targetKey);}catch{}
+  renderTargets();
+ });
+ renderTargets();
+}
 })();
