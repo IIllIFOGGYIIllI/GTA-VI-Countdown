@@ -1,0 +1,99 @@
+/* Vice City Hub Guides v4.4: explicit, nonpersistent spoiler reveals and local completion tracker. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const locked=()=>document.documentElement.classList.contains('vc-strict-spoilers');
+const notice=$('guides-spoiler-status');
+const revealControls=[...document.querySelectorAll('[data-guide-reveal]')];
+let revealPromise=null;
+const getSpoilers=()=>{
+ if(!revealPromise)revealPromise=fetch('./data/guides-spoilers.json?v=4.4.0',{cache:'no-store'})
+  .then(r=>{if(!r.ok)throw Error('Spoiler guide unavailable');return r.json();})
+  .then(data=>{if(!data||data.schema!==1||!data.entries)throw Error('Invalid guide data');return data.entries;})
+  .catch(err=>{revealPromise=null;throw err;});
+ return revealPromise;
+};
+function conceal(button){
+ const panel=$(button.getAttribute('aria-controls'));
+ if(!panel)return;
+ panel.hidden=true;panel.replaceChildren();button.setAttribute('aria-expanded','false');
+ button.textContent=button.dataset.defaultLabel||'Reveal Spoilers';
+}
+const warning=(text)=>{
+ if(notice){notice.textContent=text;notice.hidden=false;}
+};
+function renderEntry(panel,entry){
+ const title=document.createElement('h3');title.textContent=entry.title;
+ const alert=document.createElement('p');alert.className='guide-reveal-warning';alert.textContent=entry.warning;
+ const list=document.createElement('ol');list.className='guide-steps';
+ for(const value of entry.items||[]){const li=document.createElement('li');li.textContent=value;list.append(li);}
+ const note=document.createElement('p');note.className='guide-source-note';note.textContent=entry.note||'';
+ const link=document.createElement('a');link.textContent=entry.source.label+' ↗';link.href=entry.source.url;
+ link.target='_blank';link.rel='noopener noreferrer';link.className='guide-source';
+ panel.replaceChildren(title,alert,list,note,link);
+}
+for(const button of revealControls){
+ button.dataset.defaultLabel=button.textContent.trim();
+ button.setAttribute('aria-expanded','false');
+ button.addEventListener('click',async()=>{
+  const panel=$(button.getAttribute('aria-controls'));
+  if(!panel)return;
+  if(locked()){revealControls.forEach(conceal);warning('Strict Spoiler Lock is enabled. Change it in The App to reveal walkthrough details.');return;}
+  if(button.getAttribute('aria-expanded')==='true'){conceal(button);return;}
+  button.disabled=true;button.textContent='Loading Selected Guide…';
+  try{
+   const entries=await getSpoilers();
+   if(locked()){conceal(button);warning('Strict Spoiler Lock is enabled.');return;}
+   const entry=entries[button.dataset.guideReveal];
+   if(!entry)throw Error('Entry not found');
+   renderEntry(panel,entry);
+   panel.hidden=false;button.setAttribute('aria-expanded','true');
+   button.textContent='Hide Spoilers';
+   if(notice)notice.hidden=true;
+  }catch{conceal(button);warning('This walkthrough could not load. The spoiler-free guidance is still available.');}
+  finally{button.disabled=false;}
+ });
+}
+const onPreferences=()=>{
+ if(locked()){
+  for(const button of revealControls)conceal(button);
+  if(notice&&revealControls.length)warning('Strict Spoiler Lock is active. Walkthrough reveals are disabled.');
+ }else if(notice){notice.hidden=true;notice.textContent='';}
+};
+document.addEventListener('vice:preferences',onPreferences);
+window.addEventListener('pageshow',onPreferences);
+onPreferences();
+/* Guides directory filter remains on its own page; it never fetches story data. */
+const search=$('guides-search');
+const category=$('guides-category');
+const cards=[...document.querySelectorAll('.guide-directory-card')];
+const directoryStatus=$('guide-directory-status');
+const filter=()=>{
+ const query=(search?.value||'').trim().toLocaleLowerCase();
+ const chosen=category?.value||'all';
+ let count=0;
+ for(const card of cards){
+  const match=(!query||card.textContent.toLocaleLowerCase().includes(query))&&(chosen==='all'||card.dataset.guideCategory===chosen);
+  card.hidden=!match;if(match)count++;
+ }
+ if(directoryStatus)directoryStatus.textContent=count+' guide'+(count===1?'':'s')+' available';
+};
+search?.addEventListener('input',filter);
+category?.addEventListener('change',filter);
+if(cards.length)filter();
+/* This is a manual planning checklist, not actual Rockstar save-game data. */
+const progress=[...document.querySelectorAll('input[data-guide-check]')];
+const progressLabel=$('guide-progress');
+const key='vc-guide-planner-v1';
+let saved=[];
+try{const s=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(s))saved=s.filter(x=>typeof x==='string');}catch{}
+const renderProgress=()=>{if(progressLabel)progressLabel.textContent=progress.filter(x=>x.checked).length+' / '+progress.length+' Planned Tasks';};
+const saveProgress=()=>{
+ try{localStorage.setItem(key,JSON.stringify(progress.filter(x=>x.checked).map(x=>x.dataset.guideCheck)));}
+ catch{const msg=$('guide-save-status');if(msg)msg.textContent='Storage unavailable; selections may not persist.';}
+ renderProgress();
+};
+for(const input of progress){input.checked=saved.includes(input.dataset.guideCheck);input.addEventListener('change',saveProgress);}
+$('guide-reset')?.addEventListener('click',()=>{for(const input of progress)input.checked=false;try{localStorage.removeItem(key);}catch{}renderProgress();});
+if(progress.length)renderProgress();
+})();
