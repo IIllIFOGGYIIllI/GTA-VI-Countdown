@@ -265,3 +265,13 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 - The completion checklist is manually maintained in this browser only under `vc-guide-planner-v1` and can be reset; it does not read or write the actual game save.
 - The shared Pages menu and desktop navigation include Guides, and the home page + Player Hub link to it directly.
 - Updated tests validate independent guide pages, strict-mode safety, and request-on-reveal behaviour. PWA cache `vice-city-hub-v6` includes guide page shells, HTML/CSS/JS but never the spoiler JSON data.
+
+## v4.6 — Dedicated Later Chapters, Trophies, Collectibles & Story Choices
+
+- Added genuine standalone `guide-chapter-2.html` through `guide-chapter-5.html` with spoiler-free preparation, separate mission-milestone reveals and optional story content. Each page references PowerPyx’s complete mission index rather than claiming a complete on-site mission transcript.
+- Added `guide-trophies.html`: PS5 Platinum roadmap and reported 55-trophy totals, selected activity targets, cheat/save warnings and opt-in story-related trophy unlocks.
+- Added `guide-collectibles.html`: published 100% threshold table, WAiNK and wildlife guidance, stunt routing and a separate local-only six-step research checklist (`assets/guide-personal.js`).
+- Added `guide-choices.html`: three opt-in reveal levels—early decisions, late-story planning and explicit ending results. The highest level references PC Gamer’s published bridge-ending explanation; other outcomes are not represented as exhaustive.
+- The Guides directory contains 13 searchable independent pages. Each guide has its own URL; no hidden sections pretending to be pages.
+- Updated `data/guides-spoilers.json` with reviewed chapter and outcome guides, behind explicit Reveal buttons. Strict Spoiler Lock prevents reveal and removes any displayed details; the PWA service worker always fetches spoiler JSON with no-store and never precaches it.
+- GitHub Pages includes all 7 new pages, and PWA cache `vice-city-hub-v8` includes page shells and scripts. Browser and Python tests cover page separation, new controls, spoiler fetching and mobile layout.
