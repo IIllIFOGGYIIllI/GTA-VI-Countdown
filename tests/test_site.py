@@ -162,7 +162,7 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v6",sw)
+        self.assertIn("vice-city-hub-v7",sw)
     def test_pwa_and_multiroute_shortcuts(self):
         m=json.loads((ROOT/'manifest.webmanifest').read_text(encoding='utf-8'))
         urls={x['url'] for x in m['shortcuts']}
@@ -303,7 +303,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-guide-reveal="completion-details"',self.pages['guide-completion.html'])
         for file in ('guides.html','guide-beginners.html','guide-money-police.html',
                      'guide-missions.html','guide-completion.html'):
-            self.assertIn('assets/guides.js?v=4.5.0',self.pages[file])
+            self.assertIn('assets/guides.js?v=4.5.1',self.pages[file])
             self.assertIn('assets/guides.css?v=4.5.0',self.pages[file])
             self.assertIn('href="./guides.html"',self.pages[file])
             self.assertNotIn('The Story Shield',self.pages[file])
@@ -351,7 +351,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v6',worker)
+        self.assertIn('vice-city-hub-v7',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
         self.assertIn('vice-city-history.js?v=3.4.3',worker)
         # The historical images can be fetched normally, but optional GTA VI
