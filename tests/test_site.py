@@ -282,8 +282,9 @@ class SiteTests(unittest.TestCase):
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         source=(ROOT/'assets/guides.js').read_text(encoding='utf-8')
         data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
-        self.assertEqual(data['schema'],1)
-        self.assertEqual(len(data['entries']),4)
+        self.assertEqual(data['schema'],2)
+        self.assertGreaterEqual(len(data['entries']),11)
+        self.assertEqual(len(data['entries']['completion-master-tracker']['requirements']),35)
         self.assertIn('unwanted-attention',data['entries'])
         self.assertIn('chapter-one-warning',data['entries'])
         self.assertIn('completion-details',data['entries'])
@@ -302,8 +303,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-guide-reveal="completion-details"',self.pages['guide-completion.html'])
         for file in ('guides.html','guide-beginners.html','guide-money-police.html',
                      'guide-missions.html','guide-completion.html'):
-            self.assertIn('assets/guides.js?v=4.4.0',self.pages[file])
-            self.assertIn('assets/guides.css?v=4.4.0',self.pages[file])
+            self.assertIn('assets/guides.js?v=4.5.0',self.pages[file])
+            self.assertIn('assets/guides.css?v=4.5.0',self.pages[file])
             self.assertIn('href="./guides.html"',self.pages[file])
             self.assertNotIn('The Story Shield',self.pages[file])
         self.assertIn('id="guide-planner"',self.pages['guide-completion.html'])
