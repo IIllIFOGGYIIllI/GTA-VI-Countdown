@@ -134,3 +134,30 @@
 .guide-home-deepdive p{color:#dfd3e4;line-height:1.65;font-size:13px;margin:0;max-width:700px}
 .guide-home-deepdive>a{white-space:nowrap;text-align:center}
 @media(max-width:720px){.guide-home-deepdive{flex-direction:column;align-items:stretch;padding:20px}.guide-home-deepdive>a{white-space:normal}}
+
+/* v4.6 — Trophy, Collectibles, Choices and separate Chapter Guide layouts. */
+.guide-guide-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 25px}
+.guide-guide-stats>div{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;text-align:center;min-height:118px;padding:15px 10px;border:1px solid #9dcbbb7e;border-radius:10px;background:linear-gradient(155deg,#302943,#203447)}
+.guide-guide-stats strong{font:italic 900 clamp(30px,4vw,48px)/1 Impact,"Arial Black",sans-serif;color:#fff0e2}
+.guide-guide-stats span{font-size:11px;color:#b8e9df;line-height:1.4;font-weight:800}
+.guide-target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.guide-target-grid>div{display:flex;flex-direction:column;gap:8px;background:#1a2e41;border:1px solid #8ca3b595;border-radius:9px;padding:17px;min-width:0}
+.guide-target-grid strong{font-size:14px;color:#ffe0c6}
+.guide-target-grid span{font-size:12px;line-height:1.65;color:#d9d3e6}
+.guide-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #70899c80;border-radius:10px;margin:20px 0;-webkit-overflow-scrolling:touch}
+.guide-requirements-table{border-collapse:collapse;width:100%;min-width:630px;font-size:12px;line-height:1.5}
+.guide-requirements-table th{background:#34324a;color:#b4ffee;text-align:left;padding:13px 12px;white-space:nowrap;position:sticky;top:0}
+.guide-requirements-table td{padding:13px 12px;border-top:1px solid #8199a543;color:#f0e5ea;vertical-align:top}
+.guide-requirements-table tbody tr:nth-child(even){background:#0c1d2e56}
+.guide-requirements-table td:nth-child(2),.guide-requirements-table td:nth-child(3){font-variant-numeric:tabular-nums;font-weight:900;color:#c8ffe8}
+.guide-chapter-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:17px}
+.guide-chapter-links a{display:flex;align-items:center;min-height:55px;padding:14px 18px;border:1px solid #87c7b69d;border-radius:8px;text-decoration:none;color:#b7ffe7;font-size:13px;font-weight:900;background:#1b3441}
+.guide-chapter-links a:hover{background:#285261}
+.guide-personal-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.guide-personal-checks label{display:flex;gap:11px;align-items:flex-start;min-height:64px;padding:14px;border:1px solid #7998ad8c;border-radius:9px;background:#19283b;font-size:13px;color:#f2dfea;cursor:pointer}
+.guide-personal-checks input{accent-color:#8affdf;flex:none;width:20px;height:20px;margin:0}
+.guide-progress-status{font-size:12px!important;color:#a6ffdc!important;font-weight:900}
+.guide-article a:not(.guide-source){color:#aaffee}
+.guide-article .guide-reveal[hidden]{display:none!important}
+@media(max-width:760px){.guide-guide-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-personal-checks,.guide-chapter-links,.guide-target-grid{grid-template-columns:1fr}.guide-requirements-table{font-size:12px}.guide-table-wrap{margin-left:0;margin-right:0}}
+@media(max-width:400px){.guide-guide-stats>div{min-height:94px}.guide-guide-stats strong{font-size:34px}}
