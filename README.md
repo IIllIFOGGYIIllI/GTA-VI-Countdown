@@ -254,3 +254,14 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 - Story Journal has its own desktop and Pages menu links; a homepage feature and Player Hub card lead directly to the reading page. Other categories remain independently navigable.
 - No unreviewed mission details, spoilers, new remote data requests, analytics or new libraries were introduced.
 - PWA `vice-city-hub-v5` includes the journal HTML and stylesheet for offline reading. The deployment pipeline publishes the page alongside the existing website.
+
+## v4.4 — GTA VI Guides and Spoiler-Controlled Walkthroughs
+
+- Dedicated Guides landing page: `guides.html`, with search and category filters. Content topics are independent HTML pages (`guide-beginners.html`, `guide-money-police.html`, `guide-missions.html`, `guide-completion.html`), not hidden application panels.
+- Beginner settings and travel guide, money/cars/police mechanics, early missions, chapter transition warnings, and a local-only 100% planning checklist. Sources include Rockstar Support, PowerPyx, gta.guide and Red Bull; the site paraphrases and credits them.
+- **Spoilers are opt-in:** Specific mission steps, late unlocks and checklist details live in `data/guides-spoilers.json`, not in the guide pages. `assets/guides.js` fetches this file only after a visitor selects a corresponding Reveal button, displays text via safe DOM primitives, and clears it when hidden.
+- Strict Spoiler Lock disables revealing and immediately clears opened panels. Neither the PWA precache nor service-worker runtime cache stores `guides-spoilers.json`; fetch requests use no-store. Avoid embedding spoilers in preview metadata, card headings, images or search indexes.
+- The separate Story Journal and editorial Newswire remain spoiler-free. Outbound walkthrough sources are clearly identified as potentially spoiler-containing.
+- The completion checklist is manually maintained in this browser only under `vc-guide-planner-v1` and can be reset; it does not read or write the actual game save.
+- The shared Pages menu and desktop navigation include Guides, and the home page + Player Hub link to it directly.
+- Updated tests validate independent guide pages, strict-mode safety, and request-on-reveal behaviour. PWA cache `vice-city-hub-v6` includes guide page shells, HTML/CSS/JS but never the spoiler JSON data.
