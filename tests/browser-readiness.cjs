@@ -38,6 +38,8 @@ async function main(){
    ['guide-money-police.html','guide-money-police'],
    ['guide-missions.html','guide-missions'],
    ['guide-completion.html','guide-completion'],
+   ['guide-exploration.html','guide-exploration'],
+   ['guide-controls.html','guide-controls'],
    ['launch-info.html','milestones'],
    ['launch-kit.html','launch-kit'],
    ['after-launch.html','after-launch'],
@@ -118,7 +120,7 @@ async function main(){
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE+'guides.html',{waitUntil:'load'});
     assert.equal(await page.locator('#guide-directory').isVisible(),true);
-    assert.equal(await page.locator('.guide-directory-card:visible').count(),4);
+    assert.equal(await page.locator('.guide-directory-card:visible').count(),6);
     await page.locator('#guides-search').fill('completion');
     assert.equal(await page.locator('.guide-directory-card:visible').count(),1);
     await page.locator('#guides-search').fill('');
@@ -143,6 +145,11 @@ async function main(){
     await page.locator('[data-guide-reveal="unwanted-attention"]').click();
     assert.equal(await page.locator('#mission-unwanted-reveal').isVisible(),false);
     assert.equal(await page.locator('#mission-unwanted-reveal').textContent(),'');
+    await page.goto(BASE+'guide-exploration.html',{waitUntil:'load'});
+    assert.equal(await page.locator('#explore-cars').isVisible(),true);
+    assert.equal(await page.locator('#controls-aim').count(),0);
+    await page.goto(BASE+'guide-controls.html',{waitUntil:'load'});
+    assert.equal(await page.locator('#controls-ui').isVisible(),true);
     await page.goto(BASE+'guide-completion.html',{waitUntil:'load'});
     const tracker=page.locator('#completion-master-reveal');
     assert.equal(await tracker.isVisible(),false);
@@ -159,6 +166,12 @@ async function main(){
     await page.locator('[data-guide-reveal="completion-master-tracker"]').click();
     await page.waitForFunction(()=>document.querySelectorAll('.guide-tracker-row').length===35);
     assert.equal(await page.locator('[data-req="r01"]').inputValue(),'1');
+    await page.locator('input[data-guide-target="vehicles"]').fill('35');
+    assert.equal(await page.locator('#guide-target-status').textContent(),'0 of 6 goals reached · saved on this device only');
+    await page.reload({waitUntil:'load'});
+    assert.equal(await page.locator('input[data-guide-target="vehicles"]').inputValue(),'35');
+    await page.locator('#guide-target-reset').click();
+    assert.equal(await page.locator('input[data-guide-target="vehicles"]').inputValue(),'0');
     await page.locator('input[data-guide-check="story"]').check();
     await page.reload({waitUntil:'load'});
     assert.equal(await page.locator('input[data-guide-check="story"]').isChecked(),true);
