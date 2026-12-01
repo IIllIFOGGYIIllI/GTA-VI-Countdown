@@ -128,3 +128,9 @@
  .guide-tracker-actions button{width:100%;min-width:0}
  .guide-reference-table{min-width:410px}
 }
+
+.guide-home-deepdive{margin:24px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #b0c6c496;border-radius:13px;padding:25px;background:linear-gradient(115deg,#302545,#204452)}
+.guide-home-deepdive h2{color:#fff0e4;font:italic 900 clamp(25px,2.9vw,35px)/1.1 Impact,"Arial Black",sans-serif;margin:9px 0}
+.guide-home-deepdive p{color:#dfd3e4;line-height:1.65;font-size:13px;margin:0;max-width:700px}
+.guide-home-deepdive>a{white-space:nowrap;text-align:center}
+@media(max-width:720px){.guide-home-deepdive{flex-direction:column;align-items:stretch;padding:20px}.guide-home-deepdive>a{white-space:normal}}
