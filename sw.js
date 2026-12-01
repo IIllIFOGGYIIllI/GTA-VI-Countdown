@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v4.7 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v9';
+/* Vice City Hub · PWA v4.8 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v10';
 const CORE=[
   "./",
   "./index.html",
@@ -36,6 +36,8 @@ const CORE=[
   "./launch-kit.html",
   "./after-launch.html",
   "./news.html",
+  "./patch-notes.html",
+  "./assets/patch-notes.css?v=4.8.0",
   "./leonida-files.html",
   "./media.html",
   "./app.html",

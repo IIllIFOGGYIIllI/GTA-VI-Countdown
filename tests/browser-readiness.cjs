@@ -62,6 +62,7 @@ async function main(){
    ['launch-kit.html','launch-kit'],
    ['after-launch.html','after-launch'],
    ['news.html','news'],
+   ['patch-notes.html','patch-notes'],
    ['leonida-files.html','intel'],
    ['vice-city-history.html','history'],
    ['media.html','media'],

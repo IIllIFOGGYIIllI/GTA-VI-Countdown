@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  const page=document.body.dataset.page||'home';
- const map={home:'./index.html',archive:'./countdown-archive.html','launch-info':'./launch-info.html','after-launch':'./player-hub.html','player-hub':'./player-hub.html','launch-kit':'./launch-kit.html',news:'./news.html',history:'./vice-city-history.html',
+ const map={home:'./index.html',archive:'./countdown-archive.html','launch-info':'./launch-info.html','after-launch':'./player-hub.html','player-hub':'./player-hub.html','launch-kit':'./launch-kit.html',news:'./news.html','patch-notes':'./patch-notes.html',history:'./vice-city-history.html',
   'leonida-files':'./leonida-files.html','leonida-map':'./leonida-map.html','story-journal':'./story-journal.html',media:'./media.html',app:'./app.html',guides:'./guides.html','guide-beginners':'./guides.html','guide-money-police':'./guides.html','guide-missions':'./guides.html','guide-completion':'./guides.html','guide-exploration':'./guides.html','guide-controls':'./guides.html','guide-chapter-2':'./guides.html','guide-chapter-3':'./guides.html','guide-chapter-4':'./guides.html','guide-chapter-5':'./guides.html','guide-trophies':'./guides.html','guide-collectibles':'./guides.html','guide-choices':'./guides.html'};
  const config={
   news:{selector:'.news-tools [data-filter]',values:['all','launch','preload','updates'],attr:'filter'},
@@ -18,6 +18,7 @@
  updatePrefs();
  window.addEventListener('storage',e=>{if(e.key==='vice-launch-preferences-v1')updatePrefs();});
  window.addEventListener('pageshow',updatePrefs);
+ document.querySelectorAll('.desktop-nav,.site-pages-menu nav').forEach(nav=>{if(nav.querySelector('a[href="./patch-notes.html"]'))return;const news=nav.querySelector('a[href="./news.html"]');if(news){const a=document.createElement('a');a.href='./patch-notes.html';a.textContent='Patch Notes';news.after(a);}});
  document.querySelectorAll('.desktop-nav a,.site-pages-menu a,.mobile-tabbar a').forEach(link=>{
   const target=new URL(link.getAttribute('href'),location.href).pathname;
   const own=new URL(map[page],location.href).pathname;
