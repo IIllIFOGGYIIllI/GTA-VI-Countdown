@@ -18,6 +18,8 @@ PAGE_SECTIONS={
     'guide-money-police.html':{'guide-money-police'},
     'guide-missions.html':{'guide-missions'},
     'guide-completion.html':{'guide-completion','guide-completion-tips','guide-planner'},
+    'guide-exploration.html':{'guide-exploration'},
+    'guide-controls.html':{'guide-controls'},
     'launch-info.html':{'launch-hub','milestones'},
     'launch-kit.html':{'launch-kit'},
     'after-launch.html':{'after-launch','after-news','after-explore','after-checklist'},
@@ -38,6 +40,8 @@ MODULES={
     'guide-money-police.html':{'assets/guides.js'},
     'guide-missions.html':{'assets/guides.js'},
     'guide-completion.html':{'assets/guides.js','assets/guides-tracker.js'},
+    'guide-exploration.html':{'assets/guides.js'},
+    'guide-controls.html':{'assets/guides.js'},
     'launch-info.html':{'assets/region-clock.js'},
     'launch-kit.html':{'assets/region-clock.js','assets/launch-week.js'},
     'after-launch.html':{'assets/region-clock.js','assets/after-launch.js'},
@@ -292,6 +296,8 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('completion-master-tracker',self.pages['guide-beginners.html'])
 
         self.assertIn('unwanted-attention',data['entries'])
+        self.assertIn('gone-fishing',data['entries'])
+        self.assertIn('just-a-scratch',data['entries'])
         self.assertIn('chapter-one-warning',data['entries'])
         self.assertIn('completion-details',data['entries'])
         self.assertIn('vice-launch-preferences-v1', (ROOT/'assets/site-pages.js').read_text(encoding='utf-8'))
@@ -304,16 +310,26 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="guide-directory"',self.pages['guides.html'])
         self.assertIn('id="guides-search"',self.pages['guides.html'])
         self.assertIn('data-guide-reveal="unwanted-attention"',self.pages['guide-missions.html'])
+        self.assertIn('data-guide-reveal="gone-fishing"',self.pages['guide-missions.html'])
+        self.assertIn('data-guide-reveal="just-a-scratch"',self.pages['guide-missions.html'])
         self.assertIn('data-guide-reveal="chapter-one-warning"',self.pages['guide-missions.html'])
         self.assertIn('data-guide-reveal="late-money"',self.pages['guide-money-police.html'])
         self.assertIn('data-guide-reveal="completion-details"',self.pages['guide-completion.html'])
         for file in ('guides.html','guide-beginners.html','guide-money-police.html',
-                     'guide-missions.html','guide-completion.html'):
+                     'guide-missions.html','guide-completion.html',
+                     'guide-exploration.html','guide-controls.html'):
             self.assertIn('assets/guides.js?v=4.5.1',self.pages[file])
             self.assertIn('assets/guides.css?v=4.5.0',self.pages[file])
             self.assertIn('href="./guides.html"',self.pages[file])
             self.assertNotIn('The Story Shield',self.pages[file])
         self.assertIn('id="guide-planner"',self.pages['guide-completion.html'])
+        self.assertIn('id="completion-targets"',self.pages['guide-completion.html'])
+        self.assertIn('data-guide-target="vehicles"',self.pages['guide-completion.html'])
+        self.assertIn('data-guide-target="animals"',self.pages['guide-completion.html'])
+        self.assertIn('id="explore-cars"',self.pages['guide-exploration.html'])
+        self.assertIn('id="controls-ui"',self.pages['guide-controls.html'])
+        self.assertIn('vc-guide-targets-v1',(ROOT/'assets/guides.js').read_text(encoding='utf-8'))
+
         self.assertNotIn('impound lot in Hamlet',self.pages['guide-missions.html'].lower())
         self.assertIn('href="./guides.html#guide-directory"',self.pages['index.html'])
 
