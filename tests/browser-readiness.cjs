@@ -1,4 +1,4 @@
-/* Vice City Hub v4.3 — responsive, isolation, spoiler, PWA and midnight QA. */
+/* Vice City Hub v4.6 — responsive, isolation, spoiler, PWA and midnight QA. */
 'use strict';
 const {chromium}=require('playwright');
 const {spawn}=require('node:child_process');
@@ -40,6 +40,13 @@ async function main(){
    ['guide-completion.html','guide-completion'],
    ['guide-exploration.html','guide-exploration'],
    ['guide-controls.html','guide-controls'],
+   ['guide-chapter-2.html','guide-chapter-2'],
+   ['guide-chapter-3.html','guide-chapter-3'],
+   ['guide-chapter-4.html','guide-chapter-4'],
+   ['guide-chapter-5.html','guide-chapter-5'],
+   ['guide-trophies.html','guide-trophies'],
+   ['guide-collectibles.html','guide-collectibles'],
+   ['guide-choices.html','guide-choices'],
    ['launch-info.html','milestones'],
    ['launch-kit.html','launch-kit'],
    ['after-launch.html','after-launch'],
@@ -177,6 +184,40 @@ async function main(){
     assert.equal(await page.locator('input[data-guide-check="story"]').isChecked(),true);
     await page.locator('#guide-reset').click();
     assert.equal(await page.locator('input[data-guide-check="story"]').isChecked(),false);
+    assert.deepEqual(errors,[]);
+   }finally{await ctx.close();}
+  });
+  await runCase('later chapter guides, trophy reveals and collectible planning',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage(),errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    let spoilerRequests=0;
+    page.on('request',r=>{if(r.url().includes('data/guides-spoilers.json'))spoilerRequests++;});
+    await page.goto(BASE+'guide-chapter-2.html',{waitUntil:'load'});
+    assert.equal(await page.locator('#guide-chapter-2').isVisible(),true);
+    assert.equal(spoilerRequests,0,'No passive chapter spoiler loading');
+    await page.locator('[data-guide-reveal="chapter-2-milestones"]').click();
+    await page.locator('#chapter-2-route-panel').waitFor({state:'visible'});
+    assert.equal(spoilerRequests,1);
+    assert.match(await page.locator('#chapter-2-route-panel').textContent(),/Overnight Charges/);
+    await page.goto(BASE+'guide-trophies.html',{waitUntil:'load'});
+    assert.equal(await page.locator('#guide-trophies').isVisible(),true);
+    await page.locator('[data-guide-reveal="trophy-story-examples"]').click();
+    await page.locator('#trophy-choices-panel').waitFor({state:'visible'});
+    assert.match(await page.locator('#trophy-choices-panel').textContent(),/Just Like Paradise/);
+    await page.goto(BASE+'guide-choices.html',{waitUntil:'load'});
+    assert.equal(await page.locator('#choices-endings-panel').isVisible(),false);
+    await page.locator('[data-guide-reveal="choices-bridge"]').click();
+    await page.locator('#choices-endings-panel').waitFor({state:'visible'});
+    assert.match(await page.locator('#choices-endings-panel').textContent(),/Swim for it/);
+    await page.goto(BASE+'guide-collectibles.html',{waitUntil:'load'});
+    assert.equal(await page.locator('.guide-requirements-table tbody tr').count(),11);
+    await page.locator('[data-progress-task="cards"]').check();
+    await page.reload({waitUntil:'load'});
+    assert.equal(await page.locator('[data-progress-task="cards"]').isChecked(),true);
+    await page.locator('[data-guide-progress-reset]').click();
+    assert.equal(await page.locator('[data-progress-task="cards"]').isChecked(),false);
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
@@ -571,8 +612,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v7')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v7');
+      if(!keys.includes('vice-city-hub-v8')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v8');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
