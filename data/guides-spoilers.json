@@ -5,19 +5,21 @@
   "entries": {
     "unwanted-attention": {
       "title": "Unwanted Attention — Chapter 1 Mission Walkthrough",
-      "warning": "Contains specific mission objectives, locations and a reward. Stop reading if you have not played this mission.",
+      "warning": "Reveals a target car, locations, police mechanics and a cash reward.",
       "items": [
-        "Meet Cal at his marker and take his pickup toward Hamlet.",
-        "At the impound, locate the red Imponte Phoenix; the WAiNK phone scanner can help identify it.",
-        "Get into the impound, release the car, and complete the hotwire interaction when prompted.",
-        "Drive out and break police line-of-sight without destroying the Phoenix.",
-        "Visit Pay 'n' Spray to repair and change the car's appearance, then deliver it to Brian's garage.",
-        "Complete the final objective relating to Jason's appearance. The mission introduces police recognition and the scanner."
+        "Preparation: start as Jason after Gone Fishing. Cal's marker is on the beach in northern Key Lento. Keep the mission vehicle intact for the drive to Hamlet.",
+        "Reach the impound. Climb the outer fence, then cross the containers to enter the rear area while keeping an eye on patrolling guards.",
+        "Identify the red Imponte Phoenix at the back of the impound, attached to a tow vehicle. Detach it using the towing vehicle's interaction before entering the Phoenix.",
+        "Drive toward the gate and wait for it to open. Police attention during the exit is expected; concentrate on getting clear rather than trying to finish unnoticed.",
+        "Leave the flashing search zone on the minimap. Use several turns to break sightlines, then a longer route to gain distance; avoid wrecking the Phoenix.",
+        "Once clear, follow the new marker to Pay 'n' Spray and respray the car to lower its recognition.",
+        "Deliver the Phoenix to Brian's garage. Go into the back room and collect the $150 mission payment.",
+        "Follow the remaining appearance prompts—adjust accessories and purchase clothing—so that the game can demonstrate how disguises affect recognition."
       ],
-      "note": "Some guide sites differ on minor sequencing; follow your in-game objective prompts. This is a paraphrased strategy overview, not a transcript.",
+      "note": "If the impound gate seems stuck, approach it in the target car and give it time to open. If the police catch up, prioritize distance and maintaining a usable vehicle rather than stopping to fight. The reward also includes a police radio scanner.",
       "source": {
-        "label": "Mission steps and rewards — gta.guide",
-        "url": "https://gta.guide/gta-6/missions/unwanted-attention"
+        "label": "Unwanted Attention — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/"
       }
     },
     "chapter-one-warning": {
@@ -40,10 +42,12 @@
       "title": "Later Chapters — Vehicle Registration And Income",
       "warning": "Contains chapter unlock timings and gameplay-system progression.",
       "items": [
-        "After Chapter 2 progression, Pay 'n' Spray can register some stolen vehicles to your collection. Compare the registration cost with their actual value.",
-        "The Scooter Bros phone app can summon eligible personal vehicles once the associated functionality becomes available.",
-        "More lucrative robberies, fences and specialist operations open as the story advances. You do not need to grind every small shop during Chapter 1.",
-        "Your best late-game route depends on which facilities, upgrades and activities you have already unlocked."
+        "Use BuckMe banking to keep less cash on hand once the app becomes available. Guide sources report that purchases can draw from your account even if you carry no cash.",
+        "Think carefully before depositing into family savings. PowerPyx reports those funds are not redeemable, although contributions can increase your checking-account limit.",
+        "Vehicle fencing becomes available through story progression. Compare tracker status, condition and travel distance before delivering a car.",
+        "After further missions, some stolen vehicles can be registered or modified using available repair and personal-vehicle services.",
+        "More lucrative fence jobs and bank activity unlock later; following the story naturally can be more profitable than repeating early small stores.",
+        "Before any high-value operation, plan equipment, a vehicle, an escape route and a fallback location to break police search."
       ],
       "note": "The precise order and timing can vary by mission choice. Check your map, phone messages and current in-game prompts.",
       "source": {
@@ -52,18 +56,20 @@
       }
     },
     "completion-details": {
-      "title": "100% Completion — Requirement Preview",
-      "warning": "Reveals several later-game activity categories and objective totals.",
+      "title": "100% Completion — Detailed Requirement Preview",
+      "warning": "Reveals later-game activity categories, numerical thresholds, systems and chapter unlocks.",
       "items": [
-        "The in-game 100% tracker becomes available after the main story, under Progress > Stats > 100% Completion.",
-        "You can work on many requirements earlier. Completion guides report that the 100% target is not blocked by the small number of missable side activities.",
-        "Activities include gang operations, robberies, exploration discoveries, races, shooting ranges, drone time trials and more.",
-        "Among the tracked categories are any 200 base-model vehicle scans and 100 studied animal types; confirm your personal outstanding totals against the in-game tracker.",
-        "Use a category-by-category plan instead of attempting to clear every icon on the map in one session."
+        "The 100% tracker appears after the story under Progress → Stats → 100% Completion; progress made earlier counts.",
+        "Story and jobs: finish the story, 100 optional tasks, 39 gang operations, 22 bank jobs, 7 payday loan jobs, 34 smash 'n' grabs and 50 stick-ups.",
+        "Fencing and vault goals: $100,000 narcotics, $100,000 jewellery, $250,000 marked bills, $200,000 in vehicles, and all eight large-bank vaults.",
+        "Exploration examples: 100 WAiNK locations scanned, all 33 underwater discoveries, 100 flamingos, 15 meditation spots and 15 complete collectible card sets.",
+        "Activity examples: 30 unique races won, 10 race challenge gold medals, all 42 shooting-range gold medals, all 42 drone trials, 300 stunts, and any 70 of 80 challenges.",
+        "Discovery: scan any 200 base-model vehicles, study 100 animal types and discover 50 standard-issue weapons.",
+        "Some features unlock during later chapters; do not treat greyed-out or unavailable activities as broken. Return after story progress."
       ],
-      "note": "Fan-guide counts can be corrected after updates. Treat your in-game tracker as authoritative for your save.",
+      "note": "These thresholds are paraphrased from a third-party December 2026 checklist and can change with patches. The in-game 100% tracker is the final authority for your save. Individual categories may have further subrequirements not listed here.",
       "source": {
-        "label": "100% Completion checklist — PowerPyx",
+        "label": "GTA VI 100% Checklist — PowerPyx",
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
       }
     },
@@ -357,6 +363,40 @@
           "unit": "count"
         }
       ]
+    },
+    "gone-fishing": {
+      "title": "Gone Fishing — Chapter 1 Mission 2",
+      "warning": "Contains story objectives, the characters involved and where the mission ends.",
+      "items": [
+        "Start immediately after the prologue while controlling Jason. Keep the boat close to the marked plane and reduce speed by each dropped package so Cal has time to collect it.",
+        "Travel to the camp and approach its perimeter carefully; stealth movement can reduce the number of enemies who notice you.",
+        "Locate the shack where Donnie is held. Reach its entrance and free him when prompted.",
+        "Return to the aircraft. If you have alerted enemies, keep moving toward the marked route while using cover and available healing.",
+        "Enter the seaplane and fly toward Brian's marina. Approach the destination low, slow down, land on the water and taxi into the highlighted area.",
+        "Before continuing through Chapter 1, make a manual save. The mission introduces boat travel, stealth and basic seaplane handling."
+      ],
+      "note": "Trouble collecting the first packages? Match the aircraft's direction rather than rushing ahead; slow down before each pickup. If the aircraft landing is difficult, reduce speed progressively and line up the final approach. This is paraphrased from a published mission guide.",
+      "source": {
+        "label": "Gone Fishing — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/"
+      }
+    },
+    "just-a-scratch": {
+      "title": "Just A Scratch — Chapter 1 Vehicle Repair",
+      "warning": "Identifies the mission vehicle, garage, repair menu and subsequent vehicle-progression limitation.",
+      "items": [
+        "Start from Jason's home in Key Lento and drive his personal '70 Ganado to the Coastal Auto Care mission marker.",
+        "Approach Joey outside the garage and complete the interaction before driving the car inside.",
+        "Open the service menu and choose the full engine repair; the mission repair is free.",
+        "Open Cosmetics → Respray and select a colour to finish the service.",
+        "The car remains important through Chapter 1. Upgrades purchased now may not carry forward after the chapter changes, so avoid spending heavily unless you want to.",
+        "If you destroyed the Ganado before starting, try a manual save and reload as described by the source guide, then inspect the parking area outside Jason's home."
+      ],
+      "note": "No special driving skill is required. If the mission marker will not advance, make sure you are driving the expected personal vehicle and have interacted with Joey before entering the shop.",
+      "source": {
+        "label": "Just a Scratch — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/"
+      }
     }
   }
 }
