@@ -54,3 +54,37 @@
 .guide-footer-links{display:flex;flex-wrap:wrap;gap:11px;margin:28px 0}
 .guide-footer-links a{color:#b7ffeb;background:#242f46;padding:12px 15px;border:1px solid #91d8d593;border-radius:8px;font-size:12px;font-weight:900;text-decoration:none}
 @media(max-width:720px){.guide-directory,.guide-checklist{grid-template-columns:1fr}.guide-hero{padding:27px 21px}.guide-head{flex-direction:column;align-items:flex-start}.guide-hero h1{font-size:clamp(42px,12vw,58px)}.guide-search-tools{flex-direction:column}.guide-hero-links{flex-direction:column}.guide-directory-card{padding:22px}.guide-footer-links{flex-direction:column}.guide-footer-links a{text-align:center}}
+
+/* v4.5: practical jump links, easy-to-read steps, responsive manual counters. */
+.guide-in-page{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:15px 18px;margin:18px 0;border:1px solid #83c9c799;border-radius:10px;background:#192b3a}
+.guide-in-page strong{margin-right:8px;font-size:12px;color:#fce7e6}
+.guide-in-page a{display:inline-flex;padding:9px 12px;border-radius:7px;border:1px solid #9ecacb64;color:#b4ffea;background:#29334d;text-decoration:none;font-size:12px;font-weight:850;min-height:38px;align-items:center}
+.guide-in-page a:hover,.guide-in-page a:focus-visible{border-color:#a0ffea;background:#364466}
+.guide-howto{padding:20px 23px;border:1px solid #a1d9ce9c;border-radius:12px;margin:16px 0;background:linear-gradient(135deg,#214047,#29314d);color:#edebeb;font-size:13px;line-height:1.7}
+.guide-howto>strong{display:block;color:#b3ffef;margin-bottom:8px;font-size:14px}
+.guide-howto ol,.guide-howto ul{padding-left:22px;margin:8px 0 0}
+.guide-howto li+li{margin-top:7px}
+.guide-problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+.guide-problem-grid>div{border:1px solid #b1a4bd80;border-radius:9px;padding:17px;background:#25334a}
+.guide-problem-grid h3{color:#ffe4d5;font-size:15px;margin:0 0 7px}
+.guide-problem-grid p{font-size:12px;line-height:1.7;margin:0}
+.guide-target-panel{margin:26px 0;padding:25px;border:1px solid #9edcd6aa;border-radius:13px;background:linear-gradient(145deg,#24253c,#1d3e4b)}
+.guide-target-panel .guide-head{margin:0 0 19px}
+.guide-target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.guide-target{display:flex;flex-direction:column;gap:11px;background:#171e32;padding:18px;border-radius:10px;border:1px solid #89d1d39a;color:#f5e9ec;font-size:13px;font-weight:850}
+.guide-target-control{display:flex;align-items:center;gap:8px}
+.guide-target-control input{border:1px solid #9dbac89e;border-radius:6px;min-width:0;max-width:145px;width:100%;font-size:20px;font-weight:850;color:#fff0e5;background:#31304d;padding:10px;min-height:46px;font-variant-numeric:tabular-nums}
+.guide-target-total{color:#a5fff0;font-size:14px;white-space:nowrap}
+.guide-target progress{appearance:none;width:100%;height:9px;border-radius:10px;background:#4b435d;overflow:hidden}
+.guide-target progress::-webkit-progress-bar{background:#4b435d;border-radius:10px}
+.guide-target progress::-webkit-progress-value{background:#82ecd9;border-radius:10px}
+.guide-target progress::-moz-progress-bar{background:#82ecd9;border-radius:10px}
+.guide-target-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:15px 0;color:#bbffec;font-size:12px;font-weight:900}
+.guide-target-panel .guide-source-note{font-size:12px;color:#d7cdda;line-height:1.6}
+.guide-article .guide-tag{display:block}
+.guide-article{scroll-margin-top:90px}
+.guide-article h3{font-size:17px;margin:15px 0 8px;color:#ffebda}
+.guide-reveal .guide-steps li+li{margin-top:12px}
+.guide-directory-card .guide-details{color:#cce5e2}
+.guide-hero-links a:hover,.guide-btn:hover,.guide-reveal-btn:hover{filter:brightness(1.15)}
+@media(max-width:700px){.guide-target-grid,.guide-problem-grid{grid-template-columns:1fr}.guide-target-panel{padding:18px}.guide-in-page{gap:7px;padding:12px}.guide-in-page strong{width:100%}.guide-target-control input{max-width:none}}
