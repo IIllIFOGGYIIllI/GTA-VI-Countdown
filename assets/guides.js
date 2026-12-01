@@ -1,4 +1,4 @@
-/* Vice City Hub Guides v4.6: explicit, nonpersistent spoiler reveals and local completion tracker. */
+/* Vice City Hub Guides v4.7: explicit, nonpersistent spoiler reveals and local completion tracker. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -64,23 +64,24 @@ const onPreferences=()=>{
 document.addEventListener('vice:preferences',onPreferences);
 window.addEventListener('pageshow',onPreferences);
 onPreferences();
-/* Guides directory filter remains on its own page; it never fetches story data. */
-const search=$('guides-search');
-const category=$('guides-category');
-const cards=[...document.querySelectorAll('.guide-directory-card')];
-const directoryStatus=$('guide-directory-status');
+/* Search public guide titles, descriptions and keywords only, never spoiler data. */
+const search=$('guides-search'),category=$('guides-category'),sort=$('guides-sort'),cards=[...document.querySelectorAll('.guide-directory-card')],directoryStatus=$('guide-directory-status');
+const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%]+/g,' ').trim();
 const filter=()=>{
- const query=(search?.value||'').trim().toLocaleLowerCase();
- const chosen=category?.value||'all';
+ const terms=normalize(search?.value||'').split(/\s+/).filter(Boolean),chosen=category?.value||'all';
+ const ordered=sort?.value==='az'?[...cards].sort((a,b)=>a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent)):cards;
  let count=0;
- for(const card of cards){
-  const match=(!query||card.textContent.toLocaleLowerCase().includes(query))&&(chosen==='all'||card.dataset.guideCategory===chosen);
+ for(const card of ordered){
+  const hay=normalize(card.textContent+' '+(card.dataset.guideKeywords||''));
+  const match=terms.every(term=>hay.includes(term))&&(chosen==='all'||card.dataset.guideCategory===chosen);
   card.hidden=!match;if(match)count++;
+  card.parentElement.append(card);
  }
  if(directoryStatus)directoryStatus.textContent=count+' guide'+(count===1?'':'s')+' available';
+ if($('guides-empty'))$('guides-empty').hidden=count!==0;
 };
-search?.addEventListener('input',filter);
-category?.addEventListener('change',filter);
+search?.addEventListener('input',filter);category?.addEventListener('change',filter);sort?.addEventListener('change',filter);
+$('guides-reset')?.addEventListener('click',()=>{search.value='';category.value='all';sort.value='default';filter();search.focus();});
 if(cards.length)filter();
 /* This is a manual planning checklist, not actual Rockstar save-game data. */
 const progress=[...document.querySelectorAll('input[data-guide-check]')];

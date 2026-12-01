@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v4.6 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v8';
+/* Vice City Hub · PWA v4.7 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v9';
 const CORE=[
   "./",
   "./index.html",
@@ -20,6 +20,17 @@ const CORE=[
   "./guide-trophies.html",
   "./guide-collectibles.html",
   "./guide-choices.html",
+  "./mission-gone-fishing.html",
+  "./mission-gear-up.html",
+  "./mission-lab-fees.html",
+  "./mission-just-a-scratch.html",
+  "./mission-unwanted-attention.html",
+  "./mission-pipework.html",
+  "./mission-feng-shui.html",
+  "./mission-coming-home.html",
+  "./mission-shirleys-rum.html",
+  "./mission-bigger-fish.html",
+  "./guide-collectible-map.html",
   "./countdown-archive.html",
   "./launch-info.html",
   "./launch-kit.html",
@@ -39,6 +50,9 @@ const CORE=[
   "./assets/guides.css?v=4.6.0",
   "./assets/guides-tracker.js?v=4.5.0",
   "./assets/guides.js?v=4.6.0",
+  "./assets/guides.js?v=4.7.0",
+  "./assets/guide-library.js?v=4.7.0",
+  "./assets/guide-library.css?v=4.7.0",
   "./assets/guide-personal.js?v=4.6.0",
   "./assets/leonida-map.css?v=4.2.0",
   "./assets/leonida-map.js?v=4.2.0",

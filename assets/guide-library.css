@@ -1,0 +1,15 @@
+
+/* v4.7 mission visual references, map and guide search controls */
+.guide-mission-image{margin:18px 0 0;max-width:100%;border:1px solid #8798b080;border-radius:10px;overflow:hidden;background:#18263a}
+.guide-mission-image img{display:block;width:100%;height:auto}
+.guide-mission-image figcaption{padding:12px 15px;color:#d8cedf;font-size:12px;line-height:1.5}
+.guide-mission-image[hidden],.guide-map-frame[hidden],.guide-map-actions [hidden],#guides-empty[hidden]{display:none!important}
+.guide-map-frame{margin:18px 0;min-width:0;overflow:hidden;border:1px solid #88e4d4a0;border-radius:12px;background:#13263c}
+.guide-map-frame iframe{display:block;border:0;width:100%;height:clamp(500px,72vh,900px)}
+.guide-map-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.guide-map-actions a{color:#adffee;font-size:13px;font-weight:800}
+.guide-directory-card[hidden]{display:none!important}
+.guide-chapter-links{margin-bottom:15px}
+.guide-filter-reset{min-height:44px;align-self:end}
+#guides-empty{padding:22px;border:1px solid #8798b080;border-radius:10px}
+@media(max-width:650px){.guide-map-frame iframe{height:72vh;min-height:420px}.guide-map-actions{align-items:stretch;flex-direction:column}.guide-filter-reset{align-self:stretch}}

@@ -275,3 +275,9 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 - The Guides directory contains 13 searchable independent pages. Each guide has its own URL; no hidden sections pretending to be pages.
 - Updated `data/guides-spoilers.json` with reviewed chapter and outcome guides, behind explicit Reveal buttons. Strict Spoiler Lock prevents reveal and removes any displayed details; the PWA service worker always fetches spoiler JSON with no-store and never precaches it.
 - GitHub Pages includes all 7 new pages, and PWA cache `vice-city-hub-v8` includes page shells and scripts. Browser and Python tests cover page separation, new controls, spoiler fetching and mobile layout.
+
+## v4.7 — Interactive collectible map and individual missions
+
+- Added ten Chapter 1 mission URLs and a separate `guide-collectible-map.html` using the documented Open GTA 6 Map embed (fbritoferreira and contributors, CC BY 4.0). The map is an external community viewer, not an independently verified native dataset; its progress is separate from the Hub's tracker. Original Rockstar poster remains independent.
+- Three new mission entries (Gear Up, Lab Fees and Pipework) and seven existing entries now have individual pages. Optional Rockstar regional images are illustrative, not exact mission screenshots; source walkthrough links remain available on reveal.
+- Directory includes 24 independent guide destinations, keyword matching, category filters, sorting and clear controls. The new map and screenshots are explicitly opt-in and blocked by Strict Spoiler Lock. Offline page shells are cached, not the external map or spoiler JSON.

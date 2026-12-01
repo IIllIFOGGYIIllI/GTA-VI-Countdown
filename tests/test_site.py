@@ -27,6 +27,17 @@ PAGE_SECTIONS={
     'guide-trophies.html':{'guide-trophies'},
     'guide-collectibles.html':{'guide-collectibles'},
     'guide-choices.html':{'guide-choices'},
+    'mission-gone-fishing.html':{'mission-gone-fishing'},
+    'mission-gear-up.html':{'mission-gear-up'},
+    'mission-lab-fees.html':{'mission-lab-fees'},
+    'mission-just-a-scratch.html':{'mission-just-a-scratch'},
+    'mission-unwanted-attention.html':{'mission-unwanted-attention'},
+    'mission-pipework.html':{'mission-pipework'},
+    'mission-feng-shui.html':{'mission-feng-shui'},
+    'mission-coming-home.html':{'mission-coming-home'},
+    'mission-shirleys-rum.html':{'mission-shirleys-rum'},
+    'mission-bigger-fish.html':{'mission-bigger-fish'},
+    'guide-collectible-map.html':{'guide-collectible-map'},
     'launch-info.html':{'launch-hub','milestones'},
     'launch-kit.html':{'launch-kit'},
     'after-launch.html':{'after-launch','after-news','after-explore','after-checklist'},
@@ -56,6 +67,17 @@ MODULES={
     'guide-trophies.html':{'assets/guides.js'},
     'guide-collectibles.html':{'assets/guides.js','assets/guide-personal.js'},
     'guide-choices.html':{'assets/guides.js'},
+    'mission-gone-fishing.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-gear-up.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-lab-fees.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-just-a-scratch.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-unwanted-attention.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-pipework.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-feng-shui.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-coming-home.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-shirleys-rum.html':{'assets/guides.js','assets/guide-library.js'},
+    'mission-bigger-fish.html':{'assets/guides.js','assets/guide-library.js'},
+    'guide-collectible-map.html':{'assets/guide-library.js'},
     'launch-info.html':{'assets/region-clock.js'},
     'launch-kit.html':{'assets/region-clock.js','assets/launch-week.js'},
     'after-launch.html':{'assets/region-clock.js','assets/after-launch.js'},
@@ -180,7 +202,7 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v8",sw)
+        self.assertIn("vice-city-hub-v9",sw)
     def test_pwa_and_multiroute_shortcuts(self):
         m=json.loads((ROOT/'manifest.webmanifest').read_text(encoding='utf-8'))
         urls={x['url'] for x in m['shortcuts']}
@@ -335,7 +357,7 @@ class SiteTests(unittest.TestCase):
                      'guide-chapter-2.html','guide-chapter-3.html','guide-chapter-4.html',
                      'guide-chapter-5.html','guide-trophies.html','guide-collectibles.html',
                      'guide-choices.html'):
-            self.assertIn('assets/guides.js?v=4.6.0',self.pages[file])
+            self.assertIn('assets/guides.js?v='+('4.7.0' if file=='guides.html' else '4.6.0'),self.pages[file])
             self.assertIn('assets/guides.css?v=4.6.0',self.pages[file])
             self.assertIn('href="./guides.html"',self.pages[file])
             self.assertNotIn('The Story Shield',self.pages[file])
@@ -354,8 +376,8 @@ class SiteTests(unittest.TestCase):
         data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
         self.assertEqual(data['schema'],2)
         self.assertGreaterEqual(len(data['entries']),24)
-        self.assertEqual(self.pages['guides.html'].count('class="guide-directory-card"'),13)
-        self.assertIn('13 guides available',self.pages['guides.html'])
+        self.assertEqual(self.pages['guides.html'].count('class="guide-directory-card"'),24)
+        self.assertIn('24 guides available',self.pages['guides.html'])
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         self.assertNotIn('guides-spoilers.json',sw.split('];',1)[0])
         self.assertIn('./assets/guide-personal.js?v=4.6.0',sw)
@@ -375,6 +397,25 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-guide-progress-group="collectibles"',collectibles)
         self.assertIn('assets/guide-personal.js?v=4.6.0',collectibles)
         self.assertIn('vice-city-hub-collectible-plan-v1',(ROOT/'assets/guide-personal.js').read_text(encoding='utf-8'))
+
+    def test_individual_missions_and_community_map(self):
+        data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
+        for file in PAGE_SECTIONS:
+            if not file.startswith('mission-'):continue
+            slug=file[len('mission-'):-5]
+            html=self.pages[file]
+            self.assertIn(f'data-guide-reveal="{slug}"',html)
+            self.assertIn(slug,data['entries'])
+            self.assertIn('id="mission-image-panel"',html)
+            self.assertNotIn('<img src="https://www.rockstargames.com/VI/',html)
+        map_page=self.pages['guide-collectible-map.html']
+        self.assertIn('id="collect-map-frame"',map_page)
+        self.assertNotIn('<iframe',map_page)
+        self.assertIn('CC BY 4.0',map_page)
+        self.assertIn('https://github.com/fbritoferreira/gta6',map_page)
+        self.assertIn('id="guides-sort"',self.pages['guides.html'])
+        self.assertIn('id="guides-reset"',self.pages['guides.html'])
+        self.assertIn('guide-collectible-map.html',self.pages['leonida-map.html'])
 
     def test_classic_vice_city_history_and_spoiler_reveal(self):
         page=self.pages['vice-city-history.html']
@@ -416,7 +457,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v8',worker)
+        self.assertIn('vice-city-hub-v9',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
         self.assertIn('vice-city-history.js?v=3.4.3',worker)
         # The historical images can be fetched normally, but optional GTA VI

@@ -47,6 +47,17 @@ async function main(){
    ['guide-trophies.html','guide-trophies'],
    ['guide-collectibles.html','guide-collectibles'],
    ['guide-choices.html','guide-choices'],
+   ['mission-gone-fishing.html','mission-gone-fishing'],
+   ['mission-gear-up.html','mission-gear-up'],
+   ['mission-lab-fees.html','mission-lab-fees'],
+   ['mission-just-a-scratch.html','mission-just-a-scratch'],
+   ['mission-unwanted-attention.html','mission-unwanted-attention'],
+   ['mission-pipework.html','mission-pipework'],
+   ['mission-feng-shui.html','mission-feng-shui'],
+   ['mission-coming-home.html','mission-coming-home'],
+   ['mission-shirleys-rum.html','mission-shirleys-rum'],
+   ['mission-bigger-fish.html','mission-bigger-fish'],
+   ['guide-collectible-map.html','guide-collectible-map'],
    ['launch-info.html','milestones'],
    ['launch-kit.html','launch-kit'],
    ['after-launch.html','after-launch'],
@@ -127,10 +138,10 @@ async function main(){
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE+'guides.html',{waitUntil:'load'});
     assert.equal(await page.locator('#guide-directory').isVisible(),true);
-    assert.equal(await page.locator('.guide-directory-card:visible').count(),6);
-    await page.locator('#guides-search').fill('completion');
+    assert.equal(await page.locator('.guide-directory-card:visible').count(),24);
+    await page.locator('#guides-search').fill('unwanted attention');
     assert.equal(await page.locator('.guide-directory-card:visible').count(),1);
-    await page.locator('#guides-search').fill('');
+    await page.locator('#guides-reset').click();
     await page.goto(BASE+'guide-missions.html',{waitUntil:'load'});
     let networkCalls=0;
     page.on('request',request=>{if(request.url().includes('data/guides-spoilers.json'))networkCalls++;});
@@ -219,6 +230,33 @@ async function main(){
     await page.locator('[data-guide-progress-reset]').click();
     assert.equal(await page.locator('[data-progress-task="cards"]').isChecked(),false);
     assert.deepEqual(errors,[]);
+   }finally{await ctx.close();}
+  });
+  await runCase('mission pages and map load only on deliberate action',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();let requests=0;
+    await page.route('https://fbritoferreira.github.io/**',route=>route.fulfill({body:'<html><body>Map test fixture</body></html>',contentType:'text/html'}));
+    await page.route('https://www.rockstargames.com/VI/_next/static/media/**',route=>route.abort());
+    page.on('request',r=>{if(r.url().includes('guides-spoilers.json'))requests++;});
+    await page.goto(BASE+'mission-gear-up.html');
+    assert.equal(requests,0);
+    assert.equal(await page.locator('#mission-steps').isVisible(),false);
+    assert.equal(await page.locator('#mission-image-panel img').count(),0);
+    await page.locator('[data-guide-reveal="gear-up"]').click();
+    await page.locator('#mission-steps').waitFor({state:'visible'});
+    assert.match(await page.locator('#mission-steps').textContent(),/Andrew/);
+    await page.goto(BASE+'guide-collectible-map.html');
+    assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
+    await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:true})));
+    await page.reload();await page.locator('#collect-map-load').click();
+    assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
+    await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:false})));
+    await page.reload();await page.locator('#collect-map-category').selectOption('card');
+    await page.locator('#collect-map-load').click();
+    assert.match(await page.locator('#collect-map-frame iframe').getAttribute('src'),/kinds=card/);
+    await page.locator('#collect-map-hide').click();
+    assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
    }finally{await ctx.close();}
   });
   await runCase('post-launch routes remain genuinely separate',async()=>{
@@ -612,8 +650,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v8')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v8');
+      if(!keys.includes('vice-city-hub-v9')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v9');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

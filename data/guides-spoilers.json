@@ -669,6 +669,50 @@
         "label": "View Detailed Source (May Contain More Spoilers)",
         "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap"
       }
+    },
+    "gear-up": {
+      "title": "Gear Up — Chapter 1",
+      "warning": "Reveals the mission's requirements, objectives and possible rewards.",
+      "items": [
+        "After Gone Fishing, use Jason to visit the nearby Ammu-Nation marker.",
+        "Speak to Andrew inside and choose an affordable longarm from the available shop options.",
+        "Leave the shop and respond to the encounter that follows. The guide reports either outcome allows the mission to end."
+      ],
+      "note": "If the rifle is unaffordable, the cheaper shotgun is a valid choice. Follow the game's objective prompts.",
+      "source": {
+        "label": "PowerPyx — Gear Up walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/"
+      }
+    },
+    "lab-fees": {
+      "title": "Lab Fees — Chapter 1",
+      "warning": "Reveals the mission's requirements, objectives and possible rewards.",
+      "items": [
+        "After Gone Fishing, visit the marked boutique and call Brian if the entrance is locked.",
+        "Speak to the clerk and follow the mission's prompts to collect the substitute payment from the back room.",
+        "Use the mission-provided access information to enter the marked lockup and deliver the goods.",
+        "Check Jason's mailbox later for the reported $600 payment."
+      ],
+      "note": "The mission provides access clues. The linked guide has exact in-game keypad codes if you are stuck.",
+      "source": {
+        "label": "PowerPyx — Lab Fees walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/"
+      }
+    },
+    "pipework": {
+      "title": "Pipework — Chapter 1",
+      "warning": "Reveals the mission's requirements, objectives and possible rewards.",
+      "items": [
+        "Finish Gear Up, Lab Fees, Just a Scratch and Unwanted Attention before attempting this mission.",
+        "Speak to Mandy at the marker and follow her into the house.",
+        "Look for the plunger on the bathroom floor opposite the bedroom, then interact with the kitchen sink.",
+        "Follow the right-stick and trigger prompts to finish both repair actions. Check outside for the optional cigar before leaving."
+      ],
+      "note": "This is a household-repair mission. Follow the game prompts rather than assuming every interaction advances the story.",
+      "source": {
+        "label": "PowerPyx — Pipework walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/"
+      }
     }
   }
 }
