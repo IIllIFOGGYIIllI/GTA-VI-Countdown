@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-12-02",
+  "policy": "Manual review. Story detail is not pre-cached, rendered or fetched until a visitor intentionally reveals the matching guide entry. All external sources may include further spoilers.",
+  "entries": {
+    "unwanted-attention": {
+      "title": "Unwanted Attention — Chapter 1 Mission Walkthrough",
+      "warning": "Contains specific mission objectives, locations and a reward. Stop reading if you have not played this mission.",
+      "items": [
+        "Meet Cal at his marker and take his pickup toward Hamlet.",
+        "At the impound, locate the red Imponte Phoenix; the WAiNK phone scanner can help identify it.",
+        "Get into the impound, release the car, and complete the hotwire interaction when prompted.",
+        "Drive out and break police line-of-sight without destroying the Phoenix.",
+        "Visit Pay 'n' Spray to repair and change the car's appearance, then deliver it to Brian's garage.",
+        "Complete the final objective relating to Jason's appearance. The mission introduces police recognition and the scanner."
+      ],
+      "note": "Some guide sites differ on minor sequencing; follow your in-game objective prompts. This is a paraphrased strategy overview, not a transcript.",
+      "source": {
+        "label": "Mission steps and rewards — gta.guide",
+        "url": "https://gta.guide/gta-6/missions/unwanted-attention"
+      }
+    },
+    "chapter-one-warning": {
+      "title": "Chapter 1 — Recalibration: Point of No Return",
+      "warning": "Explicit Chapter 1 transition spoilers, including the mission name and a change of home.",
+      "items": [
+        "Before starting Recalibration (Talk to Lucia), create a separate manual save and keep it untouched.",
+        "Finish any Chapter 1-exclusive optional errands you want to experience before proceeding.",
+        "The mission starts a linked sequence that restricts ordinary free-roam until Chapter 2.",
+        "Guides report that your original Key Lento home becomes permanently unavailable after this transition; plan your saved game accordingly.",
+        "If you want to replay the chapter's earlier locations and activities later, use that manual save rather than relying on mission replay."
+      ],
+      "note": "The official 100% checklist does not require every Chapter 1 side errand; the warning is about preserving your own experience, not forcing completion.",
+      "source": {
+        "label": "Chapter 1 Recalibration walkthrough — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+      }
+    },
+    "late-money": {
+      "title": "Later Chapters — Vehicle Registration And Income",
+      "warning": "Contains chapter unlock timings and gameplay-system progression.",
+      "items": [
+        "After Chapter 2 progression, Pay 'n' Spray can register some stolen vehicles to your collection. Compare the registration cost with their actual value.",
+        "The Scooter Bros phone app can summon eligible personal vehicles once the associated functionality becomes available.",
+        "More lucrative robberies, fences and specialist operations open as the story advances. You do not need to grind every small shop during Chapter 1.",
+        "Your best late-game route depends on which facilities, upgrades and activities you have already unlocked."
+      ],
+      "note": "The precise order and timing can vary by mission choice. Check your map, phone messages and current in-game prompts.",
+      "source": {
+        "label": "Gameplay tips and progression — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-tips-tricks/"
+      }
+    },
+    "completion-details": {
+      "title": "100% Completion — Requirement Preview",
+      "warning": "Reveals several later-game activity categories and objective totals.",
+      "items": [
+        "The in-game 100% tracker becomes available after the main story, under Progress > Stats > 100% Completion.",
+        "You can work on many requirements earlier. Completion guides report that the 100% target is not blocked by the small number of missable side activities.",
+        "Activities include gang operations, robberies, exploration discoveries, races, shooting ranges, drone time trials and more.",
+        "Among the tracked categories are any 200 base-model vehicle scans and 100 studied animal types; confirm your personal outstanding totals against the in-game tracker.",
+        "Use a category-by-category plan instead of attempting to clear every icon on the map in one session."
+      ],
+      "note": "Fan-guide counts can be corrected after updates. Treat your in-game tracker as authoritative for your save.",
+      "source": {
+        "label": "100% Completion checklist — PowerPyx",
+        "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+      }
+    }
+  }
+}
