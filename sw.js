@@ -1,11 +1,16 @@
-/* Vice City Hub · PWA v4.3 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v5';
+/* Vice City Hub · PWA v4.4 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v6';
 const CORE=[
   "./",
   "./index.html",
   "./player-hub.html",
   "./leonida-map.html",
   "./story-journal.html",
+  "./guides.html",
+  "./guide-beginners.html",
+  "./guide-money-police.html",
+  "./guide-missions.html",
+  "./guide-completion.html",
   "./countdown-archive.html",
   "./launch-info.html",
   "./launch-kit.html",
@@ -22,16 +27,18 @@ const CORE=[
   "./assets/mobile-experience.css?v=2.3.0",
   "./assets/site-pages.css?v=4.1.0",
   "./assets/story-journal.css?v=4.3.0",
+  "./assets/guides.css?v=4.4.0",
+  "./assets/guides.js?v=4.4.0",
   "./assets/leonida-map.css?v=4.2.0",
   "./assets/leonida-map.js?v=4.2.0",
-  "./assets/hub-home.css?v=4.3.0",
+  "./assets/hub-home.css?v=4.4.0",
   "./assets/hub-home.js?v=4.2.0",
   "./assets/player-hub.js?v=4.0.0",
   "./assets/after-launch.css?v=1.0.1",
   "./assets/after-launch.js?v=4.2.0",
   "./assets/launch-mode.css?v=2.4.0",
   "./assets/cinematic-launch.css?v=3.8.1",
-  "./assets/site-pages.js?v=4.3.0",
+  "./assets/site-pages.js?v=4.4.0",
   "./app.js?v=3.1.0",
   "./assets/cinematic-launch.js?v=3.7.0",
   "./assets/region-clock.js?v=3.1.0",
@@ -94,6 +101,13 @@ self.addEventListener('fetch',event=>{
           (await caches.match('./index.html')) || Response.error();
       }
     })());
+    return;
+  }
+
+  // Story walkthrough data is intentionally NEVER pre-cached or saved by our SW.
+  // The Guides UI requests it only after explicit visitor consent.
+  if(url.pathname.endsWith('/data/guides-spoilers.json')){
+    event.respondWith(fetch(request,{cache:'no-store'}));
     return;
   }
 
