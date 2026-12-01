@@ -9,7 +9,7 @@ let revealPromise=null;
 const getSpoilers=()=>{
  if(!revealPromise)revealPromise=fetch('./data/guides-spoilers.json?v=4.5.0',{cache:'no-store'})
   .then(r=>{if(!r.ok)throw Error('Spoiler guide unavailable');return r.json();})
-  .then(data=>{if(!data||data.schema!==1||!data.entries)throw Error('Invalid guide data');return data.entries;})
+  .then(data=>{if(!data||data.schema!==2||!data.entries)throw Error('Invalid guide data');return data.entries;})
   .catch(err=>{revealPromise=null;throw err;});
  return revealPromise;
 };
