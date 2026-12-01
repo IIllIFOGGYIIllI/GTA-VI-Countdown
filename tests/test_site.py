@@ -1,4 +1,4 @@
-"""Vice City Hub v4.3: separate Story Journal, maps, news, spoiler and PWA contracts."""
+"""Vice City Hub v4.6: separate Story Journal, maps, news, spoiler and PWA contracts."""
 import json
 import re
 import unittest
@@ -20,6 +20,13 @@ PAGE_SECTIONS={
     'guide-completion.html':{'guide-completion','guide-completion-tips','guide-planner'},
     'guide-exploration.html':{'guide-exploration'},
     'guide-controls.html':{'guide-controls'},
+    'guide-chapter-2.html':{'guide-chapter-2'},
+    'guide-chapter-3.html':{'guide-chapter-3'},
+    'guide-chapter-4.html':{'guide-chapter-4'},
+    'guide-chapter-5.html':{'guide-chapter-5'},
+    'guide-trophies.html':{'guide-trophies'},
+    'guide-collectibles.html':{'guide-collectibles'},
+    'guide-choices.html':{'guide-choices'},
     'launch-info.html':{'launch-hub','milestones'},
     'launch-kit.html':{'launch-kit'},
     'after-launch.html':{'after-launch','after-news','after-explore','after-checklist'},
@@ -42,6 +49,13 @@ MODULES={
     'guide-completion.html':{'assets/guides.js','assets/guides-tracker.js'},
     'guide-exploration.html':{'assets/guides.js'},
     'guide-controls.html':{'assets/guides.js'},
+    'guide-chapter-2.html':{'assets/guides.js'},
+    'guide-chapter-3.html':{'assets/guides.js'},
+    'guide-chapter-4.html':{'assets/guides.js'},
+    'guide-chapter-5.html':{'assets/guides.js'},
+    'guide-trophies.html':{'assets/guides.js'},
+    'guide-collectibles.html':{'assets/guides.js','assets/guide-personal.js'},
+    'guide-choices.html':{'assets/guides.js'},
     'launch-info.html':{'assets/region-clock.js'},
     'launch-kit.html':{'assets/region-clock.js','assets/launch-week.js'},
     'after-launch.html':{'assets/region-clock.js','assets/after-launch.js'},
@@ -166,7 +180,7 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v7",sw)
+        self.assertIn("vice-city-hub-v8",sw)
     def test_pwa_and_multiroute_shortcuts(self):
         m=json.loads((ROOT/'manifest.webmanifest').read_text(encoding='utf-8'))
         urls={x['url'] for x in m['shortcuts']}
@@ -317,9 +331,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-guide-reveal="completion-details"',self.pages['guide-completion.html'])
         for file in ('guides.html','guide-beginners.html','guide-money-police.html',
                      'guide-missions.html','guide-completion.html',
-                     'guide-exploration.html','guide-controls.html'):
-            self.assertIn('assets/guides.js?v=4.5.1',self.pages[file])
-            self.assertIn('assets/guides.css?v=4.5.0',self.pages[file])
+                     'guide-exploration.html','guide-controls.html',
+                     'guide-chapter-2.html','guide-chapter-3.html','guide-chapter-4.html',
+                     'guide-chapter-5.html','guide-trophies.html','guide-collectibles.html',
+                     'guide-choices.html'):
+            self.assertIn('assets/guides.js?v=4.6.0',self.pages[file])
+            self.assertIn('assets/guides.css?v=4.6.0',self.pages[file])
             self.assertIn('href="./guides.html"',self.pages[file])
             self.assertNotIn('The Story Shield',self.pages[file])
         self.assertIn('id="guide-planner"',self.pages['guide-completion.html'])
@@ -332,6 +349,32 @@ class SiteTests(unittest.TestCase):
 
         self.assertNotIn('impound lot in Hamlet',self.pages['guide-missions.html'].lower())
         self.assertIn('href="./guides.html#guide-directory"',self.pages['index.html'])
+
+    def test_extended_guides_are_separate_and_spoiler_gated(self):
+        data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['schema'],2)
+        self.assertGreaterEqual(len(data['entries']),24)
+        self.assertEqual(self.pages['guides.html'].count('class="guide-directory-card"'),13)
+        self.assertIn('13 guides available',self.pages['guides.html'])
+        sw=(ROOT/'sw.js').read_text(encoding='utf-8')
+        self.assertNotIn('guides-spoilers.json',sw.split('];',1)[0])
+        self.assertIn('./assets/guide-personal.js?v=4.6.0',sw)
+        self.assertIn('guide-chapter-2.html',self.pages['guide-missions.html'])
+        for chapter in range(2,6):
+            html=self.pages[f'guide-chapter-{chapter}.html']
+            self.assertIn(f'data-guide-reveal="chapter-{chapter}-milestones"',html)
+            self.assertIn(f'data-guide-reveal="chapter-{chapter}-preparation"',html)
+            self.assertIn(f'chapter-{chapter}-milestones',data['entries'])
+            self.assertIn(f'chapter-{chapter}-preparation',data['entries'])
+            self.assertNotIn('data/guides-spoilers.json',html)
+        trophies=self.pages['guide-trophies.html']
+        self.assertIn('data-guide-reveal="trophy-story-examples"',trophies)
+        self.assertIn('data-guide-reveal="trophy-finale"',trophies)
+        self.assertIn('data-guide-reveal="choices-bridge"',self.pages['guide-choices.html'])
+        collectibles=self.pages['guide-collectibles.html']
+        self.assertIn('data-guide-progress-group="collectibles"',collectibles)
+        self.assertIn('assets/guide-personal.js?v=4.6.0',collectibles)
+        self.assertIn('vice-city-hub-collectible-plan-v1',(ROOT/'assets/guide-personal.js').read_text(encoding='utf-8'))
 
     def test_classic_vice_city_history_and_spoiler_reveal(self):
         page=self.pages['vice-city-history.html']
@@ -373,7 +416,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v7',worker)
+        self.assertIn('vice-city-hub-v8',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
         self.assertIn('vice-city-history.js?v=3.4.3',worker)
         # The historical images can be fetched normally, but optional GTA VI
@@ -451,7 +494,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('GrandFireworks',cinema)
         self.assertIn('assets/cinematic-launch.js?v=3.7.0',home)
         for page in self.pages.values():
-            self.assertIn('assets/site-pages.js?v=4.5.0',page)
+            self.assertIn('assets/site-pages.js?v=4.6.0',page)
 
     def test_obs_browser_scene_isolation_and_release_contract(self):
         scenes=('starting','countdown','ending')
