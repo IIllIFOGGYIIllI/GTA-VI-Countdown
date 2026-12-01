@@ -37,7 +37,7 @@ MODULES={
     'guide-beginners.html':{'assets/guides.js'},
     'guide-money-police.html':{'assets/guides.js'},
     'guide-missions.html':{'assets/guides.js'},
-    'guide-completion.html':{'assets/guides.js'},
+    'guide-completion.html':{'assets/guides.js','assets/guides-tracker.js'},
     'launch-info.html':{'assets/region-clock.js'},
     'launch-kit.html':{'assets/region-clock.js','assets/launch-week.js'},
     'after-launch.html':{'assets/region-clock.js','assets/after-launch.js'},
@@ -285,6 +285,12 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(data['schema'],2)
         self.assertGreaterEqual(len(data['entries']),11)
         self.assertEqual(len(data['entries']['completion-master-tracker']['requirements']),35)
+        self.assertIn('assets/guides-tracker.js?v=4.5.0',self.pages['guide-completion.html'])
+        self.assertIn('./assets/guides-tracker.js?v=4.5.0',sw)
+        self.assertIn('data-guide-reveal="completion-master-tracker"',self.pages['guide-completion.html'])
+        self.assertIn('35',self.pages['guide-completion.html'])
+        self.assertNotIn('completion-master-tracker',self.pages['guide-beginners.html'])
+
         self.assertIn('unwanted-attention',data['entries'])
         self.assertIn('chapter-one-warning',data['entries'])
         self.assertIn('completion-details',data['entries'])
