@@ -33,6 +33,11 @@ async function main(){
    ['player-hub.html','player-hub'],
    ['leonida-map.html','leonida-map'],
    ['story-journal.html','story-intro'],
+   ['guides.html','guides-intro'],
+   ['guide-beginners.html','guide-beginners'],
+   ['guide-money-police.html','guide-money-police'],
+   ['guide-missions.html','guide-missions'],
+   ['guide-completion.html','guide-completion'],
    ['launch-info.html','milestones'],
    ['launch-kit.html','launch-kit'],
    ['after-launch.html','after-launch'],
@@ -103,6 +108,47 @@ async function main(){
     assert.ok(Number.parseInt(await page.locator('#map-zoom').textContent(),10)>100);
     await page.locator('#map-reset').click();
     assert.equal(await page.locator('#map-zoom').textContent(),'100%');
+    assert.deepEqual(errors,[]);
+   }finally{await ctx.close();}
+  });
+  await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage(),errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(BASE+'guides.html',{waitUntil:'load'});
+    assert.equal(await page.locator('#guide-directory').isVisible(),true);
+    assert.equal(await page.locator('.guide-directory-card:visible').count(),4);
+    await page.locator('#guides-search').fill('completion');
+    assert.equal(await page.locator('.guide-directory-card:visible').count(),1);
+    await page.locator('#guides-search').fill('');
+    await page.goto(BASE+'guide-missions.html',{waitUntil:'load'});
+    let networkCalls=0;
+    page.on('request',request=>{if(request.url().includes('data/guides-spoilers.json'))networkCalls++;});
+    const reveal=page.locator('[data-guide-reveal="unwanted-attention"]');
+    const panel=page.locator('#mission-unwanted-reveal');
+    assert.equal(await panel.isVisible(),false);
+    assert.equal(networkCalls,0);
+    await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:true})));
+    await page.reload({waitUntil:'load'});
+    await page.locator('[data-guide-reveal="unwanted-attention"]').click();
+    assert.equal(await page.locator('#mission-unwanted-reveal').isVisible(),false);
+    assert.equal(networkCalls,0,'Strict lock must prevent spoiler JSON requests');
+    await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:false})));
+    await page.reload({waitUntil:'load'});
+    await page.locator('[data-guide-reveal="unwanted-attention"]').click();
+    await page.locator('#mission-unwanted-reveal').waitFor({state:'visible'});
+    assert.equal(networkCalls,1);
+    assert.match(await page.locator('#mission-unwanted-reveal').textContent(),/Imponte Phoenix/i);
+    await page.locator('[data-guide-reveal="unwanted-attention"]').click();
+    assert.equal(await page.locator('#mission-unwanted-reveal').isVisible(),false);
+    assert.equal(await page.locator('#mission-unwanted-reveal').textContent(),'');
+    await page.goto(BASE+'guide-completion.html',{waitUntil:'load'});
+    await page.locator('input[data-guide-check="story"]').check();
+    await page.reload({waitUntil:'load'});
+    assert.equal(await page.locator('input[data-guide-check="story"]').isChecked(),true);
+    await page.locator('#guide-reset').click();
+    assert.equal(await page.locator('input[data-guide-check="story"]').isChecked(),false);
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
@@ -497,8 +543,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v5')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v5');
+      if(!keys.includes('vice-city-hub-v6')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v6');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
