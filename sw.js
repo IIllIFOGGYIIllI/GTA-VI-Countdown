@@ -32,7 +32,6 @@ const CORE=[
   "./assets/guides.css?v=4.5.0",
   "./assets/guides-tracker.js?v=4.5.0",
   "./assets/guides.js?v=4.5.1",
-  "./assets/guides-tracker.js?v=4.5.0",
   "./assets/leonida-map.css?v=4.2.0",
   "./assets/leonida-map.js?v=4.2.0",
   "./assets/hub-home.css?v=4.4.0",
