@@ -105,5 +105,29 @@
    }catch{}
   });
  }
+
+ if(page.startsWith('guide')||page.startsWith('mission')){
+ const seen=new Set();
+ document.querySelectorAll('main a[href^="https://"]').forEach(a=>{
+  if(a.closest('.source-credit'))return;
+  const u=new URL(a.href);if(!/(powerpyx\.com|gtabase\.com|gta\.guide|openleonida\.com|pcgamer\.com|fbritoferreira\.github\.io)/i.test(u.hostname))return;
+  const s=u.pathname.toLowerCase();let dest='./guide-knowledge.html',label='Browse Knowledge Base';
+  if(/troph|achievement|platinum/.test(s)){dest='./guide-all-trophies.html';label='Browse All Trophies';}
+  else if(/vehicle|car-list/.test(s)){dest='./guide-vehicles.html';label='Browse Vehicle Catalogue';}
+  else if(/weapon|gun-list/.test(s)){dest='./guide-weapons.html';label='Browse Weapon Catalogue';}
+  else if(/100-completion|100-percent|completion-checklist/.test(s)){dest='./guide-requirements.html';label='Browse All Completion Requirements';}
+  else if(/collectib|map|stunt|flamingo|waink/.test(s)){dest='./guide-collectible-directory.html';label='Browse Collectible Locations';}
+  else if(/endings|choices|consequences/.test(s)){dest='./guide-choices.html';label='Read Story Choices Guide';}
+  else if(/mission|walkthrough/.test(s)){dest='./guide-mission-objectives.html';label='Browse Mission Objectives';}
+  const credit=document.createElement('details');credit.className='source-credit';const summary=document.createElement('summary');summary.textContent='Source Attribution (External)';
+  const parent=a.parentElement;
+  if(parent.tagName==='P'||parent.tagName==='SPAN'||parent.tagName==='LI'){const anchor=document.createElement('span');anchor.textContent='Source attribution below';a.replaceWith(anchor);parent.after(credit);}
+  else a.before(credit);
+  credit.append(summary,a);
+  if(!seen.has(dest)&&new URL(dest,location.href).pathname!==location.pathname){const local=document.createElement('a');local.href=dest;local.textContent=label+' ↗';local.className='local-reference-link';credit.before(local);seen.add(dest);}
+ });
+ document.querySelectorAll('main .guide-source-note').forEach(p=>{if(p.querySelector('a[href^="https://creativecommons.org"]')&&!p.closest('details')){const credit=document.createElement('details');credit.className='source-credit';const summary=document.createElement('summary');summary.textContent='Data Credits And Licence';p.before(credit);credit.append(summary,p);}});
+ }
+
  document.querySelector('#current-year')?.replaceChildren(String(new Date().getFullYear()));
 })();

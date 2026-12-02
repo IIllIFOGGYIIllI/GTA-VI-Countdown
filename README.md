@@ -297,3 +297,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 
 - All records from 15 openly licensed catalogue exports are staged into static site JSON at deployment; no visitor-side external API requests. GTA Town CC BY 4.0; GTA Atlas CC BY-SA 4.0; GTA6Gang CC BY 4.0. Source records and licenses retained, no fabricated fields. Minimum coverage checked against publisher counts at 2 Dec 2026; unavailable source builds fail rather than publish a partial sample, or retain a validated dated cache.
 - Independent searchable, grouped, paginated catalogue pages with expandable fields, individual local tracking and JSON backups. All catalogue data requires deliberate reveal, is blocked by Strict Spoiler Lock, and is not pre-cached. Existing guides and trackers are retained. Current sources do not guarantee every in-game item or every objective has been discovered; mission objectives are a separate licensed dataset.
+
+## v5.0.1 — Native-first browsing
+
+- Third-party guide links collapsed as citations; matching native catalogue destinations are presented first. The external map iframe is replaced by a local searchable coordinate plot with shared collectible progress. Plot is not a road or terrain map. Source credits remain available. Minimum collectible snapshot now 4,310 rows.

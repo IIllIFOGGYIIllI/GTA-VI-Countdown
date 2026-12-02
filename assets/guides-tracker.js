@@ -54,7 +54,7 @@ window.ViceGuideTracker=Object.freeze({
   actions.append(exportButton,resetButton);
   const citation=make('a',entry.source.label+' ↗','guide-source');
   citation.href=entry.source.url;citation.target='_blank';citation.rel='noopener noreferrer';
-  panel.replaceChildren(title,warning,summary,progress,controls,list,actions,note,make('p',entry.note||'','guide-source-note'),citation);
+  const credit=make('details',undefined,'source-credit');credit.append(make('summary','Source Attribution (External)'),citation);panel.replaceChildren(title,warning,summary,progress,controls,list,actions,note,make('p',entry.note||'','guide-source-note'),credit);
   const refresh=(write=false)=>{
    let complete=0;
    const counts={story:0,explore:0,discovery:0};

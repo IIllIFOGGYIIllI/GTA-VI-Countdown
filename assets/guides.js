@@ -31,7 +31,7 @@ function renderEntry(panel,entry){
  const note=document.createElement('p');note.className='guide-source-note';note.textContent=entry.note||'';
  const link=document.createElement('a');link.textContent=entry.source.label+' ↗';link.href=entry.source.url;
  link.target='_blank';link.rel='noopener noreferrer';link.className='guide-source';
- panel.replaceChildren(title,alert,list,note,link);
+ const credit=document.createElement('details');credit.className='source-credit';const summary=document.createElement('summary');summary.textContent='Source Attribution (External)';credit.append(summary,link);panel.replaceChildren(title,alert,list,note,credit);
  if(Array.isArray(entry.links)){const nav=document.createElement('div');nav.className='guide-footer-links';for(const item of entry.links){if(!/^\.\/mission-ch[2-5]-\d{2}\.html$/.test(item.url))continue;const a=document.createElement('a');a.href=item.url;a.textContent=item.label+' ↗';nav.append(a);}panel.append(nav);}
 }
 for(const button of revealControls){

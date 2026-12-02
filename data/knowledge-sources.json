@@ -62,7 +62,7 @@
       "title": "Collectible Locations",
       "description": "Search individual collectible and pickup records, sets and recorded coordinates.",
       "provider": "town",
-      "expected": 4069,
+      "expected": 4310,
       "remote": "collectibles",
       "url": "https://gtatown.com/creators/data/collectibles.json"
     },

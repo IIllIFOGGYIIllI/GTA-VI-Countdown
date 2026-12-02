@@ -266,7 +266,7 @@ async function main(){
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{
     const page=await ctx.newPage();let requests=0;
-    await page.route('https://fbritoferreira.github.io/**',route=>route.fulfill({body:'<html><body>Map test fixture</body></html>',contentType:'text/html'}));
+    await page.route('**/data/knowledge/collectibles.json',route=>route.fulfill({json:{schema:1,importedAt:'2026-12-03',rows:[{id:'test-card',name:'Card 1',group:'card',fields:{x:10,y:20}}]}}));
     await page.route('https://www.rockstargames.com/VI/_next/static/media/**',route=>route.abort());
     page.on('request',r=>{if(r.url().includes('guides-spoilers.json'))requests++;});
     await page.goto(BASE+'mission-gear-up.html');
@@ -282,9 +282,9 @@ async function main(){
     await page.reload();await page.locator('#collect-map-load').click();
     assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
     await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:false})));
-    await page.reload();await page.locator('#collect-map-category').selectOption('card');
+    await page.reload();
     await page.locator('#collect-map-load').click();
-    assert.match(await page.locator('#collect-map-frame iframe').getAttribute('src'),/kinds=card/);
+    await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('#collect-map-category').selectOption('card');assert.match(await page.locator('#collect-map-page').textContent(),/1 results/);assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
     await page.locator('#collect-map-hide').click();
     assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
    }finally{await ctx.close();}

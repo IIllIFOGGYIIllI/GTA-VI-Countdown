@@ -1,5 +1,5 @@
 /* Vice City Hub · PWA v5.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v12';
+const CACHE='vice-city-hub-v13';
 const CORE=[
   "./",
   "./index.html",
@@ -64,6 +64,7 @@ const CORE=[
   "./guide-requirements.html",
   "./guide-wildlife.html",
   "./assets/knowledge.js?v=5.0.0",
+  "./assets/native-collectibles.js?v=5.0.1",
   "./assets/knowledge.css?v=5.0.0",
   "./guide-vehicles.html",
   "./guide-weapons.html",
