@@ -78,6 +78,20 @@ async function main(){
    ['guide-vehicles.html','guide-vehicles'],
    ['guide-weapons.html','guide-weapons'],
    ['guide-missables.html','guide-missables'],
+   ['guide-knowledge.html','guide-knowledge'],
+   ['guide-all-missions.html','guide-all-missions'],
+   ['guide-all-trophies.html','guide-all-trophies'],
+   ['guide-collectible-directory.html','guide-collectible-directory'],
+   ['guide-location-directory.html','guide-location-directory'],
+   ['guide-challenges.html','guide-challenges'],
+   ['guide-cheats.html','guide-cheats'],
+   ['guide-mission-objectives.html','guide-mission-objectives'],
+   ['guide-characters.html','guide-characters'],
+   ['guide-properties.html','guide-properties'],
+   ['guide-interiors.html','guide-interiors'],
+   ['guide-collection-sets.html','guide-collection-sets'],
+   ['guide-requirements.html','guide-requirements'],
+   ['guide-wildlife.html','guide-wildlife'],
    ['leonida-files.html','intel'],
    ['vice-city-history.html','history'],
    ['media.html','media'],
@@ -154,7 +168,7 @@ async function main(){
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE+'guides.html',{waitUntil:'load'});
     assert.equal(await page.locator('#guide-directory').isVisible(),true);
-    assert.equal(await page.locator('.guide-directory-card:visible').count(),28);
+    assert.equal(await page.locator('.guide-directory-card:visible').count(),29);
     await page.locator('#guides-search').fill('unwanted attention');
     assert.equal(await page.locator('.guide-directory-card:visible').count(),1);
     await page.locator('#guides-reset').click();

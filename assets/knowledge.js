@@ -1,0 +1,37 @@
+(()=>{'use strict';
+const app=document.querySelector('[data-catalogue]');if(!app)return;
+const $=id=>document.getElementById(id),type=app.dataset.catalogue,panel=$('knowledge-panel'),status=$('knowledge-status'),reveal=$('knowledge-reveal'),list=$('knowledge-list');
+const key='vc-knowledge-progress-v1',own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+let state={};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(obj(saved))state=saved;}catch{}
+let payload=null,rows=[],page=0,seq=0;const size=35;
+const locked=()=>document.documentElement.classList.contains('vc-strict-spoilers');
+const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const label=x=>String(x).replace(/[_-]/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b\w/g,c=>c.toUpperCase());
+const flat=(v,depth=0)=>{if(v==null)return '';if(depth>6)return '';if(Array.isArray(v))return v.map(x=>flat(x,depth+1)).filter(Boolean).join('\n');if(obj(v))return Object.entries(v).map(([k,x])=>label(k)+': '+flat(x,depth+1)).join('\n');return String(v);};
+const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;};
+const group=r=>r.group||'Unclassified',done=r=>state[type]?.[r.id]===true;
+function save(){try{localStorage.setItem(key,JSON.stringify(state));return true;}catch{status.textContent='Progress storage unavailable.';return false;}}
+function setDone(r,v){const current=obj(state[type])?state[type]:{};state={...state,[type]:{...current,[r.id]:v}};save();}
+function safeLink(url){try{const u=new URL(url);return u.protocol==='https:'?u.href:null;}catch{return null;}}
+function render(){if(!payload||locked()||panel.hidden)return;const q=norm($('knowledge-search').value).trim().split(/\s+/).filter(Boolean),g=$('knowledge-group').value,sort=$('knowledge-sort').value,remaining=$('knowledge-outstanding').checked;
+ let matches=rows.filter(r=>(!g||group(r)===g)&&(!remaining||!done(r))&&q.every(t=>r.search.includes(t)));
+ if(sort!=='default')matches.sort((a,b)=>a.name.localeCompare(b.name)*(sort==='za'?-1:1));const pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
+ $('knowledge-count').textContent=matches.length.toLocaleString()+' matching / '+rows.length.toLocaleString()+' records · '+rows.filter(done).length.toLocaleString()+' tracked';
+ $('knowledge-page').textContent='Page '+(page+1)+' of '+pages;$('knowledge-prev').disabled=page===0;$('knowledge-next').disabled=page>=pages-1;
+ const fragment=document.createDocumentFragment();
+ for(const r of matches.slice(page*size,(page+1)*size)){const item=make('details',undefined,'knowledge-record');item.classList.toggle('is-done',done(r));item.id='record-'+r.id;
+ item.append(make('summary',r.name+' · '+group(r)+(done(r)?' · Tracked':'')));
+ const dl=make('dl');for(const [k,v] of Object.entries(r.fields)){if(v===null||v===''||typeof v==='undefined'||['id','slug','name','title'].includes(k))continue;const value=flat(v);if(!value)continue;dl.append(make('dt',label(k)),make('dd',value));}item.append(dl);
+ const l=make('label');const check=make('input');check.type='checkbox';check.checked=done(r);l.append(check,document.createTextNode(' Mark As Tracked'));check.addEventListener('change',()=>{setDone(r,check.checked);item.classList.toggle('is-done',check.checked);if(remaining)render();else{item.querySelector('summary').textContent=r.name+' · '+group(r)+(check.checked?' · Tracked':'');$('knowledge-count').textContent=matches.length.toLocaleString()+' matching / '+rows.length.toLocaleString()+' records · '+rows.filter(done).length.toLocaleString()+' tracked';}});item.append(l);
+ const u=safeLink(r.source);if(u){const a=make('a','Source Record ↗','guide-source');a.href=u;a.target='_blank';a.rel='noopener noreferrer';item.append(a);}fragment.append(item);}
+ if(!matches.length)fragment.append(make('p','No matching records. Try another search or group.'));
+ list.replaceChildren(fragment);}
+function hide(){seq++;payload=null;rows=[];list.replaceChildren();panel.hidden=true;reveal.disabled=false;reveal.setAttribute('aria-expanded','false');reveal.textContent='Reveal Catalogue';status.textContent=locked()?'Strict Spoiler Lock is enabled. Change preferences in The App to reveal.':'Catalogue hidden.';}
+async function open(){if(locked()){hide();return;}if(!panel.hidden){hide();return;}const ticket=++seq;reveal.disabled=true;status.textContent='Loading the locally published catalogue…';try{const res=await fetch('./data/knowledge/'+type+'.json',{cache:'no-store'});if(!res.ok)throw Error('Unavailable');const data=await res.json();if(data.schema!==1||!Array.isArray(data.rows)||!data.rows.length)throw Error('Invalid catalogue');if(ticket!==seq||locked())return;payload=data;rows=data.rows.map(r=>({...r,search:norm(r.name+' '+r.group+' '+flat(r.fields))}));const select=$('knowledge-group');select.replaceChildren(new Option('All Groups',''));for(const name of [...new Set(rows.map(group))].sort((a,b)=>a.localeCompare(b)))select.append(new Option(name,name));panel.hidden=false;reveal.setAttribute('aria-expanded','true');reveal.textContent='Hide Catalogue';status.textContent=rows.length.toLocaleString()+' source records · Published snapshot '+data.importedAt+' · '+data.license;page=0;render();}catch{if(ticket===seq)status.textContent='Catalogue data is not available in this build. Check deployment status and retry; no sample data is substituted.';}finally{if(ticket===seq)reveal.disabled=false;}}
+reveal.addEventListener('click',open);document.addEventListener('vice:preferences',()=>{if(locked())hide();});window.addEventListener('pageshow',()=>{if(locked())hide();});
+for(const id of ['knowledge-search','knowledge-group','knowledge-sort','knowledge-outstanding'])$(id).addEventListener(id==='knowledge-search'?'input':'change',()=>{page=0;render();});
+$('knowledge-prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});$('knowledge-next').addEventListener('click',()=>{page++;render();});
+$('knowledge-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({schema:1,progress:state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=make('a');a.href=url;a.download='vice-city-hub-catalogue-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('knowledge-import').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file||file.size>2000000)throw Error();const data=JSON.parse(await file.text());if(data.schema!==1||!obj(data.progress))throw Error();const valid={};for(const [category,items] of Object.entries(data.progress)){if(!/^[a-z][a-z-]{0,30}$/.test(category)||['constructor','prototype','__proto__'].includes(category)||!obj(items))continue;valid[category]=Object.fromEntries(Object.entries(items).filter(([id,v])=>/^[a-zA-Z0-9_-]{1,100}$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)&&typeof v==='boolean'));}if(!confirm('Merge the catalogue progress backup?'))return;for(const [category,items] of Object.entries(valid))state={...state,[category]:{...(state[category]||{}),...items}};save();render();status.textContent='Catalogue progress restored.';}catch{status.textContent='Invalid progress backup.';}finally{e.target.value='';}});
+window.addEventListener('storage',e=>{if(e.key===key){try{const s=JSON.parse(e.newValue||'{}');if(obj(s))state=s;}catch{}render();}});if(locked())hide();
+})();

@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v4.9 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v11';
+/* Vice City Hub · PWA v5.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v12';
 const CORE=[
   "./",
   "./index.html",
@@ -49,6 +49,22 @@ const CORE=[
   "./mission-ch5-01.html",
   "./mission-ch5-02.html",
   "./guide-progress.html",
+  "./guide-knowledge.html",
+  "./guide-all-missions.html",
+  "./guide-all-trophies.html",
+  "./guide-collectible-directory.html",
+  "./guide-location-directory.html",
+  "./guide-challenges.html",
+  "./guide-cheats.html",
+  "./guide-mission-objectives.html",
+  "./guide-characters.html",
+  "./guide-properties.html",
+  "./guide-interiors.html",
+  "./guide-collection-sets.html",
+  "./guide-requirements.html",
+  "./guide-wildlife.html",
+  "./assets/knowledge.js?v=5.0.0",
+  "./assets/knowledge.css?v=5.0.0",
   "./guide-vehicles.html",
   "./guide-weapons.html",
   "./guide-missables.html",
@@ -146,6 +162,11 @@ self.addEventListener('fetch',event=>{
       }
     })());
     return;
+  }
+
+  // Knowledge datasets may contain spoilers: never prefetch or persist them.
+  if(url.pathname.includes('/data/knowledge/')){
+    event.respondWith(fetch(request,{cache:'no-store'}));return;
   }
 
   // Story walkthrough data is intentionally NEVER pre-cached or saved by our SW.

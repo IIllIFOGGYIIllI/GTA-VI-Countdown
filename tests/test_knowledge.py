@@ -1,0 +1,31 @@
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+spec=importlib.util.spec_from_file_location('knowledge',ROOT/'scripts/stage_knowledge.py')
+kb=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(kb)
+class KnowledgeTests(unittest.TestCase):
+    def test_normalization_preserves_fields_and_records(self):
+        data={'rows':[{'id':'one','name':'Example','class':'Muscle','price':10},{'id':'two','title':'Other','chapter':2}]}
+        rows=kb.normalize(data,2)
+        self.assertEqual(len(rows),2)
+        self.assertEqual(rows[0]['fields'],data['rows'][0])
+        self.assertEqual(rows[1]['group'],'2')
+        self.assertEqual(rows[0]['id'],kb.normalize(data,2)[0]['id'])
+        with self.assertRaises(ValueError):kb.normalize(data,3)
+    def test_all_catalogues_deploy_and_spoiler_safe(self):
+        config=kb.CONFIG['catalogues']
+        self.assertEqual(len(config),15)
+        sw=(ROOT/'sw.js').read_text()
+        deploy=(ROOT/'.github/workflows/deploy-pages.yml').read_text()
+        for key,item in config.items():
+            filename=item['slug']+'.html'
+            html=(ROOT/filename).read_text()
+            self.assertIn('data-catalogue="'+key+'"',html)
+            self.assertIn('id="knowledge-panel" hidden',html)
+            self.assertIn('./'+filename,sw)
+            self.assertIn(filename,deploy)
+        self.assertIn("url.pathname.includes('/data/knowledge/')",sw)
+        self.assertIn('stage_knowledge.py dist',deploy)

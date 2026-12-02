@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "providers": {
+    "town": {
+      "label": "Source: gtatown.com",
+      "site": "https://gtatown.com/creators/data",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "atlas": {
+      "label": "GTA Atlas (https://atlasgta.com), CC BY-SA 4.0",
+      "site": "https://atlasgta.com/data/",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "gang": {
+      "label": "Data: GTA6Gang",
+      "site": "https://gta6gang.com/pages/gta6-open-data.html",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "catalogues": {
+    "vehicles": {
+      "slug": "guide-vehicles",
+      "title": "Vehicles",
+      "description": "Search all imported base models and standout vehicles, with available specifications, prices and scan tracking.",
+      "provider": "town",
+      "expected": 560,
+      "remote": "vehicles",
+      "url": "https://gtatown.com/creators/data/vehicles.json"
+    },
+    "weapons": {
+      "slug": "guide-weapons",
+      "title": "Weapons",
+      "description": "Browse imported game weapons, unique variants, classes, statistics and collection status.",
+      "provider": "town",
+      "expected": 203,
+      "remote": "weapons",
+      "url": "https://gtatown.com/creators/data/weapons.json"
+    },
+    "missions": {
+      "slug": "guide-all-missions",
+      "title": "Mission Index",
+      "description": "Browse story, optional missions and side tasks by chapter and protagonist.",
+      "provider": "town",
+      "expected": 197,
+      "remote": "missions",
+      "url": "https://gtatown.com/creators/data/missions.json"
+    },
+    "trophies": {
+      "slug": "guide-all-trophies",
+      "title": "All Trophies And Achievements",
+      "description": "Browse all published trophies and mark each earned.",
+      "provider": "town",
+      "expected": 55,
+      "remote": "trophies",
+      "url": "https://gtatown.com/creators/data/trophies.json"
+    },
+    "collectibles": {
+      "slug": "guide-collectible-directory",
+      "title": "Collectible Locations",
+      "description": "Search individual collectible and pickup records, sets and recorded coordinates.",
+      "provider": "town",
+      "expected": 4069,
+      "remote": "collectibles",
+      "url": "https://gtatown.com/creators/data/collectibles.json"
+    },
+    "locations": {
+      "slug": "guide-location-directory",
+      "title": "Location Directory",
+      "description": "Find named places, services, areas and map coordinates.",
+      "provider": "town",
+      "expected": 3318,
+      "remote": "locations",
+      "url": "https://gtatown.com/creators/data/locations.json"
+    },
+    "challenges": {
+      "slug": "guide-challenges",
+      "title": "Challenges",
+      "description": "Track challenge requirements, categories and targets.",
+      "provider": "town",
+      "expected": 80,
+      "remote": "challenges",
+      "url": "https://gtatown.com/creators/data/challenges.json"
+    },
+    "cheats": {
+      "slug": "guide-cheats",
+      "title": "Cheat Codes",
+      "description": "Browse published game cheat inputs and their effects. Cheats may disable saving and trophies.",
+      "provider": "town",
+      "expected": 61,
+      "remote": "cheats",
+      "url": "https://gtatown.com/creators/data/cheats.json"
+    },
+    "mission-objectives": {
+      "slug": "guide-mission-objectives",
+      "title": "Mission Objectives",
+      "description": "Detailed source-published story and side mission objective records, separate from the broader mission index.",
+      "provider": "atlas",
+      "expected": 88,
+      "remote": "missions",
+      "url": "https://atlasgta.com/data/missions.json"
+    },
+    "characters": {
+      "slug": "guide-characters",
+      "title": "Characters",
+      "description": "Browse character profiles and available cast information.",
+      "provider": "atlas",
+      "expected": 46,
+      "remote": "characters",
+      "url": "https://atlasgta.com/data/characters.json"
+    },
+    "properties": {
+      "slug": "guide-properties",
+      "title": "Properties",
+      "description": "Browse known homes and garages with available prices and facilities.",
+      "provider": "atlas",
+      "expected": 19,
+      "remote": "properties",
+      "url": "https://atlasgta.com/data/properties.json"
+    },
+    "interiors": {
+      "slug": "guide-interiors",
+      "title": "Interiors",
+      "description": "Explore documented accessible locations and interior information.",
+      "provider": "atlas",
+      "expected": 37,
+      "remote": "interiors",
+      "url": "https://atlasgta.com/data/interiors.json"
+    },
+    "collection-sets": {
+      "slug": "guide-collection-sets",
+      "title": "Collectible Sets",
+      "description": "Browse published collection categories and completion requirements.",
+      "provider": "atlas",
+      "expected": 39,
+      "remote": "collectibles",
+      "url": "https://atlasgta.com/data/collectibles.json"
+    },
+    "completion": {
+      "slug": "guide-requirements",
+      "title": "100% Requirements",
+      "description": "Read and track all published checklist entries. Compare with your in-game progress.",
+      "provider": "atlas",
+      "expected": 35,
+      "remote": "completion",
+      "url": "https://atlasgta.com/data/completion.json"
+    },
+    "wildlife": {
+      "slug": "guide-wildlife",
+      "title": "Wildlife",
+      "description": "Browse documented animal species, habitats and activity information where available.",
+      "provider": "gang",
+      "expected": 255,
+      "remote": "animals",
+      "url": "https://gta6gang.com/data/radio-songs.json"
+    }
+  }
+}
