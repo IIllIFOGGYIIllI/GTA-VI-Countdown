@@ -154,7 +154,7 @@
       "provider": "gang",
       "expected": 255,
       "remote": "animals",
-      "url": "https://gta6gang.com/data/radio-songs.json"
+      "url": "https://gta6gang.com/data/animals.json"
     }
   }
 }
