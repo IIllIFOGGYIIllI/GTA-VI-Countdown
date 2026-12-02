@@ -479,7 +479,17 @@
       "source": {
         "label": "View Detailed Source (May Contain More Spoilers)",
         "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
-      }
+      },
+      "links": [
+        {
+          "label": "Breakfast Run",
+          "url": "./mission-ch2-01.html"
+        },
+        {
+          "label": "Checking Out",
+          "url": "./mission-ch2-02.html"
+        }
+      ]
     },
     "chapter-2-preparation": {
       "title": "Chapter 2 — Optional Activities And Safe Preparation",
@@ -510,13 +520,31 @@
       "source": {
         "label": "View Detailed Source (May Contain More Spoilers)",
         "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
-      }
+      },
+      "links": [
+        {
+          "label": "Dealer’s Choice",
+          "url": "./mission-ch3-01.html"
+        },
+        {
+          "label": "Dubious Provenance",
+          "url": "./mission-ch3-02.html"
+        },
+        {
+          "label": "Race Against Yago",
+          "url": "./mission-ch3-03.html"
+        },
+        {
+          "label": "The Cartel Heist",
+          "url": "./mission-ch3-04.html"
+        }
+      ]
     },
     "chapter-3-preparation": {
       "title": "Chapter 3 — Choices And Time-Sensitive Side Content",
       "warning": "Names of specific Chapter 3 optional strands, payments and decisions.",
       "items": [
-        "Dealer’s Choice includes a product-quality decision that can affect the payout.",
+        "Dealer’s Choice offers a product choice; the mission walkthrough reports neither option produces a lasting cash reward.",
         "Dubious Provenance contains a trust decision; guide sources report it can affect later follow-up missions.",
         "Yago’s street-racing strand includes Race Against Yago, identified as time-sensitive and missable.",
         "Several marked missions are character-specific: pay attention to Jason-only and Lucia-only tags.",
@@ -542,7 +570,21 @@
       "source": {
         "label": "View Detailed Source (May Contain More Spoilers)",
         "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
-      }
+      },
+      "links": [
+        {
+          "label": "Child’s Play",
+          "url": "./mission-ch4-01.html"
+        },
+        {
+          "label": "This Is A Free Call From…",
+          "url": "./mission-ch4-02.html"
+        },
+        {
+          "label": "VCIA Takedown",
+          "url": "./mission-ch4-03.html"
+        }
+      ]
     },
     "chapter-4-preparation": {
       "title": "Chapter 4 — Protecting Optional Content",
@@ -573,7 +615,17 @@
       "source": {
         "label": "View Detailed Source (May Contain More Spoilers)",
         "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
-      }
+      },
+      "links": [
+        {
+          "label": "Protective Custody",
+          "url": "./mission-ch5-01.html"
+        },
+        {
+          "label": "The End Of The Road",
+          "url": "./mission-ch5-02.html"
+        }
+      ]
     },
     "chapter-5-preparation": {
       "title": "Chapter 5 — Before A Major Decision",
@@ -596,7 +648,7 @@
       "items": [
         "In Buck Me, telling Lucia about Jason’s savings is reported to improve their relationship.",
         "In Hey Arnold!, either resolution leads to the same immediate cash reward, according to the choice guide.",
-        "During Dealer’s Choice, the ‘pure’ product option is reported to pay more than the cut version.",
+        "Dealer’s Choice changes the immediate transaction reaction, but the individual PowerPyx walkthrough reports no lasting cash reward for either option.",
         "Dubious Provenance includes a trust decision; the source reports that some responses can close later follow-up events.",
         "Some decisions affect only the current scene rather than a permanent story branch."
       ],
@@ -713,6 +765,222 @@
         "label": "PowerPyx — Pipework walkthrough",
         "url": "https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/"
       }
+    },
+    "breakfast-run": {
+      "title": "Breakfast Run — Chapter 2",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Lucia; complete Slam Dunk and wait for Jason's call.",
+        "Return to the motel when the mission becomes available.",
+        "Follow the marked sequence of shop encounters and the on-screen objectives.",
+        "Return to the vehicle and clear the wanted level.",
+        "Finish the transition back to the motel."
+      ],
+      "note": "The Trust trophy and restored access to Jason are reported rewards. If the call is delayed, finish other pending missions.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/"
+      }
+    },
+    "checking-out": {
+      "title": "Checking Out — Chapter 2",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Finish the chapter's main jobs and accumulate $15,000.",
+        "Save before entering the motel room and starting the scene.",
+        "Collect the mission equipment and regroup with your partner.",
+        "Follow the character-switching prompts and the escape sequence.",
+        "During the bike section, stay near Jason until the vehicle-transfer prompt appears.",
+        "Complete the escape to begin the next chapter."
+      ],
+      "note": "Point of no return: Starlet Motel stops being your home. If the chase marker disappears after a failed checkpoint, restart the mission.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/"
+      }
+    },
+    "dealers-choice": {
+      "title": "Dealer’s Choice — Chapter 3",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Jason only; meet Dre’Quan at Jack of Hearts.",
+        "Follow Dre’Quan to the studio and then the marked meeting.",
+        "At the choice prompt, select either product option.",
+        "Complete the scripted transaction and follow the prompts through the confrontation.",
+        "Return Dre’Quan to the destination."
+      ],
+      "note": "PowerPyx reports that neither choice gives a lasting cash reward; resolving the exchange peacefully gives a Professional bonus.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough/"
+      }
+    },
+    "dubious-provenance": {
+      "title": "Dubious Provenance — Chapter 3",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Complete Dealer’s Choice.",
+        "Interact with the apartment bag and visit the antique shop in Capri.",
+        "Decide whether to accept Halifax's offer. Accepting grants a watch as collateral.",
+        "If you initially decline, you can call him later before the chapter ends.",
+        "When the follow-up becomes available, investigate the shop and motel, then follow the final investigation markers."
+      ],
+      "note": "Optional follow-ups become unavailable at the Chapter 3 transition if you never accept. They are not necessary for 100%.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/"
+      }
+    },
+    "race-against-yago": {
+      "title": "Race Against Yago — Chapter 3",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Jason only; complete Bumper to Bumper and wait for the invitation.",
+        "Check Jason's phone after completing other activities.",
+        "Go to the race marker in Salton promptly once the limited-time icon appears.",
+        "Finish the race; the published reward varies by placing."
+      ],
+      "note": "Time-sensitive side mission. Save before the invitation expires if you want to experience it.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/"
+      }
+    },
+    "cartel-heist": {
+      "title": "The Cartel Heist — Chapter 3",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Complete Hidden Charges and all other required Chapter 3 main missions.",
+        "Make a separate save before accepting Raul's invitation.",
+        "Follow the mission's approach and entry objectives, then wait for the scripted signal.",
+        "Complete the alternating Jason and Lucia objectives, including the terminal and vault sequences.",
+        "Follow the regrouping markers through the escape and vehicle sequence.",
+        "Complete the freeway escape and final scene."
+      ],
+      "note": "Reported reward: $120,000 and Break the Bank. If the heist does not appear, check unfinished Chapter 3 preparations.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/"
+      }
+    },
+    "childs-play": {
+      "title": "Child’s Play — Chapter 4",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Complete Fresh Evidence; either protagonist may start.",
+        "Meet Andrés and follow the quarry route.",
+        "Use Lucia's binoculars to locate Rafa, then follow the route to him.",
+        "Follow the prompted character switches to protect Andrés and escort Rafa.",
+        "Complete the vehicle pursuit and final rescue sequence."
+      ],
+      "note": "Family Matters and $30,000 are reported rewards. The apparent timer does not make this required story mission permanently missable.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough/"
+      }
+    },
+    "free-call": {
+      "title": "This Is A Free Call From… — Chapter 4",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Lucia only; after Lawyer Up, travel near Hamlet.",
+        "Respond promptly when Shayna contacts Lucia.",
+        "Pick her up and drive to the marked home.",
+        "Follow the conversation choices; the encounter can be resolved peacefully.",
+        "Finish the bag interaction and leave the area."
+      ],
+      "note": "Time-sensitive, optional and not needed for 100%. The payout depends on the choices; see the linked guide for details.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough/"
+      }
+    },
+    "vcia-takedown": {
+      "title": "VCIA Takedown — Chapter 4",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Complete airport preparation jobs and Headliners.",
+        "Save before beginning the operation at the planning room.",
+        "Follow the airport entry sequence and alternate between both characters as prompted.",
+        "Complete the timed terminal and cargo objectives.",
+        "Follow the aircraft and vehicle sequences to the final regrouping point.",
+        "Finish the escape with the crew."
+      ],
+      "note": "Reported rewards include $250,000 and Hi-Jacked. A unique LMG variant can be acquired during the mission; see the source.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/"
+      }
+    },
+    "protective-custody": {
+      "title": "Protective Custody — Chapter 5",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Complete Pay Abe’s Fee; either character.",
+        "Keep an untouched manual save and use Postpone if not ready for the final sequence.",
+        "Follow the penthouse and drop-off prompts.",
+        "Complete the alternating custody and escape sequences.",
+        "Use the marked interactions and follow the regrouping objectives."
+      ],
+      "note": "Point of no return: this starts the continuous final two missions. Review relationship and profile choices first.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/"
+      }
+    },
+    "end-of-the-road": {
+      "title": "The End Of The Road — Chapter 5",
+      "warning": "Contains specific mission objectives and potential story spoilers.",
+      "items": [
+        "Starting requirements: Automatically follows Protective Custody.",
+        "Select your preferred in-game loadout and armour before leaving the hangar.",
+        "Follow the alternating objectives at the penthouse and recover the required item.",
+        "Complete the rescue and escape prompts.",
+        "Follow the last destination markers, then read each ending prompt before choosing."
+      ],
+      "note": "Finishing unlocks the 100% checklist. The separate Choices guide covers branch outcomes; this summary does not identify a canonical ending.",
+      "source": {
+        "label": "PowerPyx — complete objective-by-objective walkthrough",
+        "url": "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/"
+      }
+    },
+    "missable-content": {
+      "title": "Time-Sensitive Content",
+      "warning": "Optional chapter and mission names.",
+      "items": [
+        "Chapter 1: Shirley’s rum and scooter errands are chapter-exclusive.",
+        "Chapter 2: complete optional tasks before Checking Out if you want to retain access to the motel setting.",
+        "Chapter 3: Race Against Yago is time-limited; Dubious Provenance follow-ups expire if you never accept Halifax’s proposal.",
+        "Chapter 4: Shayna’s call is time-limited and Lucia-specific.",
+        "Chapter 5: preserve a manual save before Protective Custody."
+      ],
+      "note": "The published trophy roadmap reports no missable trophies. These optional events are distinct from Platinum and 100% completion.",
+      "source": {
+        "label": "PowerPyx mission index",
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"
+      },
+      "links": [
+        {
+          "label": "Checking Out",
+          "url": "./mission-ch2-02.html"
+        },
+        {
+          "label": "Dubious Provenance",
+          "url": "./mission-ch3-02.html"
+        },
+        {
+          "label": "Race Against Yago",
+          "url": "./mission-ch3-03.html"
+        },
+        {
+          "label": "This Is A Free Call From…",
+          "url": "./mission-ch4-02.html"
+        },
+        {
+          "label": "Protective Custody",
+          "url": "./mission-ch5-01.html"
+        }
+      ]
     }
   }
 }

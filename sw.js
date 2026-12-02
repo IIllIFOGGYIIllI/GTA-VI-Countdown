@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v4.8 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v10';
+/* Vice City Hub · PWA v4.9 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v11';
 const CORE=[
   "./",
   "./index.html",
@@ -37,6 +37,23 @@ const CORE=[
   "./after-launch.html",
   "./news.html",
   "./patch-notes.html",
+  "./mission-ch2-01.html",
+  "./mission-ch2-02.html",
+  "./mission-ch3-01.html",
+  "./mission-ch3-02.html",
+  "./mission-ch3-03.html",
+  "./mission-ch3-04.html",
+  "./mission-ch4-01.html",
+  "./mission-ch4-02.html",
+  "./mission-ch4-03.html",
+  "./mission-ch5-01.html",
+  "./mission-ch5-02.html",
+  "./guide-progress.html",
+  "./guide-vehicles.html",
+  "./guide-weapons.html",
+  "./guide-missables.html",
+  "./assets/companion.js?v=4.9.0",
+  "./assets/companion.css?v=4.9.0",
   "./assets/patch-notes.css?v=4.8.0",
   "./leonida-files.html",
   "./media.html",

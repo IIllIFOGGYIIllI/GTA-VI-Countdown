@@ -285,3 +285,10 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v4.8 — Official patch notes archive
 
 - Dedicated patch notes page with four reported game builds, official notes for two, neutral summaries, and clear unpublished labels. Added to navigation, homepage, news, deployment and offline cache.
+
+## v4.9 — Gameplay and completion companion
+
+- Added 11 source-linked individual mission summaries across Chapters 2–5, reachable after explicit milestone reveal; later names and content stay out of the public page shells. Added opt-in missable-content warnings.
+- Added local trophy count and selected achievement checklist, 11 numeric collectible targets, mission completion marks, and portable JSON progress backup/merge. Existing completion tracker remains intact.
+- Added searchable starter vehicle and weapon references with external catalogue links. Not exhaustive copies of third-party databases.
+- Added separate browser QA workflow (not a production deployment gate), plus companion smoke checks at four viewport sizes.

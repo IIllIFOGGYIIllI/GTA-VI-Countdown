@@ -21,7 +21,7 @@
  document.querySelectorAll('.desktop-nav,.site-pages-menu nav').forEach(nav=>{if(nav.querySelector('a[href="./patch-notes.html"]'))return;const news=nav.querySelector('a[href="./news.html"]');if(news){const a=document.createElement('a');a.href='./patch-notes.html';a.textContent='Patch Notes';news.after(a);}});
  document.querySelectorAll('.desktop-nav a,.site-pages-menu a,.mobile-tabbar a').forEach(link=>{
   const target=new URL(link.getAttribute('href'),location.href).pathname;
-  const own=new URL(map[page],location.href).pathname;
+  const own=new URL(map[page]||(page.startsWith('mission-')||page.startsWith('guide-')?'./guides.html':'./index.html'),location.href).pathname;
   const active=target===own;
   link.classList.toggle('is-active',active);
   if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');

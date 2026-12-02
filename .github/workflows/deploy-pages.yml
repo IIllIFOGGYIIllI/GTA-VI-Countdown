@@ -35,6 +35,7 @@ jobs:
           node --check assets/leonida-map.js
           node --check assets/guides.js
           node --check assets/guide-library.js
+          node --check assets/companion.js
           node --check assets/guide-personal.js
           node --check assets/guides-tracker.js
           node --check assets/hub-home.js
@@ -60,7 +61,7 @@ jobs:
       - name: Prepare minimal static site
         run: |
           mkdir -p dist
-          cp index.html patch-notes.html mission-gone-fishing.html mission-gear-up.html mission-lab-fees.html mission-just-a-scratch.html mission-unwanted-attention.html mission-pipework.html mission-feng-shui.html mission-coming-home.html mission-shirleys-rum.html mission-bigger-fish.html guide-collectible-map.html guides.html guide-beginners.html guide-money-police.html guide-missions.html guide-completion.html guide-exploration.html guide-controls.html guide-chapter-2.html guide-chapter-3.html guide-chapter-4.html guide-chapter-5.html guide-trophies.html guide-collectibles.html guide-choices.html story-journal.html leonida-map.html player-hub.html countdown-archive.html launch-info.html launch-kit.html after-launch.html news.html leonida-files.html vice-city-history.html media.html app.html styles.css app.js sw.js manifest.webmanifest privacy.html terms.html spoilers.html dist/
+          cp index.html patch-notes.html mission-ch2-01.html mission-ch2-02.html mission-ch3-01.html mission-ch3-02.html mission-ch3-03.html mission-ch3-04.html mission-ch4-01.html mission-ch4-02.html mission-ch4-03.html mission-ch5-01.html mission-ch5-02.html guide-progress.html guide-vehicles.html guide-weapons.html guide-missables.html mission-gone-fishing.html mission-gear-up.html mission-lab-fees.html mission-just-a-scratch.html mission-unwanted-attention.html mission-pipework.html mission-feng-shui.html mission-coming-home.html mission-shirleys-rum.html mission-bigger-fish.html guide-collectible-map.html guides.html guide-beginners.html guide-money-police.html guide-missions.html guide-completion.html guide-exploration.html guide-controls.html guide-chapter-2.html guide-chapter-3.html guide-chapter-4.html guide-chapter-5.html guide-trophies.html guide-collectibles.html guide-choices.html story-journal.html leonida-map.html player-hub.html countdown-archive.html launch-info.html launch-kit.html after-launch.html news.html leonida-files.html vice-city-history.html media.html app.html styles.css app.js sw.js manifest.webmanifest privacy.html terms.html spoilers.html dist/
           cp -R assets data obs broadcast dist/
           test -s dist/broadcast/index.html
           # Pillow converts the 300 DPI official printable map to a smaller on-demand WebP.
