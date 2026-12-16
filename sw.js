@@ -1,9 +1,10 @@
 /* Vice City Hub · PWA v5.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v13';
+const CACHE='vice-city-hub-v14';
 const CORE=[
   "./",
   "./index.html",
   "./player-hub.html",
+  "./field-guide.html",
   "./leonida-map.html",
   "./story-journal.html",
   "./guides.html",
@@ -66,6 +67,7 @@ const CORE=[
   "./assets/knowledge.js?v=5.0.0",
   "./assets/native-collectibles.js?v=5.0.1",
   "./assets/knowledge.css?v=5.0.0",
+  "./assets/field-guide.css?v=1.0.0",
   "./guide-vehicles.html",
   "./guide-weapons.html",
   "./guide-missables.html",
