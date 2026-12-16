@@ -203,8 +203,8 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
         self.assertIn("vice-city-hub-v14",sw)
-        self.assertIn("\\\"./field-guide.html\\\"",pre)
-        self.assertIn("\\\"./assets/field-guide.css?v=1.0.0\\\"",pre)
+        self.assertIn('"./field-guide.html"',pre)
+        self.assertIn('"./assets/field-guide.css?v=1.0.0"',pre)
     def test_pwa_and_multiroute_shortcuts(self):
         m=json.loads((ROOT/'manifest.webmanifest').read_text(encoding='utf-8'))
         urls={x['url'] for x in m['shortcuts']}
