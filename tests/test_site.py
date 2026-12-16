@@ -459,7 +459,9 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v13',worker)
+        self.assertIn('vice-city-hub-v14',worker)
+        self.assertIn('"./field-guide.html"',worker)
+        self.assertIn('"./assets/field-guide.css?v=1.0.0"',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
         self.assertIn('vice-city-history.js?v=3.4.3',worker)
         # The historical images can be fetched normally, but optional GTA VI
