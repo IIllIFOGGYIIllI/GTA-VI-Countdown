@@ -10,6 +10,7 @@ An independent, spoiler-conscious Grand Theft Auto VI information hub and instal
 - Official, **manually reviewed** launch / pre-load news with source links; no automatic feeds, story spoilers or leaks.
 - Responsive Vice City-inspired original artwork, PWA installation and offline countdown with a service worker.
 - Privacy Policy, Terms of Use and Spoiler Policy.
+- Leonida Field Guide hub linking the vehicle, property, collectible, location, missable-content and local progress catalogues.
 - No backend, tracking, ads, analytics, external JavaScript libraries or GPS permission requests.
 
 ## Publishing
