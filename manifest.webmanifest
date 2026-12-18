@@ -3,7 +3,7 @@
   "name": "Vice City Hub — GTA VI",
   "short_name": "Vice City Hub",
   "description": "GTA VI player companion: one interactive Leonida map, collectible tracking, completion tools, gameplay guides and official updates.",
-  "start_url": "./",
+  "start_url": "./guide-collectible-map.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -11,7 +11,7 @@
     "minimal-ui"
   ],
   "background_color": "#0c0a16",
-  "theme_color": "#241739",
+  "theme_color": "#101327",
   "orientation": "any",
   "lang": "en",
   "categories": [

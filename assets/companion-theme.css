@@ -1,6 +1,6 @@
 /* Vice City Hub — Ocean Drive companion identity. Original styling; fonts are OFL. */
 @font-face{font-family:VCH Racing;src:url('./fonts/RacingSansOne-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:VCH Script;src:url('./fonts/Yellowtail-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:VCH Script;src:url('./fonts/KaushanScript-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:VCH Barlow;src:url('./fonts/Barlow-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:VCH Barlow;src:url('./fonts/Barlow-SemiBold.ttf') format('truetype');font-weight:600 900;font-style:normal;font-display:swap}
 body.vc-companion{--bg:#0b1021;--surface:#151c31;--surface2:#20263e;--cream:#fff4e7;--muted:#c7c5d5;--pink:#ff79b6;--teal:#70f4e2;--orange:#ffad86;--stroke:#c0a3d335;background:radial-gradient(ellipse at 90% 0,#572a594d,transparent 42%),radial-gradient(ellipse at 0 50%,#0a626127,transparent 50%),#0b1021;font-family:'VCH Barlow',system-ui,sans-serif;background-attachment:fixed}
@@ -10,3 +10,18 @@ body.vc-companion{--bg:#0b1021;--surface:#151c31;--surface2:#20263e;--cream:#fff
 @media(max-width:900px){.vc-companion .nav-wrap{height:61px;gap:8px}.vc-companion .brand-symbol{font-size:32px}.vc-companion .brand-words{font-size:14px}.vc-companion .brand-words strong{font-size:18px}.vc-companion #hub-intro{margin-top:15px}.vc-companion .nav-cta{font-size:12px;padding:8px}.vc-companion #hub-intro .hub-explore-grid a{padding:12px}.vc-companion .hub-explore-grid a{padding:16px;min-height:0}}
 @media(max-width:480px){.vc-companion .shell{width:calc(100% - 24px)}.vc-companion #hub-intro{padding:18px}.vc-companion #hub-title{font-size:clamp(41px,11vw,62px)}.vc-companion .hub-hero-actions{gap:8px;margin-top:16px}.vc-companion .hub-hero-actions a{padding:10px;flex:1;min-width:0;font-size:13px}.vc-companion #hub-intro .hub-explore-grid{gap:8px}.vc-companion #hub-intro .hub-explore-grid small{font-size:12px}.vc-companion .hub-explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.vc-companion .hub-explore-grid a{padding:12px;gap:7px}.vc-companion .hub-explore-grid a strong{font-size:17px}.vc-companion .hub-explore-grid a small{font-size:13px}.vc-companion .hub-explore-grid a span{font-size:10px;letter-spacing:.04em}.vc-companion .mobile-tab-link{font-size:11px}.vc-companion .nav-cta{display:none}.vc-companion .site-pages-menu summary{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.vc-companion *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Approved neon brush wordmark, inspired by the original style without using its lettering. */
+.vc-companion .brand{flex-shrink:0;min-width:0;padding:4px 4px 8px 0}
+.vch-wordmark{display:inline-flex;align-items:baseline;gap:.12em;white-space:nowrap;line-height:1.08;font-size:clamp(24px,2.8vw,36px);isolation:isolate}
+.vch-script{position:relative;display:inline-block;font-family:'VCH Script','Brush Script MT','Segoe Script',cursive;font-weight:400;letter-spacing:-.075em;transform:rotate(-5deg);padding:0 .06em .11em .01em;color:#ff65ad;background:linear-gradient(110deg,#ff27b5 4%,#ff69b0 48%,#ffc2a0 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(1px 3px 0 #3b174a) drop-shadow(0 0 7px #f82a9545)}
+.vch-script:after{content:"";position:absolute;left:6%;right:-3%;height:.10em;bottom:.04em;border-radius:100% 0 100% 100%;background:linear-gradient(90deg,#ff29ba,#ffbf9f);transform:rotate(-3deg);box-shadow:0 2px #411c49,0 0 8px #ff57ac55}
+.vch-hub{font-family:'VCH Racing',Impact,'Arial Black',sans-serif;font-weight:400;font-style:italic;font-size:.87em;letter-spacing:-.065em;color:#42f5dc;text-shadow:1px 2px #13675e,2px 3px #0b1726;transform:skew(-5deg)}
+.vc-companion #hub-title{line-height:1.12}.vc-companion #hub-title .vch-wordmark{font-size:clamp(49px,8vw,102px)}
+.vc-companion .desktop-nav a[aria-current=page]{color:#ff8ec6}.vc-companion .desktop-nav a[aria-current=page]:after{background:#ff79b6;height:3px;border-radius:5px}
+.vc-companion .mobile-tab-link[aria-current=page]{color:#ff83c4;background:#462443;box-shadow:inset 0 -2px #ff79b6}
+.vc-companion .site-header{background:#101327f7;border-color:#b24a8555}.vc-companion .hub-home{background:transparent}
+@media(max-width:900px){.vc-companion .brand .vch-wordmark{font-size:25px}.vc-companion .nav-wrap{height:64px}}
+@media(max-width:480px){.vc-companion .brand .vch-wordmark{font-size:23px}.vc-companion #hub-title .vch-wordmark{font-size:clamp(39px,10.2vw,60px)}}
+
+.vch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

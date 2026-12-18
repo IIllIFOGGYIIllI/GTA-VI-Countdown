@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.2.1 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v17';
+/* Vice City Hub · PWA v5.3.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v18';
 const CORE=[
   "./",
   "./index.html",
@@ -66,11 +66,11 @@ const CORE=[
   "./guide-wildlife.html",
   "./assets/knowledge.js?v=5.0.0",
   "./assets/native-collectibles.js?v=5.0.1",
-  "./assets/leonida-atlas.js?v=5.1.0",
-  "./assets/leonida-atlas.css?v=5.1.0",
+  "./assets/leonida-atlas.js?v=5.3.0",
+  "./assets/leonida-atlas.css?v=5.3.0",
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
-  "./assets/companion-theme.css?v=5.2.1",
+  "./assets/companion-theme.css?v=5.3.0",
   "./guide-vehicles.html",
   "./guide-weapons.html",
   "./guide-missables.html",

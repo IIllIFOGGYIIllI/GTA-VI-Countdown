@@ -318,3 +318,9 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 
 - New companion-scoped sunset, mint and midnight design with Racing Sans One, Yellowtail and Barlow (SIL OFL, staged with licence files and local fallbacks). Mobile bottom navigation now uses five equal tabs. Homepage visual hierarchy puts the interactive map and progress first.
 - Corrected outdated homepage guide-route test left behind by the companion overhaul. Previous archive content remains accessible from Settings.
+
+## v5.3 — Neon Atlas
+
+- Implemented the approved neon map workspace: original gradient brush-script Vice City wordmark with swoosh, aqua HUB, desktop sidebar, mobile-first category chips and a five-card dashboard. Installed PWA opens the single interactive map by default; the root retains the separate progress/home dashboard. Actual published pin data is used rather than concept artwork or sample counts.
+- Map layers group available source records into Collectibles, Locations, Vehicles, Weapons and Challenges (heuristic labels, not guarantees of obtainable vehicle spawns); per-source group and category filters remain available. Existing found progress and all catalogue keys retained.
+- Replaced failed Yellowtail download with Kaushan Script (OFL); preserved archive header controls to resolve countdown-page JavaScript exception.

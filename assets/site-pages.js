@@ -3,7 +3,7 @@
  'use strict';
  const page=document.body.dataset.page||'home';
  const companion=page==='home'||page==='app'||page==='news'||page==='patch-notes'||page==='field-guide'||page==='guides'||page==='player-hub'||page.startsWith('guide-')||page.startsWith('mission-');
- if(companion){document.body.classList.add('vc-companion');const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/companion-theme.css?v=5.2.1';document.head.append(style);}
+ if(companion){document.body.classList.add('vc-companion');const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/companion-theme.css?v=5.3.0';document.head.append(style);}
  if(page==='leonida-map'){location.replace('./guide-collectible-map.html'+location.search);return;}
  const map={home:'./index.html',archive:'./countdown-archive.html','launch-info':'./launch-info.html','after-launch':'./player-hub.html','player-hub':'./player-hub.html','launch-kit':'./launch-kit.html',news:'./news.html','patch-notes':'./patch-notes.html',history:'./vice-city-history.html',
   'leonida-files':'./leonida-files.html','leonida-map':'./leonida-map.html','story-journal':'./story-journal.html',media:'./media.html',app:'./app.html',guides:'./guides.html','guide-beginners':'./guides.html','guide-money-police':'./guides.html','guide-missions':'./guides.html','guide-completion':'./guides.html','guide-exploration':'./guides.html','guide-controls':'./guides.html','guide-chapter-2':'./guides.html','guide-chapter-3':'./guides.html','guide-chapter-4':'./guides.html','guide-chapter-5':'./guides.html','guide-trophies':'./guides.html','guide-collectibles':'./guides.html','guide-choices':'./guides.html'};
@@ -29,7 +29,8 @@
  document.querySelectorAll('.desktop-nav,.site-pages-menu nav').forEach(el=>{el.innerHTML=desktopMarkup;});
  document.querySelectorAll('.mobile-tabbar').forEach(el=>{el.innerHTML=mobileMarkup;});
  document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin===location.origin&&u.pathname.endsWith('/leonida-map.html'))a.href='./guide-collectible-map.html'+u.search;}catch{}});
- const cta=document.querySelector('.nav-cta');if(cta){cta.href='./guide-collectible-map.html';cta.textContent='Open Map';}
+ const cta=document.querySelector('.nav-cta');if(companion&&cta){cta.href='./guide-collectible-map.html';cta.textContent='Open Map';}
+ if(companion){const brand=document.querySelector('.brand');if(brand){brand.innerHTML="<span class=\"vch-wordmark\" aria-hidden=\"true\"><span class=\"vch-script\">Vice City</span><span class=\"vch-hub\">HUB</span></span>";brand.setAttribute('aria-label','Vice City Hub home');}document.querySelectorAll('.footer-bottom span:first-child').forEach(el=>{if(el.textContent.includes('Vice City Hub'))el.innerHTML='© <span id="current-year">2026</span> Vice City Hub · v5.3.0 · Unofficial fan project.';});}
  document.querySelectorAll('.desktop-nav a,.site-pages-menu a,.mobile-tabbar a').forEach(link=>{
   const active=new URL(link.getAttribute('href'),location.href).pathname===new URL(mainTarget,location.href).pathname;
   link.classList.toggle('is-active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
