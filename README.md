@@ -328,3 +328,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.3.1 — Readable map
 
 - Smart overview defaults to unobstructed map artwork and approximate source-derived area labels, then progressively reveals compact markers as users zoom or choose a category. Added Smart / All Markers / Map Only and Place Names controls. Labels use collision checks; no source points are deleted. Fixed the atlas page navigation identifier. Existing tracking and deep links are unchanged.
+
+## v5.4 — Atlas usability
+
+- Title Case presentation for map names and categories (source IDs and text unchanged, existing acronyms retained). Added collapsible multi-category filters, per-category found counts, view-only results, fit results, distance scale, overlapping-pin chooser at close zoom and persistent map preferences. Selection details sit immediately below the map. Existing progress remains intact.
