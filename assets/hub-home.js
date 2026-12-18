@@ -32,7 +32,7 @@
   if(!['launch','preload','updates'].includes(item.category))return false;
   try{
    const url=new URL(item.url);
-   return url.protocol==='https:'&&['www.rockstargames.com','rockstargames.com','support.rockstargames.com'].includes(url.hostname);
+   return url.protocol==='https:'&&['www.rockstargames.com','rockstargames.com','support.rockstargames.com','thegameawards.com'].includes(url.hostname);
   }catch{return false;}
  };
  const refresh=async()=>{

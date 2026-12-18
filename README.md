@@ -302,3 +302,8 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.0.1 — Native-first browsing
 
 - Third-party guide links collapsed as citations; matching native catalogue destinations are presented first. The external map iframe is replaced by a local searchable coordinate plot with shared collectible progress. Plot is not a road or terrain map. Source credits remain available. Minimum collectible snapshot now 4,310 rows.
+
+## v5.1 — Interactive Leonida Atlas and December News
+
+- Added December 8 title update summary and verified news through December 19, including the official Game Awards result.
+- Replaced the coordinate plot with native pan/zoom tiled map using documented game-metre conversion, imported GTA6Help location records, filters, marker clusters, selected-pin details, shareable URLs and local map progress backup. Tile artwork is sourced on demand from the attributed Open GTA 6 Map provider; pins are staged locally. Atlas import is non-blocking for news deployment and retains a cached validated snapshot if available. No provider iframe or automatic external navigation. Map progress is separate from the earlier catalogue tracker because source IDs differ.

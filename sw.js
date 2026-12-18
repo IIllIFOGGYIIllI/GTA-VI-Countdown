@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v14';
+/* Vice City Hub · PWA v5.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v15';
 const CORE=[
   "./",
   "./index.html",
@@ -66,6 +66,8 @@ const CORE=[
   "./guide-wildlife.html",
   "./assets/knowledge.js?v=5.0.0",
   "./assets/native-collectibles.js?v=5.0.1",
+  "./assets/leonida-atlas.js?v=5.1.0",
+  "./assets/leonida-atlas.css?v=5.1.0",
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
   "./guide-vehicles.html",
@@ -168,7 +170,7 @@ self.addEventListener('fetch',event=>{
   }
 
   // Knowledge datasets may contain spoilers: never prefetch or persist them.
-  if(url.pathname.includes('/data/knowledge/')){
+  if(url.pathname.includes('/data/knowledge/')||url.pathname.includes('/data/atlas/')){
     event.respondWith(fetch(request,{cache:'no-store'}));return;
   }
 

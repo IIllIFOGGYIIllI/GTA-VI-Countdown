@@ -266,7 +266,7 @@ async function main(){
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{
     const page=await ctx.newPage();let requests=0;
-    await page.route('**/data/knowledge/collectibles.json',route=>route.fulfill({json:{schema:1,importedAt:'2026-12-03',rows:[{id:'test-card',name:'Card 1',group:'card',fields:{x:10,y:20}}]}}));
+    await page.route('**/data/atlas/places.json',route=>route.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'test-card',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));
     await page.route('https://www.rockstargames.com/VI/_next/static/media/**',route=>route.abort());
     page.on('request',r=>{if(r.url().includes('guides-spoilers.json'))requests++;});
     await page.goto(BASE+'mission-gear-up.html');
@@ -397,7 +397,7 @@ async function main(){
     await page.goto(BASE+'media.html',{waitUntil:'load'});
     assert.equal(await page.locator('#media-toggle').isDisabled(),true);
     await page.goto(BASE+'news.html',{waitUntil:'load'});
-    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===16);
+    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===21);
     assert.equal(await page.locator('#news-grid img.news-visual-image[src]').count(),0);
     await page.goto(BASE+'launch-kit.html',{waitUntil:'load'});
     await page.locator('#kit-strict').uncheck();
@@ -412,13 +412,13 @@ async function main(){
     const page=await ctx.newPage(),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE+'news.html?category=updates',{waitUntil:'load'});
-    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===16);
-    assert.equal(await page.locator('#news-grid .news-card:visible').count(),11);
+    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===21);
+    assert.equal(await page.locator('#news-grid .news-card:visible').count(),16);
     await page.locator('.news-tools [data-filter="preload"]').click();
     assert.equal(await page.locator('#news-grid .news-card:visible').count(),1);
     assert.equal(new URL(page.url()).searchParams.get('category'),'preload');
-    assert.equal(await page.locator('#news-grid .news-card a[target="_blank"]').count(),16);
-    assert.equal(await page.locator('#news-grid .news-visual img[data-official-image]').count(),16);
+    assert.equal(await page.locator('#news-grid .news-card a[target="_blank"]').count(),21);
+    assert.equal(await page.locator('#news-grid .news-visual img[data-official-image]').count(),21);
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
@@ -680,8 +680,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v9')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v9');
+      if(!keys.includes('vice-city-hub-v15')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v15');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

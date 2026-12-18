@@ -1,0 +1,54 @@
+"""Publish licensed GTA6Help map records using game metres, no external screenshots."""
+import datetime
+import json
+import math
+import os
+import sys
+import urllib.request
+from pathlib import Path
+URL='https://gta6help.com/map/data/places.json'
+MIN=10000
+def normalize(data):
+    items=data['items']
+    if not isinstance(items,list) or len(items)<MIN:
+        raise ValueError('Incomplete map source')
+    result=[]
+    seen=set()
+    for r in items:
+        k=r.get('key')
+        x,y=r.get('x'),r.get('y')
+        if not isinstance(k,str) or not k or k in seen:
+            raise ValueError('Invalid or duplicate pin key')
+        if not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and -16384<=v<=16384 for v in (x,y)):
+            raise ValueError('Invalid game coordinates: '+k)
+        seen.add(k)
+        fields=('key','name','category','categoryName','group','x','y','area','near','note','source','verification','lastChecked')
+        row={f:r.get(f) for f in fields}
+        for f in ('name','category','categoryName','group','source'):
+            if not isinstance(row[f],str) or not row[f]:
+                raise ValueError('Missing field '+f+' for '+k)
+        result.append(row)
+    return result
+def main():
+    path=Path(sys.argv[1])/'data'/'atlas'/'places.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    try:
+        req=urllib.request.Request(URL,headers={'User-Agent':'ViceCityHub/5.1 (licensed map snapshot)','Accept':'application/json'})
+        with urllib.request.urlopen(req,timeout=40) as resp:
+            raw=resp.read(35*1024*1024+1)
+        if len(raw)>35*1024*1024:raise ValueError('Oversized map source')
+        src=json.loads(raw)
+        items=normalize(src)
+        doc={'schema':1,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':URL,'attribution':'GTA6Help CC BY 4.0; GTAVIMap by jeanropke, Open GTA 6 Map by fbritoferreira CC BY 4.0; GTA VI Landmarks Data CC BY 4.0. Game artwork belongs to its owners.','items':items}
+        temp=path.with_suffix('.tmp')
+        temp.write_text(json.dumps(doc,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+        os.replace(temp,path)
+        print(f'Imported {len(items)} map pins, {len(set(r["category"] for r in items))} categories')
+    except Exception as exc:
+        if path.exists():
+            old=json.loads(path.read_text(encoding='utf-8'))
+            if old.get('schema')==1 and old.get('source')==URL and len(old.get('items',[]))>=MIN:
+                print(f'::warning::Using validated map snapshot {old["importedAt"]}: {exc}')
+                return
+        raise RuntimeError('No complete map snapshot available') from exc
+if __name__=='__main__':main()

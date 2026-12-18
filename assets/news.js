@@ -65,7 +65,7 @@
         if(!['launch','preload','updates'].includes(a.category)||a.title.length>130||a.summary.length>330)return false;
         try{
           const url=new URL(a.url);
-          return url.protocol==='https:'&&(['rockstargames.com','www.rockstargames.com','support.rockstargames.com'].includes(url.hostname));
+          return url.protocol==='https:'&&(['rockstargames.com','www.rockstargames.com','support.rockstargames.com','thegameawards.com'].includes(url.hostname));
         }catch{return false;}
       }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
       if(!safe.length){status.textContent='No approved stories yet. New candidates are reviewed before publishing.';return;}

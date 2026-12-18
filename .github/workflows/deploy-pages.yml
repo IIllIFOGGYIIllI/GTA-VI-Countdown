@@ -38,6 +38,7 @@ jobs:
           node --check assets/companion.js
           node --check assets/knowledge.js
           node --check assets/native-collectibles.js
+          node --check assets/leonida-atlas.js
           node --check assets/guide-personal.js
           node --check assets/guides-tracker.js
           node --check assets/hub-home.js
@@ -79,6 +80,15 @@ jobs:
           restore-keys: knowledge-v5-
       - name: Import all licensed knowledge datasets
         run: python3 scripts/stage_knowledge.py dist
+      - name: Restore last licensed atlas snapshot
+        uses: actions/cache@v4
+        with:
+          path: dist/data/atlas
+          key: atlas-v1-${{ github.run_id }}
+          restore-keys: atlas-v1-
+      - name: Import native interactive map records
+        run: python3 scripts/stage_atlas.py dist
+        continue-on-error: true
       - name: Download and verify original Vice City archive images
         run: |
           python3 scripts/mirror_history_images.py dist

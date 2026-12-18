@@ -51,7 +51,7 @@
   if(item.title.length>130||item.summary.length>330||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(item.date))return false;
   if(!['launch','preload','updates'].includes(item.category))return false;
   try{const u=new URL(item.url);return u.protocol==='https:'&&
-   ['www.rockstargames.com','rockstargames.com','support.rockstargames.com'].includes(u.hostname);}
+   ['www.rockstargames.com','rockstargames.com','support.rockstargames.com','thegameawards.com'].includes(u.hostname);}
   catch{return false;}
  }
  async function loadApproved(){
