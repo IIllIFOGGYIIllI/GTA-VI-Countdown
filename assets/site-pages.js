@@ -2,6 +2,7 @@
 (()=>{
  'use strict';
  const page=document.body.dataset.page||'home';
+ if(page==='leonida-map'){location.replace('./guide-collectible-map.html'+location.search);return;}
  const map={home:'./index.html',archive:'./countdown-archive.html','launch-info':'./launch-info.html','after-launch':'./player-hub.html','player-hub':'./player-hub.html','launch-kit':'./launch-kit.html',news:'./news.html','patch-notes':'./patch-notes.html',history:'./vice-city-history.html',
   'leonida-files':'./leonida-files.html','leonida-map':'./leonida-map.html','story-journal':'./story-journal.html',media:'./media.html',app:'./app.html',guides:'./guides.html','guide-beginners':'./guides.html','guide-money-police':'./guides.html','guide-missions':'./guides.html','guide-completion':'./guides.html','guide-exploration':'./guides.html','guide-controls':'./guides.html','guide-chapter-2':'./guides.html','guide-chapter-3':'./guides.html','guide-chapter-4':'./guides.html','guide-chapter-5':'./guides.html','guide-trophies':'./guides.html','guide-collectibles':'./guides.html','guide-choices':'./guides.html'};
  const config={
@@ -18,13 +19,18 @@
  updatePrefs();
  window.addEventListener('storage',e=>{if(e.key==='vice-launch-preferences-v1')updatePrefs();});
  window.addEventListener('pageshow',updatePrefs);
- document.querySelectorAll('.desktop-nav,.site-pages-menu nav').forEach(nav=>{if(nav.querySelector('a[href="./patch-notes.html"]'))return;const news=nav.querySelector('a[href="./news.html"]');if(news){const a=document.createElement('a');a.href='./patch-notes.html';a.textContent='Patch Notes';news.after(a);}});
+ const navItems=[["./index.html","Home","home"],["./guide-collectible-map.html","Map","guide-collectible-map"],["./guide-progress.html","Progress","guide-progress"],["./field-guide.html","Guides","field-guide"],["./news.html","News","news"],["./patch-notes.html","Patch Notes","patch-notes"],["./app.html","Settings","app"]];
+ const desktopMarkup="<a href=\"./index.html\">Home</a><a href=\"./guide-collectible-map.html\">Map</a><a href=\"./guide-progress.html\">Progress</a><a href=\"./field-guide.html\">Guides</a><a href=\"./news.html\">News</a><a href=\"./patch-notes.html\">Patch Notes</a><a href=\"./app.html\">Settings</a>";
+ const mobileMarkup="<a href=\"./index.html\" class=\"mobile-tab-link\" data-section=\"home\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10 12 3l9 7M5 9v12h14V9M9 21v-7h6v7\"/></svg><span>Home</span></a><a href=\"./guide-collectible-map.html\" class=\"mobile-tab-link\" data-section=\"guide-collectible-map\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14\"/></svg><span>Map</span></a><a href=\"./guide-progress.html\" class=\"mobile-tab-link\" data-section=\"guide-progress\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v16H4zM8 10l2 2 5-5M8 16h8\"/></svg><span>Progress</span></a><a href=\"./field-guide.html\" class=\"mobile-tab-link\" data-section=\"field-guide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h7v16H4zM13 4h7v16h-7z\"/></svg><span>Guides</span></a><a href=\"./news.html\" class=\"mobile-tab-link\" data-section=\"news\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5h14v14H5zM8 9h8M8 12h8M8 15h5\"/></svg><span>News</span></a>";
+ const activePage=page==='guide-collectible-map'?'guide-collectible-map':page==='guide-progress'||page==='player-hub'?'guide-progress':page==='news'||page==='patch-notes'||page==='app'||page==='home'?page:page.startsWith('guide')||page.startsWith('mission')||page==='field-guide'||page==='guides'?'field-guide':'home';
+ const mainTarget=navItems.find(item=>item[2]===activePage)?.[0]||'./index.html';
+ document.querySelectorAll('.desktop-nav,.site-pages-menu nav').forEach(el=>{el.innerHTML=desktopMarkup;});
+ document.querySelectorAll('.mobile-tabbar').forEach(el=>{el.innerHTML=mobileMarkup;});
+ document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin===location.origin&&u.pathname.endsWith('/leonida-map.html'))a.href='./guide-collectible-map.html'+u.search;}catch{}});
+ const cta=document.querySelector('.nav-cta');if(cta){cta.href='./guide-collectible-map.html';cta.textContent='Open Map';}
  document.querySelectorAll('.desktop-nav a,.site-pages-menu a,.mobile-tabbar a').forEach(link=>{
-  const target=new URL(link.getAttribute('href'),location.href).pathname;
-  const own=new URL(map[page]||(page.startsWith('mission-')||page.startsWith('guide-')?'./guides.html':'./index.html'),location.href).pathname;
-  const active=target===own;
-  link.classList.toggle('is-active',active);
-  if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  const active=new URL(link.getAttribute('href'),location.href).pathname===new URL(mainTarget,location.href).pathname;
+  link.classList.toggle('is-active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
  });
  const menu=document.querySelector('.site-pages-menu');
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}});

@@ -31,7 +31,7 @@ async function main(){
    ['index.html','hub-intro'],
    ['countdown-archive.html','countdown'],
    ['player-hub.html','player-hub'],
-   ['leonida-map.html','leonida-map'],
+
    ['story-journal.html','story-intro'],
    ['guides.html','guides-intro'],
    ['guide-beginners.html','guide-beginners'],
@@ -122,7 +122,7 @@ async function main(){
          .slice(0,10).map(el=>({tag:el.tagName,classes:String(el.className).slice(0,70),right:Math.round(el.getBoundingClientRect().right)})));
        throw Error('Overflow '+file+' '+JSON.stringify(sizes)+' '+JSON.stringify(bounds)+' '+JSON.stringify(culprits));
       }
-      assert.equal(await page.locator('.desktop-nav a[aria-current="page"],.site-pages-menu a[aria-current="page"]').count(),['countdown-archive.html','launch-info.html','launch-kit.html'].includes(file)?1:2,file);
+      assert.equal(await page.locator('.desktop-nav a[aria-current="page"],.site-pages-menu a[aria-current="page"]').count(),2,file);
       const title=await page.title();assert.ok(title.includes('GTA VI')||title.includes('Vice City'),file+' title');
       if(width===375)await page.screenshot({
        path:path.join(SHOTS,'v31-'+file.replace('.html','')+'-mobile.png'),fullPage:true});
@@ -139,27 +139,9 @@ async function main(){
     }finally{await ctx.close();}
    });
   }
-  await runCase('Leonida Map has independent zoom, pan and reset controls',async()=>{
+  await runCase('Legacy map redirects to the only interactive map',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
-   try{
-    const page=await ctx.newPage(),errors=[];
-    page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(BASE+'leonida-map.html',{waitUntil:'domcontentloaded'});
-    assert.equal(await page.locator('#leonida-map').isVisible(),true);
-    assert.equal(await page.locator('#hub-news-grid').count(),0);
-    assert.equal(await page.locator('#guide-content').count(),0);
-    await page.evaluate(()=>{
-     const img=document.getElementById('leonida-map-image');
-     Object.defineProperty(img,'naturalWidth',{configurable:true,value:1122});
-     Object.defineProperty(img,'naturalHeight',{configurable:true,value:1536});
-     img.dispatchEvent(new Event('load'));
-    });
-    await page.locator('#map-zoom-in').click();
-    assert.ok(Number.parseInt(await page.locator('#map-zoom').textContent(),10)>100);
-    await page.locator('#map-reset').click();
-    assert.equal(await page.locator('#map-zoom').textContent(),'100%');
-    assert.deepEqual(errors,[]);
-   }finally{await ctx.close();}
+   try{const page=await ctx.newPage();await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'card-1',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));await page.goto(BASE+'leonida-map.html');await page.waitForURL('**/guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);assert.equal(await page.locator('#leonida-map-viewport').count(),0);await page.locator('#atlas-plus').click();await page.locator('#atlas-reset').click();}finally{await ctx.close();}
   });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
@@ -277,14 +259,13 @@ async function main(){
     await page.locator('#mission-steps').waitFor({state:'visible'});
     assert.match(await page.locator('#mission-steps').textContent(),/Andrew/);
     await page.goto(BASE+'guide-collectible-map.html');
-    assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
+    await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);
+    await page.locator('#collect-map-category').selectOption('card');
+    assert.match(await page.locator('#collect-map-page').textContent(),/1 results/);
     await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:true})));
-    await page.reload();await page.locator('#collect-map-load').click();
+    await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});
     assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
-    await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:false})));
-    await page.reload();
-    await page.locator('#collect-map-load').click();
-    await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('#collect-map-category').selectOption('card');assert.match(await page.locator('#collect-map-page').textContent(),/1 results/);assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
     await page.locator('#collect-map-hide').click();
     assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
    }finally{await ctx.close();}
@@ -680,8 +661,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v15')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v15');
+      if(!keys.includes('vice-city-hub-v16')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v16');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

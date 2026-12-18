@@ -23,6 +23,7 @@
   document.addEventListener('vice:preferences',updatePoster);
   updatePoster();
  }
+ const refreshProgress=()=>{let found={},progress={};try{found=JSON.parse(localStorage.getItem('vc-leonida-atlas-found-v1')||'{}')||{};progress=JSON.parse(localStorage.getItem('vc-companion-v1')||'{}')||{};}catch{}const map=document.getElementById('hub-found-count'),trophy=document.getElementById('hub-trophy-count');if(map)map.textContent=Object.values(found).filter(v=>v===true).length.toLocaleString()+' Locations Marked';if(trophy)trophy.textContent=Math.max(0,Math.min(55,Math.floor(Number(progress.trophies)||0)))+' / 55';};refreshProgress();window.addEventListener('pageshow',refreshProgress);window.addEventListener('storage',refreshProgress);
  const grid=document.getElementById('hub-news-grid');
  const status=document.getElementById('hub-news-status');
  if(!grid||!status)return;

@@ -1,5 +1,7 @@
 """Publish licensed GTA6Help map records using game metres, no external screenshots."""
 import datetime
+import csv
+import io
 import json
 import math
 import os
@@ -8,6 +10,7 @@ import urllib.request
 from pathlib import Path
 URL='https://gta6help.com/map/data/places.json'
 MIN=10000
+FALLBACK='https://raw.githubusercontent.com/clientswebynite-blip/gta6-leonida-data/main/data/map/places.csv'
 def normalize(data):
     items=data['items']
     if not isinstance(items,list) or len(items)<MIN:
@@ -33,13 +36,25 @@ def main():
     path=Path(sys.argv[1])/'data'/'atlas'/'places.json'
     path.parent.mkdir(parents=True,exist_ok=True)
     try:
-        req=urllib.request.Request(URL,headers={'User-Agent':'ViceCityHub/5.1 (licensed map snapshot)','Accept':'application/json'})
-        with urllib.request.urlopen(req,timeout=40) as resp:
-            raw=resp.read(35*1024*1024+1)
-        if len(raw)>35*1024*1024:raise ValueError('Oversized map source')
-        src=json.loads(raw)
-        items=normalize(src)
-        doc={'schema':1,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':URL,'attribution':'GTA6Help CC BY 4.0; GTAVIMap by jeanropke, Open GTA 6 Map by fbritoferreira CC BY 4.0; GTA VI Landmarks Data CC BY 4.0. Game artwork belongs to its owners.','items':items}
+        def download(url):
+            req=urllib.request.Request(url,headers={'User-Agent':'ViceCityHub/5.2 (licensed map snapshot)'})
+            with urllib.request.urlopen(req,timeout=40) as resp:
+                raw=resp.read(35*1024*1024+1)
+            if len(raw)>35*1024*1024:raise ValueError('Oversized map source')
+            return raw
+        actual=URL
+        try:
+            src=json.loads(download(URL))
+            items=normalize(src)
+        except Exception as live_error:
+            print(f'::warning::Live atlas unavailable: {live_error}; trying versioned repository')
+            actual=FALLBACK
+            parsed=list(csv.DictReader(io.StringIO(download(FALLBACK).decode('utf-8-sig'))))
+            for r in parsed:
+                r['x']=float(r['x'])
+                r['y']=float(r['y'])
+            items=normalize({'items':parsed})
+        doc={'schema':1,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':URL,'snapshotSource':actual,'attribution':'GTA6Help CC BY 4.0; GTAVIMap by jeanropke, Open GTA 6 Map by fbritoferreira CC BY 4.0; GTA VI Landmarks Data CC BY 4.0. Game artwork belongs to its owners.','items':items}
         temp=path.with_suffix('.tmp')
         temp.write_text(json.dumps(doc,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
         os.replace(temp,path)

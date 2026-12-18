@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),type=app.dataset.catalogue,panel=$('know
 const key='vc-knowledge-progress-v1',own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 let state={};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(obj(saved))state=saved;}catch{}
 let payload=null,rows=[],page=0,seq=0;const size=35;
-const locked=()=>document.documentElement.classList.contains('vc-strict-spoilers');
+const locked=()=>['missions','mission-objectives','characters'].includes(type)&&document.documentElement.classList.contains('vc-strict-spoilers');
 const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const label=x=>String(x).replace(/[_-]/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b\w/g,c=>c.toUpperCase());
 const flat=(v,depth=0)=>{if(v==null)return '';if(depth>6)return '';if(Array.isArray(v))return v.map(x=>flat(x,depth+1)).filter(Boolean).join('\n');if(obj(v))return Object.entries(v).map(([k,x])=>label(k)+': '+flat(x,depth+1)).join('\n');return String(v);};
@@ -33,5 +33,5 @@ for(const id of ['knowledge-search','knowledge-group','knowledge-sort','knowledg
 $('knowledge-prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});$('knowledge-next').addEventListener('click',()=>{page++;render();});
 $('knowledge-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({schema:1,progress:state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=make('a');a.href=url;a.download='vice-city-hub-catalogue-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('knowledge-import').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file||file.size>2000000)throw Error();const data=JSON.parse(await file.text());if(data.schema!==1||!obj(data.progress))throw Error();const valid={};for(const [category,items] of Object.entries(data.progress)){if(!/^[a-z][a-z-]{0,30}$/.test(category)||['constructor','prototype','__proto__'].includes(category)||!obj(items))continue;valid[category]=Object.fromEntries(Object.entries(items).filter(([id,v])=>/^[a-zA-Z0-9_-]{1,100}$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)&&typeof v==='boolean'));}if(!confirm('Merge the catalogue progress backup?'))return;for(const [category,items] of Object.entries(valid))state={...state,[category]:{...(state[category]||{}),...items}};save();render();status.textContent='Catalogue progress restored.';}catch{status.textContent='Invalid progress backup.';}finally{e.target.value='';}});
-window.addEventListener('storage',e=>{if(e.key===key){try{const s=JSON.parse(e.newValue||'{}');if(obj(s))state=s;}catch{}render();}});if(locked())hide();
+window.addEventListener('storage',e=>{if(e.key===key){try{const s=JSON.parse(e.newValue||'{}');if(obj(s))state=s;}catch{}render();}});if(locked())hide();else if(!['missions','mission-objectives','characters'].includes(type))open();
 })();

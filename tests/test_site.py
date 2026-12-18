@@ -38,7 +38,7 @@ PAGE_SECTIONS={
     'mission-coming-home.html':{'mission-coming-home'},
     'mission-shirleys-rum.html':{'mission-shirleys-rum'},
     'mission-bigger-fish.html':{'mission-bigger-fish'},
-    'guide-collectible-map.html':{'guide-collectible-map'},
+    'guide-collectible-map.html':{'guide-collectible-map','atlas-selection'},
     'launch-info.html':{'launch-hub','milestones'},
     'launch-kit.html':{'launch-kit'},
     'after-launch.html':{'after-launch','after-news','after-explore','after-checklist'},
@@ -52,7 +52,7 @@ MODULES={
     'index.html':{'assets/hub-home.js'},
     'countdown-archive.html':{'app.js','assets/cinematic-launch.js'},
     'player-hub.html':{'assets/player-hub.js'},
-    'leonida-map.html':{'assets/leonida-map.js'},
+    'leonida-map.html':set(),
     'story-journal.html':set(),
     'guides.html':{'assets/guides.js'},
     'field-guide.html':set(),
@@ -138,14 +138,14 @@ class SiteTests(unittest.TestCase):
                 self.assertLess(len(self.pages[f]),100000 if f in ('vice-city-history.html','guides.html') else 23000,
                                 'Page contains entire website instead of own section')
                 self.assertIn('href="./news.html"',self.pages[f])
-                self.assertIn('href="./leonida-files.html"',self.pages[f])
-                self.assertIn('href="./media.html"',self.pages[f])
-                self.assertIn('href="./vice-city-history.html"',self.pages[f])
-                self.assertIn('href="./player-hub.html"',self.pages[f])
-                self.assertIn('href="./countdown-archive.html"',self.pages[f])
-                self.assertIn('href="./leonida-map.html"',self.pages[f])
-                self.assertIn('href="./story-journal.html"',self.pages[f])
-                self.assertIn('href="./guides.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./leonida-files.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./media.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./vice-city-history.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./player-hub.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./countdown-archive.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./leonida-map.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./story-journal.html"',self.pages[f])
+                if f != 'index.html': self.assertIn('href="./guides.html"',self.pages[f])
                 self.assertIn('<link rel="canonical"',self.pages[f])
                 self.assertTrue(any('Vice City' in h or 'GTA VI' in h or 'Leonida' in h or 'Launch' in h or 'Official' in h or 'Countdown' in h
                                     for h in p.headings))
@@ -205,21 +205,20 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v15",sw)
+        self.assertIn("vice-city-hub-v16",sw)
         self.assertIn('"./field-guide.html"',pre)
         self.assertIn('"./assets/field-guide.css?v=1.0.0"',pre)
     def test_pwa_and_multiroute_shortcuts(self):
         m=json.loads((ROOT/'manifest.webmanifest').read_text(encoding='utf-8'))
         urls={x['url'] for x in m['shortcuts']}
         self.assertIn('./news.html',urls)
-        self.assertIn('./player-hub.html',urls)
-        self.assertIn('./media.html',urls)
-        self.assertIn('./vice-city-history.html',urls)
+        self.assertIn('./guide-progress.html',urls)
+        self.assertIn('./guide-collectible-map.html',urls)
+        self.assertIn('./field-guide.html',urls)
+        self.assertIn('./patch-notes.html',urls)
         self.assertIn('./index.html',urls)
-        self.assertIn('./countdown-archive.html',urls)
-        self.assertIn('./leonida-map.html',urls)
-        self.assertIn('./story-journal.html',urls)
-        self.assertIn('./guides.html',urls)
+        self.assertNotIn('./leonida-map.html',urls)
+        self.assertNotIn('./story-journal.html',urls)
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         for file in PAGE_SECTIONS:self.assertIn('./'+file,sw)
         for asset in ('assets/news.js','assets/media.js','assets/region-clock.js',
@@ -270,39 +269,23 @@ class SiteTests(unittest.TestCase):
         self.assertIn('./player-hub.html',sw)
         self.assertIn('./countdown-archive.html',sw)
         for f,html in self.pages.items():
+            if f == 'index.html': continue
             self.assertIn('href="./player-hub.html"',html)
             self.assertIn('href="./news.html"',html)
             self.assertIn('href="./media.html"',html)
             self.assertIn('href="./vice-city-history.html"',html)
 
-    def test_leonida_map_is_a_separate_page_with_mirrored_official_posters(self):
-        map_html=self.pages['leonida-map.html']
-        home=self.pages['index.html']
-        map_js=(ROOT/'assets/leonida-map.js').read_text(encoding='utf-8')
-        mirror=(ROOT/'scripts/stage_official_posters.py').read_text(encoding='utf-8')
-        workflow=(ROOT/'.github/workflows/deploy-pages.yml').read_text(encoding='utf-8')
-        sw=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('id="leonida-map-viewport"',map_html)
-        self.assertIn('id="leonida-map-image"',map_html)
-        self.assertIn('id="map-zoom-in"',map_html)
-        self.assertIn('id="map-zoom-out"',map_html)
-        self.assertIn('id="map-reset"',map_html)
-        self.assertIn('id="map-fullscreen"',map_html)
-        self.assertIn('assets/leonida-map.js?v=4.2.0',map_html)
-        self.assertIn('id="hub-cover-poster"',home)
-        self.assertNotIn('id="leonida-map-viewport"',home)
-        self.assertIn('assets/posters/cover-art.jpg',home)
-        self.assertIn('assets/posters/leonida-map.jpg',map_html)
-        self.assertIn('pointerdown',map_js)
-        self.assertIn('wheel',map_js)
-        self.assertIn('touch-action:none', (ROOT/'assets/leonida-map.css').read_text(encoding='utf-8'))
-        self.assertIn('Cover_Art_Poster.jpg',mirror)
-        self.assertIn('Leonida_Map_Poster.jpg',mirror)
-        self.assertIn('scripts/stage_official_posters.py dist',workflow)
-        self.assertIn('./leonida-map.html',sw)
-        self.assertIn('./assets/leonida-map.js?v=4.2.0',sw)
-        self.assertIn('./assets/leonida-map.css?v=4.2.0',sw)
-        self.assertNotIn('./assets/posters/leonida-map.jpg',sw.split('];',1)[0])
+    def test_one_interactive_map_and_legacy_alias(self):
+        legacy=self.pages['leonida-map.html']
+        atlas=self.pages['guide-collectible-map.html']
+        source=(ROOT/'assets/site-pages.js').read_text(encoding='utf-8')
+        self.assertIn("location.replace('./guide-collectible-map.html'+location.search)",source)
+        self.assertIn('href="./guide-collectible-map.html"',legacy)
+        self.assertNotIn('id="leonida-map-viewport"',legacy)
+        self.assertIn('id="collect-map-canvas"',atlas)
+        self.assertIn('id="atlas-selection"',atlas)
+        self.assertIn('assets/leonida-atlas.js',atlas)
+        self.assertIn('open();', (ROOT/'assets/leonida-atlas.js').read_text(encoding='utf-8'))
 
     def test_story_journal_has_spoiler_free_chapter_one_and_is_separate(self):
         journal=self.pages['story-journal.html']
@@ -317,7 +300,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('id="hub-news-grid"',journal)
         self.assertNotIn('id="guide-content"',journal)
         self.assertNotIn('id="story-chapter-one"',home)
-        self.assertIn('href="./story-journal.html#story-chapter-one"',home)
+        self.assertNotIn('href="./story-journal.html#story-chapter-one"',home)
         self.assertIn('./story-journal.html',sw)
         self.assertIn('./assets/story-journal.css?v=4.3.0',sw)
         self.assertNotIn('data/official-guide.json',sw.split('];',1)[0])
@@ -462,7 +445,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v15',worker)
+        self.assertIn('vice-city-hub-v16',worker)
         self.assertIn('"./field-guide.html"',worker)
         self.assertIn('"./assets/field-guide.css?v=1.0.0"',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)

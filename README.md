@@ -307,3 +307,9 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 
 - Added December 8 title update summary and verified news through December 19, including the official Game Awards result.
 - Replaced the coordinate plot with native pan/zoom tiled map using documented game-metre conversion, imported GTA6Help location records, filters, marker clusters, selected-pin details, shareable URLs and local map progress backup. Tile artwork is sourced on demand from the attributed Open GTA 6 Map provider; pins are staged locally. Atlas import is non-blocking for news deployment and retains a cached validated snapshot if available. No provider iframe or automatic external navigation. Map progress is separate from the earlier catalogue tracker because source IDs differ.
+
+## v5.2 — Player-first companion
+
+- One canonical interactive atlas; old poster-map URL redirects to it. Maps and practical catalogues open immediately, including when a legacy story spoiler preference is enabled. Story-heavy catalogues and walkthroughs retain optional protection.
+- Companion-first home and consistent desktop/mobile navigation: Home, Map, Progress, Guides, News, Patch Notes and Settings. The story journal, gallery, history and launch archive are preserved but only linked in Settings under Archived Website Content.
+- Local found-pin and trophy summaries, focused collection and progress links, and updated PWA shortcuts. All previous progress keys are preserved. Fixed the previous deployment's atlas-selection page-isolation test.
