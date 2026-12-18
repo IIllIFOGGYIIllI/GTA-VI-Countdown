@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.2 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v16';
+/* Vice City Hub · PWA v5.2.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v17';
 const CORE=[
   "./",
   "./index.html",
@@ -70,6 +70,7 @@ const CORE=[
   "./assets/leonida-atlas.css?v=5.1.0",
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
+  "./assets/companion-theme.css?v=5.2.1",
   "./guide-vehicles.html",
   "./guide-weapons.html",
   "./guide-missables.html",

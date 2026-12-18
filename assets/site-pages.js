@@ -2,6 +2,8 @@
 (()=>{
  'use strict';
  const page=document.body.dataset.page||'home';
+ const companion=page==='home'||page==='app'||page==='news'||page==='patch-notes'||page==='field-guide'||page==='guides'||page==='player-hub'||page.startsWith('guide-')||page.startsWith('mission-');
+ if(companion){document.body.classList.add('vc-companion');const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/companion-theme.css?v=5.2.1';document.head.append(style);}
  if(page==='leonida-map'){location.replace('./guide-collectible-map.html'+location.search);return;}
  const map={home:'./index.html',archive:'./countdown-archive.html','launch-info':'./launch-info.html','after-launch':'./player-hub.html','player-hub':'./player-hub.html','launch-kit':'./launch-kit.html',news:'./news.html','patch-notes':'./patch-notes.html',history:'./vice-city-history.html',
   'leonida-files':'./leonida-files.html','leonida-map':'./leonida-map.html','story-journal':'./story-journal.html',media:'./media.html',app:'./app.html',guides:'./guides.html','guide-beginners':'./guides.html','guide-money-police':'./guides.html','guide-missions':'./guides.html','guide-completion':'./guides.html','guide-exploration':'./guides.html','guide-controls':'./guides.html','guide-chapter-2':'./guides.html','guide-chapter-3':'./guides.html','guide-chapter-4':'./guides.html','guide-chapter-5':'./guides.html','guide-trophies':'./guides.html','guide-collectibles':'./guides.html','guide-choices':'./guides.html'};

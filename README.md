@@ -313,3 +313,8 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 - One canonical interactive atlas; old poster-map URL redirects to it. Maps and practical catalogues open immediately, including when a legacy story spoiler preference is enabled. Story-heavy catalogues and walkthroughs retain optional protection.
 - Companion-first home and consistent desktop/mobile navigation: Home, Map, Progress, Guides, News, Patch Notes and Settings. The story journal, gallery, history and launch archive are preserved but only linked in Settings under Archived Website Content.
 - Local found-pin and trophy summaries, focused collection and progress links, and updated PWA shortcuts. All previous progress keys are preserved. Fixed the previous deployment's atlas-selection page-isolation test.
+
+## v5.2.1 — Ocean Drive companion identity
+
+- New companion-scoped sunset, mint and midnight design with Racing Sans One, Yellowtail and Barlow (SIL OFL, staged with licence files and local fallbacks). Mobile bottom navigation now uses five equal tabs. Homepage visual hierarchy puts the interactive map and progress first.
+- Corrected outdated homepage guide-route test left behind by the companion overhaul. Previous archive content remains accessible from Settings.
