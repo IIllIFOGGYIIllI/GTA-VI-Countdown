@@ -38,6 +38,7 @@ jobs:
           node --check assets/companion.js
           node --check assets/knowledge.js
           node --check assets/native-collectibles.js
+          node --check assets/atlas-icons.js
           node --check assets/leonida-atlas.js
           node --check assets/guide-personal.js
           node --check assets/guides-tracker.js

@@ -173,6 +173,16 @@ async function main(){
     await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/3 Locations/);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Atlas colour layer and semantic icons',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{const page=await ctx.newPage();const requested=[];page.on('request',r=>requested.push(r.url()));
+    const items=[{key:'a',name:'Flamingo 1',group:'Collectibles',category:'cocaine-flamingos',categoryName:'Cocaine Flamingos',area:'Vice City',x:-3500,y:1000,source:'fixture',verification:'game_files'},{key:'b',name:'Fuel Stop',group:'Cars and travel',category:'gas-stations',categoryName:'Gas Stations',area:'Vice City',x:-3400,y:1100,source:'fixture',verification:'game_files'}];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());await page.route('https://gta6.fbritoferreira.com/tiles/**',r=>r.abort());
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#atlas-style').inputValue(),'colour');await page.waitForFunction(()=>document.getElementById('atlas-scale-label').textContent.length>0);assert.ok(requested.some(u=>u.includes('yanis,18')||u.includes('yanis%2C18')));
+    assert.deepEqual(await page.evaluate(items=>items.map(x=>window.VCHAtlasIcons.type(x)),items),['flamingo','fuel']);assert.equal(await page.locator('#collect-map-list .atlas-type-icon').count(),2);
+    await page.locator('#atlas-style').selectOption('day');await page.waitForFunction(()=>document.getElementById('atlas-style').value==='day');
+   }finally{await ctx.close();}
+  });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{
@@ -691,8 +701,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v20')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v20');
+      if(!keys.includes('vice-city-hub-v21')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v21');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

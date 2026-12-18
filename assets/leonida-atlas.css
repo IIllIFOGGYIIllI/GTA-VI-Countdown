@@ -29,3 +29,5 @@
 #atlas-selection{margin:10px 0;padding:12px;border:1px solid #a6a1c644;border-radius:8px;background:#171d30}#atlas-selection p{margin:4px 0 8px}#collect-map-selected{font-weight:700;color:#fff}#atlas-details{font-size:13px;line-height:1.5;color:#cdd0df}
 .atlas-workspace button:focus-visible,.atlas-workspace input:focus-visible,.atlas-workspace select:focus-visible,.atlas-workspace summary:focus-visible{outline:2px solid #70f4e2;outline-offset:2px}
 @media(max-width:650px){.atlas-category-list{grid-template-columns:minmax(0,1fr)}.atlas-category-panel{padding:8px}.atlas-results-head{gap:8px}.atlas-toolbar button{min-height:40px!important}.atlas-workspace #collect-map-canvas{height:clamp(350px,59vh,660px)}}
+
+.atlas-type-icon{width:20px;height:20px;flex:none;vertical-align:middle}.atlas-result-name{display:flex;align-items:center;gap:8px;min-width:0}.atlas-result-name strong{overflow-wrap:anywhere}.atlas-category-option .atlas-type-icon{width:18px;height:18px}.atlas-category-option span{min-width:0}

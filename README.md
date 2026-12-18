@@ -332,3 +332,8 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.4 — Atlas usability
 
 - Title Case presentation for map names and categories (source IDs and text unchanged, existing acronyms retained). Added collapsible multi-category filters, per-category found counts, view-only results, fit results, distance scale, overlapping-pin chooser at close zoom and persistent map preferences. Selection details sit immediately below the map. Existing progress remains intact.
+
+## v5.5 — Colour Cartography & Semantic Pins
+
+- Added optional Yanis V18 community artwork from GTADB.ORG and contributors (CC BY 4.0), pinned upstream revision. Same 32,768-metre game coordinate grid; no marker coordinates changed. Community reconstruction rather than verified current game satellite imagery. Day and Night retained; existing preferences retained, fresh installs default to Colour. Tiles loaded from credited upstream on demand, with parent-tile fallback when available.
+- Original semantic line icons in markers, filters, result lists and overlapping-pin chooser. Exact source-category mapping with fallback for unknown categories; found markers use a check. Icons are not official Rockstar sprites. Existing smart cluster behaviour retained.
