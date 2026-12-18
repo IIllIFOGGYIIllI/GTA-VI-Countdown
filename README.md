@@ -324,3 +324,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 - Implemented the approved neon map workspace: original gradient brush-script Vice City wordmark with swoosh, aqua HUB, desktop sidebar, mobile-first category chips and a five-card dashboard. Installed PWA opens the single interactive map by default; the root retains the separate progress/home dashboard. Actual published pin data is used rather than concept artwork or sample counts.
 - Map layers group available source records into Collectibles, Locations, Vehicles, Weapons and Challenges (heuristic labels, not guarantees of obtainable vehicle spawns); per-source group and category filters remain available. Existing found progress and all catalogue keys retained.
 - Replaced failed Yellowtail download with Kaushan Script (OFL); preserved archive header controls to resolve countdown-page JavaScript exception.
+
+## v5.3.1 — Readable map
+
+- Smart overview defaults to unobstructed map artwork and approximate source-derived area labels, then progressively reveals compact markers as users zoom or choose a category. Added Smart / All Markers / Map Only and Place Names controls. Labels use collision checks; no source points are deleted. Fixed the atlas page navigation identifier. Existing tracking and deep links are unchanged.
