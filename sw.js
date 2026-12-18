@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.5.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v21';
+/* Vice City Hub · PWA v5.5.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v22';
 const CORE=[
   "./",
   "./index.html",
@@ -67,7 +67,7 @@ const CORE=[
   "./assets/knowledge.js?v=5.0.0",
   "./assets/native-collectibles.js?v=5.0.1",
   "./assets/atlas-icons.js?v=5.5.0",
-  "./assets/leonida-atlas.js?v=5.5.0",
+  "./assets/leonida-atlas.js?v=5.5.1",
   "./assets/leonida-atlas.css?v=5.5.0",
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",

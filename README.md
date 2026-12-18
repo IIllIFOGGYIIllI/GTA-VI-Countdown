@@ -337,3 +337,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 
 - Added optional Yanis V18 community artwork from GTADB.ORG and contributors (CC BY 4.0), pinned upstream revision. Same 32,768-metre game coordinate grid; no marker coordinates changed. Community reconstruction rather than verified current game satellite imagery. Day and Night retained; existing preferences retained, fresh installs default to Colour. Tiles loaded from credited upstream on demand, with parent-tile fallback when available.
 - Original semantic line icons in markers, filters, result lists and overlapping-pin chooser. Exact source-category mapping with fallback for unknown categories; found markers use a check. Icons are not official Rockstar sprites. Existing smart cluster behaviour retained.
+
+## v5.5.1 — Clean Colour Map
+
+- Masks the printed Yanis V18 reference panel in its fixed ocean rectangle (633–827, 165–795 on the 1024px reference grid), using the measured ocean colour. Improved Fit Leonida framing and retained CC BY 4.0 attribution with modification notice. No tile rescaling, point-coordinate changes or progress migration. Day and Night remain unchanged.
