@@ -341,3 +341,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.5.1 — Clean Colour Map
 
 - Masks the printed Yanis V18 reference panel in its fixed ocean rectangle (633–827, 165–795 on the 1024px reference grid), using the measured ocean colour. Improved Fit Leonida framing and retained CC BY 4.0 attribution with modification notice. No tile rescaling, point-coordinate changes or progress migration. Day and Night remain unchanged.
+
+## v5.6 — Map Layer Manager
+
+- Explicit Show All/Hide All, independently enabled categories, expandable group switches with found/total counts, area and found/not-found filters, named local filter presets, persistent settings, result sorting by name or distance from map centre, and compact collapsible mobile controls. Existing coordinates, icons and progress keys unchanged.
