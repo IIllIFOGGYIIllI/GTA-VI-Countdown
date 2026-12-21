@@ -198,6 +198,16 @@ async function main(){
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('No Flushers quest filters, coordinates, icon and shared progress',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(BASE+'guide-no-flushers.html');await page.waitForFunction(()=>!!window.VCHNoFlushers);
+   const items=await page.evaluate(()=>window.VCHNoFlushers.records);assert.equal(items.filter(r=>r.questRole==='tag').length,15);assert.equal(new Set(items.map(r=>r.key)).size,16);assert.equal(items.find(r=>r.questRole==='reward').x,814);assert.equal(items.find(r=>r.questRole==='reward').y,428);
+   await page.locator('[data-nf-check]').first().check();assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);
+   const unrelated={key:'other',name:'Other Place',category:'landmark-named',categoryName:'Named Buildings',group:'Landmarks',x:0,y:0,source:'fixture',verification:'game_files'};
+   await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-22',items:[...items,unrelated]}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());
+   await page.goto(BASE+'guide-collectible-map.html?quest=no-flushers');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.match(await page.locator('#atlas-results-summary').textContent(),/16 Locations/);assert.equal(await page.locator('#atlas-no-flushers').getAttribute('aria-pressed'),'true');assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);assert.equal(await page.evaluate(r=>window.VCHAtlasIcons.type(r),items[0]),'noflusher');await page.locator('#atlas-no-flushers').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/17 Locations/);assert.deepEqual(errors,[]);
+   }finally{await ctx.close();}
+  });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{
@@ -716,8 +726,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v23')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v23');
+      if(!keys.includes('vice-city-hub-v24')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v24');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

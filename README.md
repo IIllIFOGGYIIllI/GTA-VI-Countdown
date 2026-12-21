@@ -345,3 +345,8 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.6 — Map Layer Manager
 
 - Explicit Show All/Hide All, independently enabled categories, expandable group switches with found/total counts, area and found/not-found filters, named local filter presets, persistent settings, result sorting by name or distance from map centre, and compact collapsible mobile controls. Existing coordinates, icons and progress keys unchanged.
+
+## v5.7 — No Flushers quest
+
+- Audited all 15 WAiNK tag records plus Andrew Node's Thrax already in GTA6Help's game-file-labelled data. Dedicated quest filter, original toilet-symbol icon, source-key-preserving overlay and shared local map/guide progress. Ten-scan target distinct from 15 possible locations. Existing WAiNK category unchanged. Production atlas fallback includes the same 16 original-coordinate records if missing; no duplicate IDs. Linked from vehicle, collectible and progress pages.
+- Original instructions and verified nearby landmarks, with screenshot references instead of unlicensed copies. Remaining individual street-to-coordinate matches, HQ pin, post-story availability, time-of-day and spawn guarantees not verified. Documented conflicting sources and community workaround limitations.
