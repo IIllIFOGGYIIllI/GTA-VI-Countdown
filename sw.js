@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.7.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v24';
+/* Vice City Hub · PWA v5.7.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v25';
 const CORE=[
   "./",
   "./index.html",
@@ -75,6 +75,7 @@ const CORE=[
   "./guide-vehicles.html",
   "./guide-no-flushers.html",
   "./assets/no-flushers.js?v=5.7.0",
+  "./assets/no-flushers.js?v=5.7.1",
   "./assets/no-flushers.css?v=5.7.0",
   "./guide-weapons.html",
   "./guide-missables.html",

@@ -350,3 +350,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 
 - Audited all 15 WAiNK tag records plus Andrew Node's Thrax already in GTA6Help's game-file-labelled data. Dedicated quest filter, original toilet-symbol icon, source-key-preserving overlay and shared local map/guide progress. Ten-scan target distinct from 15 possible locations. Existing WAiNK category unchanged. Production atlas fallback includes the same 16 original-coordinate records if missing; no duplicate IDs. Linked from vehicle, collectible and progress pages.
 - Original instructions and verified nearby landmarks, with screenshot references instead of unlicensed copies. Remaining individual street-to-coordinate matches, HQ pin, post-story availability, time-of-day and spawn guarantees not verified. Documented conflicting sources and community workaround limitations.
+
+## v5.7.1 — Post-story No Flushers clarification
+
+- Recorded a firsthand PS5 observation of the NF HQ message appearing after the main story. Distinguishes the confirmed headquarters stage from unverified fresh quest prerequisites and final vehicle registration. Clarified why a visible tag may refuse to scan after the headquarters message arrives. No changes to pins, identifiers or saved progress.
