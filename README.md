@@ -354,3 +354,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.7.1 — Post-story No Flushers clarification
 
 - Recorded a firsthand PS5 observation of the NF HQ message appearing after the main story. Distinguishes the confirmed headquarters stage from unverified fresh quest prerequisites and final vehicle registration. Clarified why a visible tag may refuse to scan after the headquarters message arrives. No changes to pins, identifiers or saved progress.
+
+## v5.8 — Shared player progress
+
+- Map-linked collectible checklist and standout/contact vehicle finder share exact atlas IDs, including No Flushers. Category found/total dashboard links to clean map filters. Manual totals and independently sourced catalogues remain separate to avoid false matches. One allowlisted JSON backup includes map, quest, catalogue, manual, legacy planner and map preference/preset state; accepts legacy map/catalogue/companion files and merges without deleting unrelated progress. No cloud or game-save integration. Restores map state on back navigation, corrects vehicle catalogue link. Latest official title update checked 23 December: December 8 remains latest found.

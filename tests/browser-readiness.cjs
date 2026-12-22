@@ -208,6 +208,17 @@ async function main(){
    await page.goto(BASE+'guide-collectible-map.html?quest=no-flushers');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.match(await page.locator('#atlas-results-summary').textContent(),/16 Locations/);assert.equal(await page.locator('#atlas-no-flushers').getAttribute('aria-pressed'),'true');assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);assert.equal(await page.evaluate(r=>window.VCHAtlasIcons.type(r),items[0]),'noflusher');await page.locator('#atlas-no-flushers').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/17 Locations/);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Unified progress preserves map identities and restores old and complete backups',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const items=[{key:'test-collectible',name:'Test Card',group:'Collectibles',category:'card',categoryName:'Cards',x:-3500,y:1000,area:'Vice City',source:'fixture',verification:'game_files'}];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-23',items}}));
+    await page.goto(BASE+'guide-collectible-directory.html');await page.locator('#player-location-list input').first().check();
+    await page.goto(BASE+'guide-progress.html');await page.locator('.progress-category').first().waitFor();assert.match(await page.locator('#player-map-count').textContent(),/1/);assert.match(await page.locator('.progress-category').first().textContent(),/1 \/ 1/);
+    const result=await page.evaluate(()=>{const p=window.VCHPlayerProgress;p.restore({schema:1,found:{oldPin:true}});const backup=p.snapshot();p.restore({schema:2,app:'Vice City Hub',stores:{'vc-knowledge-progress-v1':{trophies:{t1:true}},'unrelated-secret':{x:1}}});return {found:backup.stores['vc-leonida-atlas-found-v1'],unrelated:localStorage.getItem('unrelated-secret'),trophies:JSON.parse(localStorage.getItem('vc-knowledge-progress-v1')).trophies};});
+    assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
+   }finally{await ctx.close();}
+  });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{
@@ -726,8 +737,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v25')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v25');
+      if(!keys.includes('vice-city-hub-v26')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v26');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
