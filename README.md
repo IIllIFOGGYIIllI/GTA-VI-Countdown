@@ -362,3 +362,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.9 — Optional player accounts (activation pending)
 
 - Added account settings, email/password and Google auth integration, verified-user-only Firestore rules, profile name, verification/reset, deletion, guest migration and transactional progress merge. Local guest mode and backups remain unchanged. The provider config is deliberately disabled until the owner creates a Spark project, publishes rules and supplies public web configuration. See CLOUD-SETUP.md. Live auth, rule enforcement and cross-device tests require the project. No billing enabled.
+
+## v6.0 — Map-first player experience
+
+- Dedicated login and account page with guest access, persistent profile input, verified Firebase display-name update and account links on main pages. Map-first navigation, progression shortcuts and account status on the map and home. Existing settings, guides, storage keys, backups, Firebase configuration and installed PWA map launch retained. Live profile and cross-device testing remains required.

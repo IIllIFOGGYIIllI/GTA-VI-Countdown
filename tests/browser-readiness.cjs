@@ -95,7 +95,8 @@ async function main(){
    ['leonida-files.html','intel'],
    ['vice-city-history.html','history'],
    ['media.html','media'],
-   ['app.html','app']
+   ['app.html','app'],
+   ['login.html','login']
   ];
   for(const width of [320,375,768,1366]){
    await runCase('page isolation and responsive navigation '+width+'px',async()=>{
@@ -221,7 +222,7 @@ async function main(){
   });
   await runCase('Cloud accounts remain optional before provider activation',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
-   try{const page=await ctx.newPage();await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));await page.goto(BASE+'app.html');await page.waitForFunction(()=>document.getElementById('cloud-status').textContent.includes('Not Yet Activated'));assert.equal(await page.locator('#cloud-unavailable').isVisible(),true);assert.equal(await page.locator('#cloud-guest').isVisible(),false);await page.goto(BASE+'guide-progress.html');assert.equal(await page.locator('#player-backup-export').isVisible(),true);}finally{await ctx.close();}
+   try{const page=await ctx.newPage();await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));await page.goto(BASE+'login.html');await page.waitForFunction(()=>document.getElementById('cloud-status').textContent.includes('Not Yet Activated'));assert.equal(await page.locator('#cloud-unavailable').isVisible(),true);assert.equal(await page.locator('#cloud-guest').isVisible(),false);await page.goto(BASE+'guide-progress.html');assert.equal(await page.locator('#player-backup-export').isVisible(),true);}finally{await ctx.close();}
   });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
@@ -741,8 +742,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v27')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v27');
+      if(!keys.includes('vice-city-hub-v28')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v28');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

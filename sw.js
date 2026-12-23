@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.9.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v27';
+/* Vice City Hub · PWA v6.0.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v28';
 const CORE=[
   "./",
   "./index.html",
@@ -70,8 +70,8 @@ const CORE=[
   "./assets/leonida-atlas.js?v=5.8.0",
   "./assets/player-progress.js?v=5.8.0",
   "./assets/cloud-core.mjs?v=5.9.0",
-  "./assets/cloud-sync.mjs?v=5.9.0",
-  "./assets/cloud-account.css?v=5.9.0",
+  "./assets/cloud-sync.mjs?v=6.0.0",
+  "./assets/cloud-account.css?v=6.0.0",
   "./assets/cloud-config.json",
   "./assets/player-progress.css?v=5.8.0",
   "./assets/leonida-atlas.css?v=5.6.0",
@@ -91,6 +91,7 @@ const CORE=[
   "./leonida-files.html",
   "./media.html",
   "./app.html",
+  "./login.html",
   "./vice-city-history.html",
   "./assets/vice-city-history.css?v=3.4.2",
   "./assets/vice-city-history.js?v=3.4.3",
