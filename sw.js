@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v6.3.1 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v32';
+/* Vice City Hub · PWA v6.4.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v33';
 const CORE=[
   "./",
   "./index.html",
@@ -67,12 +67,12 @@ const CORE=[
   "./assets/knowledge.js?v=5.0.0",
   "./assets/native-collectibles.js?v=5.0.1",
   "./assets/atlas-icons.js?v=5.7.0",
-  "./assets/leonida-atlas.js?v=6.3.0",
+  "./assets/leonida-atlas.js?v=6.4.0",
   "./assets/atlas-selectors.js?v=6.2.0",
   "./assets/player-progress.js?v=6.3.0",
-  "./assets/cloud-core.mjs?v=6.3.0",
-  "./assets/cloud-sync.mjs?v=6.3.0",
-  "./assets/cloud-account.css?v=6.0.0",
+  "./assets/cloud-core.mjs?v=6.4.0",
+  "./assets/cloud-sync.mjs?v=6.4.0",
+  "./assets/cloud-account.css?v=6.4.0",
   "./assets/cloud-config.json",
   "./assets/player-progress.css?v=5.8.0",
   "./assets/leonida-atlas.css?v=6.3.0",
@@ -112,6 +112,8 @@ const CORE=[
   "./assets/leonida-map.js?v=4.2.0",
   "./assets/hub-home.css?v=4.4.0",
   "./assets/hub-home.js?v=4.2.0",
+  "./assets/player-dashboard.js?v=6.4.0",
+  "./assets/player-dashboard.css?v=6.4.0",
   "./assets/player-hub.js?v=4.0.0",
   "./assets/after-launch.css?v=1.0.1",
   "./assets/after-launch.js?v=4.2.0",

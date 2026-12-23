@@ -382,3 +382,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.3.1 — December 23 editorial review
 
 - Checked official GTA VI Newswire and Support listings. December 8 remains the latest verified patch; December 11 remains the latest dedicated GTA VI Newswire announcement. Added six missing related/archive announcements and patch headlines, updated the review dates, retained source citations and spoiler-conscious summaries. Fixed the ambiguous pinned-location browser test locator. No change to player storage or Firebase configuration.
+
+## v6.4 — Player Experience Overhaul
+
+- Home and My Progress show pinned objectives, remaining collection/challenge categories, recent map activity and resume links. Dashboard counts come from map records; independent catalogue and console totals remain separate. Added on-demand global search for map locations, safe catalogues and internal guide pages, with exact record deep links. Story and character catalogues excluded. Added account last-successful-sync display and progress/backup shortcuts. Activity records are bounded and included in local backup and cloud sync. No Firebase plan, project, rules, news archive or map coordinates changed. News and patch verification dates remain December 23.

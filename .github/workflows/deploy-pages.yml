@@ -37,6 +37,7 @@ jobs:
           node --check assets/guide-library.js
           node --check assets/companion.js
           node --check assets/player-progress.js
+          node --check assets/player-dashboard.js
           node --check assets/cloud-sync.mjs
           node --check assets/cloud-core.mjs
           node tests/cloud-core.mjs
