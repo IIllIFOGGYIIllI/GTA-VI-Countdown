@@ -1,4 +1,11 @@
 {
-  "enabled": false,
-  "firebase": null
+  "enabled": true,
+  "firebase": {
+    "apiKey": "AIzaSyDIcHyV3PoeJ6hjBhPyn19v9AjNYsJS3is",
+    "authDomain": "vice-city-hub-b3880.firebaseapp.com",
+    "projectId": "vice-city-hub-b3880",
+    "storageBucket": "vice-city-hub-b3880.firebasestorage.app",
+    "messagingSenderId": "392751593418",
+    "appId": "1:392751593418:web:e1ac92c485276586be8133"
+  }
 }
