@@ -46,7 +46,7 @@ PAGE_SECTIONS={
     'leonida-files.html':{'intel'},
     'vice-city-history.html':{'history','history-timeline','history-places','history-people','history-culture','history-vehicles','history-gallery','history-compare','history-memories','history-sources'},
     'media.html':{'media'},
-    'app.html':{'app','faq'},
+    'app.html':{'app','faq','cloud-account'},
 }
 MODULES={
     'index.html':{'assets/hub-home.js'},
