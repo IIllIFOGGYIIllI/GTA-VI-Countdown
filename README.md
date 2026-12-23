@@ -366,3 +366,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.0 — Map-first player experience
 
 - Dedicated login and account page with guest access, persistent profile input, verified Firebase display-name update and account links on main pages. Map-first navigation, progression shortcuts and account status on the map and home. Existing settings, guides, storage keys, backups, Firebase configuration and installed PWA map launch retained. Live profile and cross-device testing remains required.
+
+## v6.1 — App-native map selectors
+
+- Replaced browser-native filter popups with styled, searchable selection dialogs and mobile bottom sheets for group, category, area, completion, map style, marker display, sorting and saved presets. Original selects remain the backing state and fallback; keyboard focus, Escape, current selection and reset synchronisation are preserved. Corrected the login-page browser test section selector. No data, Firebase configuration or saved progress keys changed.

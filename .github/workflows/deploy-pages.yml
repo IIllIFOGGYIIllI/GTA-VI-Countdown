@@ -45,6 +45,7 @@ jobs:
           node --check assets/no-flushers.js
           node --check assets/atlas-icons.js
           node --check assets/leonida-atlas.js
+          node --check assets/atlas-selectors.js
           node --check assets/guide-personal.js
           node --check assets/guides-tracker.js
           node --check assets/hub-home.js

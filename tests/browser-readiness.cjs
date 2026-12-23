@@ -96,7 +96,7 @@ async function main(){
    ['vice-city-history.html','history'],
    ['media.html','media'],
    ['app.html','app'],
-   ['login.html','login']
+   ['login.html','cloud-account']
   ];
   for(const width of [320,375,768,1366]){
    await runCase('page isolation and responsive navigation '+width+'px',async()=>{
@@ -218,6 +218,16 @@ async function main(){
     await page.goto(BASE+'guide-progress.html');await page.locator('.progress-category').first().waitFor();assert.match(await page.locator('#player-map-count').textContent(),/1/);assert.match(await page.locator('.progress-category').first().textContent(),/1 \/ 1/);
     const result=await page.evaluate(()=>{const p=window.VCHPlayerProgress;p.restore({schema:1,found:{oldPin:true}});const backup=p.snapshot();p.restore({schema:2,app:'Vice City Hub',stores:{'vc-knowledge-progress-v1':{trophies:{t1:true}},'unrelated-secret':{x:1}}});return {found:backup.stores['vc-leonida-atlas-found-v1'],unrelated:localStorage.getItem('unrelated-secret'),trophies:JSON.parse(localStorage.getItem('vc-knowledge-progress-v1')).trophies};});
     assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
+   }finally{await ctx.close();}
+  });
+  await runCase('Styled searchable atlas pickers retain native filter state',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{const page=await ctx.newPage();const items=Array.from({length:12},(_,i)=>({key:'picker-'+i,name:'Test '+i,group:'Collectibles',category:'card',categoryName:'Cards',x:-3500+i*20,y:1000,area:'Area '+i,source:'fixture',verification:'game_files'}));
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-23',items}}));
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);
+    await page.locator('[data-picker-for="atlas-area"]').click();await page.locator('#atlas-picker .atlas-picker-search').fill('Area 11');await page.locator('#atlas-picker .atlas-picker-option').filter({hasText:'Area 11'}).click();
+    assert.equal(await page.locator('#atlas-area').inputValue(),'Area 11');assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);assert.match(await page.locator('[data-picker-for="atlas-area"]').textContent(),/Area 11/);
+    await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('[data-picker-for="atlas-area"]').textContent(),/All Areas/);await page.locator('[data-picker-for="atlas-style"]').click();await page.keyboard.press('Escape');assert.equal(await page.locator('#atlas-picker').isVisible(),false);
    }finally{await ctx.close();}
   });
   await runCase('Cloud accounts remain optional before provider activation',async()=>{
@@ -742,8 +752,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v28')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v28');
+      if(!keys.includes('vice-city-hub-v29')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v29');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
