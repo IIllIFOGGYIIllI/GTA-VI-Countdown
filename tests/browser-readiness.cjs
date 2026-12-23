@@ -206,7 +206,7 @@ async function main(){
    await page.locator('[data-nf-check]').first().check();assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);
    const unrelated={key:'other',name:'Other Place',category:'landmark-named',categoryName:'Named Buildings',group:'Landmarks',x:0,y:0,source:'fixture',verification:'game_files'};
    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-22',items:[...items,unrelated]}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());
-   await page.goto(BASE+'guide-collectible-map.html?quest=no-flushers');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.match(await page.locator('#atlas-results-summary').textContent(),/16 Locations/);assert.equal(await page.locator('#atlas-no-flushers').getAttribute('aria-pressed'),'true');assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);assert.equal(await page.evaluate(r=>window.VCHAtlasIcons.type(r),items[0]),'noflusher');await page.locator('#atlas-no-flushers').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/17 Locations/);assert.deepEqual(errors,[]);
+   await page.goto(BASE+'guide-collectible-map.html?quest=no-flushers');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.match(await page.locator('#atlas-results-summary').textContent(),/16 Locations/);assert.equal(await page.locator('#atlas-no-flushers').count(),0);assert.equal(await page.evaluate(r=>window.VCHAtlasIcons.type(r),items[0]),'noflusher');await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/17 Locations/);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
   await runCase('Unified progress preserves map identities and restores old and complete backups',async()=>{
@@ -230,6 +230,16 @@ async function main(){
      else{assert.equal(b.open,false);assert.ok(b.panelTop>b.mapBottom);await page.locator('#atlas-open-panel').click();assert.equal(await page.locator('#atlas-control-panel').evaluate(e=>e.open),true);await page.locator('#atlas-back-map').click();assert.equal(await page.locator('#atlas-control-panel').evaluate(e=>e.open),false);}
     }finally{await ctx.close();}
    }
+  });
+  await runCase('Pinned categories, exact locations and combined quick filters persist',async()=>{
+   const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
+   try{const page=await ctx.newPage();const items=[{key:'p-card',name:'Test Card',category:'card',categoryName:'Trading Cards',group:'Collectibles',x:10,y:20,source:'fixture',verification:'game_files'},{key:'p-car',name:'Test Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:30,y:40,source:'fixture',verification:'game_files'},{key:'p-other',name:'Other Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:50,y:60,source:'fixture',verification:'game_files'}];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-23',items}}));await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-category-panel').evaluate(e=>e.open=true);await page.locator('#atlas-category-search').fill('Trading Cards');await page.getByRole('button',{name:'Pin Trading Cards',exact:true}).click();await page.locator('#atlas-category-panel').evaluate(e=>e.open=false);
+    await page.locator('#collect-map-list button').filter({hasText:'Test Car'}).click();await page.locator('#atlas-pin-location').click();assert.equal(await page.locator('.atlas-pin-shortcut').count(),2);
+    await page.locator('[data-pin-id="category:card"]').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);await page.locator('[data-pin-id="location:p-car"]').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/3 Locations/);
+    await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('.atlas-pin-shortcut').count(),2);await page.locator('#atlas-pinned-only').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);
+    await page.getByRole('button',{name:'Unpin Test Car',exact:true}).click();assert.equal(await page.locator('.atlas-pin-shortcut').count(),1);assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);
+   }finally{await ctx.close();}
   });
   await runCase('Styled searchable atlas pickers retain native filter state',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
@@ -763,8 +773,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v30')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v30');
+      if(!keys.includes('vice-city-hub-v31')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v31');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

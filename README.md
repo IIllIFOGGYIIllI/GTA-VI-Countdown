@@ -374,3 +374,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.2 — Map-first workspace
 
 - Replaced duplicated desktop navigation and stacked controls with a compact map toolbar, dedicated side filter/result panel and large primary map canvas. Mobile map appears first, with a collapsible filter/results panel and return-to-map control. Moved backup/help beneath the workspace; preserved every map control, category, coordinate, progress ID and Firebase setting. Corrected v6.1's missing function brace that blocked publishing. Added desktop/mobile layout checks and retained picker tests.
+
+## v6.3 — Personal map shortcuts
+
+- Removed the dedicated No Flushers panel; original quest guide, records and deep links remain. Pin categories, individual locations or named current filters; select multiple shortcuts or show all pinned together. Shortcuts are stored separately from found progress, included in full backups and cloud sync. Reset filters does not delete pins.

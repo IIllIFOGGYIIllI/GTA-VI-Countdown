@@ -1,4 +1,4 @@
-import {STORES,object,capture,diff,apply,serialize,parse,readJSON,writeSnapshot,sanitize} from './cloud-core.mjs?v=5.9.0';
+import {STORES,object,capture,diff,apply,serialize,parse,readJSON,writeSnapshot,sanitize} from './cloud-core.mjs?v=6.3.0';
 const $=id=>document.getElementById(id),root=$('cloud-login-form')?$('cloud-account'):null,status=$('cloud-status'),ACTIVE='vch-cloud-active-v1',GUEST='vch-cloud-guest-v1',cacheKey=uid=>'vch-cloud-cache-v1:'+uid;
 let auth,A,F,db,user=null,busy=false,transition=false,available=false,last=0,timer=null,backoff=30000,allowImport=false,stopped=false,booted=false,authAction=false,pendingAuth=null,hasPendingAuth=false,deletedUID='',profileUID='',nameDirty=false;
 const active=()=>localStorage.getItem(ACTIVE)||'',saved=uid=>readJSON(localStorage,cacheKey(uid),{base:{},local:{}}),setSaved=(uid,s)=>localStorage.setItem(cacheKey(uid),JSON.stringify(s));
