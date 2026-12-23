@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v5.8.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v26';
+/* Vice City Hub · PWA v5.9.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v27';
 const CORE=[
   "./",
   "./index.html",
@@ -69,6 +69,10 @@ const CORE=[
   "./assets/atlas-icons.js?v=5.7.0",
   "./assets/leonida-atlas.js?v=5.8.0",
   "./assets/player-progress.js?v=5.8.0",
+  "./assets/cloud-core.mjs?v=5.9.0",
+  "./assets/cloud-sync.mjs?v=5.9.0",
+  "./assets/cloud-account.css?v=5.9.0",
+  "./assets/cloud-config.json",
   "./assets/player-progress.css?v=5.8.0",
   "./assets/leonida-atlas.css?v=5.6.0",
   "./assets/knowledge.css?v=5.0.0",
@@ -177,6 +181,7 @@ self.addEventListener('fetch',event=>{
     return;
   }
 
+  if(url.pathname.endsWith('/assets/cloud-config.json')){event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>caches.match('./assets/cloud-config.json')));return;}
   // Knowledge datasets may contain spoilers: never prefetch or persist them.
   if(url.pathname.includes('/data/knowledge/')||url.pathname.includes('/data/atlas/')){
     event.respondWith(fetch(request,{cache:'no-store'}));return;

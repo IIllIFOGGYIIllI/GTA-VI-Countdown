@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {diff,apply,parse,serialize,STORES,capture,writeSnapshot} from '../assets/cloud-core.mjs';
+const k=STORES[0],cat=STORES[1];
+const base={[k]:{a:true,b:true},[cat]:{trophies:{one:true}}};
+const phone={[k]:{a:true,b:true,c:true},[cat]:{trophies:{one:true}}};
+const desktop={[k]:{b:true,d:true},[cat]:{trophies:{one:true,two:true}}};
+const merged=apply(desktop,diff(base,phone));
+assert.deepEqual(merged[k],{b:true,d:true,c:true});
+assert.deepEqual(merged[cat],{trophies:{one:true,two:true}});
+assert.deepEqual(apply(merged,diff(merged,{...merged,[k]:{d:true,c:true}}))[k],{d:true,c:true});
+assert.deepEqual(parse(serialize({...base,secret:'never synced'})),base);
+const storage=new Map(),fake={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+fake.setItem('unrelated','keep');writeSnapshot(fake,base);assert.deepEqual(capture(fake),base);writeSnapshot(fake,{});assert.deepEqual(capture(fake),{});assert.equal(fake.getItem('unrelated'),'keep');
+assert.throws(()=>serialize({[k]:Object.fromEntries(Array.from({length:1000},(_,i)=>['id'+i,'x'.repeat(1000)]))}));
+console.log('Cloud merge, deletion, allowlist, scope switching and capacity tests passed.');

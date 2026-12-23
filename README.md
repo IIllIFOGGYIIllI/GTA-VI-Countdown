@@ -358,3 +358,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v5.8 — Shared player progress
 
 - Map-linked collectible checklist and standout/contact vehicle finder share exact atlas IDs, including No Flushers. Category found/total dashboard links to clean map filters. Manual totals and independently sourced catalogues remain separate to avoid false matches. One allowlisted JSON backup includes map, quest, catalogue, manual, legacy planner and map preference/preset state; accepts legacy map/catalogue/companion files and merges without deleting unrelated progress. No cloud or game-save integration. Restores map state on back navigation, corrects vehicle catalogue link. Latest official title update checked 23 December: December 8 remains latest found.
+
+## v5.9 — Optional player accounts (activation pending)
+
+- Added account settings, email/password and Google auth integration, verified-user-only Firestore rules, profile name, verification/reset, deletion, guest migration and transactional progress merge. Local guest mode and backups remain unchanged. The provider config is deliberately disabled until the owner creates a Spark project, publishes rules and supplies public web configuration. See CLOUD-SETUP.md. Live auth, rule enforcement and cross-device tests require the project. No billing enabled.

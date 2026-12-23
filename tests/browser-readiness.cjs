@@ -219,6 +219,10 @@ async function main(){
     assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Cloud accounts remain optional before provider activation',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{const page=await ctx.newPage();await page.goto(BASE+'app.html');await page.waitForFunction(()=>document.getElementById('cloud-status').textContent.includes('Not Yet Activated'));assert.equal(await page.locator('#cloud-unavailable').isVisible(),true);assert.equal(await page.locator('#cloud-guest').isVisible(),false);await page.goto(BASE+'guide-progress.html');assert.equal(await page.locator('#player-backup-export').isVisible(),true);}finally{await ctx.close();}
+  });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{
@@ -737,8 +741,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v26')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v26');
+      if(!keys.includes('vice-city-hub-v27')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v27');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
