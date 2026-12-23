@@ -235,7 +235,7 @@ async function main(){
    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
    try{const page=await ctx.newPage();const items=[{key:'p-card',name:'Test Card',category:'card',categoryName:'Trading Cards',group:'Collectibles',x:10,y:20,source:'fixture',verification:'game_files'},{key:'p-car',name:'Test Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:30,y:40,source:'fixture',verification:'game_files'},{key:'p-other',name:'Other Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:50,y:60,source:'fixture',verification:'game_files'}];
     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-23',items}}));await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-category-panel').evaluate(e=>e.open=true);await page.locator('#atlas-category-search').fill('Trading Cards');await page.getByRole('button',{name:'Pin Trading Cards',exact:true}).click();await page.locator('#atlas-category-panel').evaluate(e=>e.open=false);
-    await page.locator('#collect-map-list button').filter({hasText:'Test Car'}).click();await page.locator('#atlas-pin-location').click();assert.equal(await page.locator('.atlas-pin-shortcut').count(),2);
+    await page.locator('#collect-map-list button').filter({has:page.getByText('Test Car',{exact:true})}).click();await page.locator('#atlas-pin-location').click();assert.equal(await page.locator('.atlas-pin-shortcut').count(),2);
     await page.locator('[data-pin-id="category:card"]').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);await page.locator('[data-pin-id="location:p-car"]').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/3 Locations/);
     await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('.atlas-pin-shortcut').count(),2);await page.locator('#atlas-pinned-only').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);
     await page.getByRole('button',{name:'Unpin Test Car',exact:true}).click();assert.equal(await page.locator('.atlas-pin-shortcut').count(),1);assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);
@@ -490,7 +490,7 @@ async function main(){
     await page.goto(BASE+'media.html',{waitUntil:'load'});
     assert.equal(await page.locator('#media-toggle').isDisabled(),true);
     await page.goto(BASE+'news.html',{waitUntil:'load'});
-    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===21);
+    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===27);
     assert.equal(await page.locator('#news-grid img.news-visual-image[src]').count(),0);
     await page.goto(BASE+'launch-kit.html',{waitUntil:'load'});
     await page.locator('#kit-strict').uncheck();
@@ -505,13 +505,13 @@ async function main(){
     const page=await ctx.newPage(),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE+'news.html?category=updates',{waitUntil:'load'});
-    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===21);
-    assert.equal(await page.locator('#news-grid .news-card:visible').count(),16);
+    await page.waitForFunction(()=>document.querySelectorAll('#news-grid .news-card').length===27);
+    assert.equal(await page.locator('#news-grid .news-card:visible').count(),21);
     await page.locator('.news-tools [data-filter="preload"]').click();
     assert.equal(await page.locator('#news-grid .news-card:visible').count(),1);
     assert.equal(new URL(page.url()).searchParams.get('category'),'preload');
-    assert.equal(await page.locator('#news-grid .news-card a[target="_blank"]').count(),21);
-    assert.equal(await page.locator('#news-grid .news-visual img[data-official-image]').count(),21);
+    assert.equal(await page.locator('#news-grid .news-card a[target="_blank"]').count(),27);
+    assert.equal(await page.locator('#news-grid .news-visual img[data-official-image]').count(),22);
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
@@ -773,8 +773,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v31')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v31');
+      if(!keys.includes('vice-city-hub-v32')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v32');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

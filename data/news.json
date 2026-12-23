@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewedAt": "2026-12-19T10:06:00+11:00",
+  "reviewedAt": "2026-12-23T00:00:00+11:00",
   "policy": "Manually reviewed announcements from Rockstar Games and the official Game Awards winner page. Scheduled checks create GitHub review issues and NEVER change this file.",
   "articles": [
     {
@@ -9,7 +9,7 @@
       "tag": "Original Score",
       "date": "2026-12-11",
       "title": "Justice's GTA VI Original Score Is Out Now",
-      "summary": "Rockstar has released the game's original score by Justice, including collaborations with The Weeknd, Djo and Michael McDonald. Available through music services.",
+      "summary": "Justice’s 51-track original score is available on music services, with contributions from The Weeknd, Djo and Michael McDonald.",
       "url": "https://www.rockstargames.com/newswire/article/178oa87k22o9k5/grand-theft-auto-vi-original-score-by-justice-out-now",
       "image": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_21.0m5vh15h178-e.jpg?akim=1&imdensity=1&imwidth=960",
       "imageAlt": "Official Rockstar promotional image: Vice City 21",
@@ -28,6 +28,18 @@
       "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
     },
     {
+      "id": "gtaplus-20261210",
+      "category": "updates",
+      "tag": "Membership",
+      "date": "2026-12-10",
+      "title": "Rockstar Publishes December GTA+ Benefits",
+      "summary": "Rockstar’s December membership announcement mentions special GTA VI bonuses alongside GTA Online offers and a Vice City-themed NBA 2K27 collaboration. This is membership news, not a GTA VI title update.",
+      "url": "https://www.rockstargames.com/newswire/article/517818k95a4k58/gta-members-can-claim-a-supercar-and-more-in-gta-online",
+      "image": "",
+      "imageAlt": "",
+      "imageSource": ""
+    },
+    {
       "id": "patch-20261208",
       "category": "updates",
       "tag": "Title Update",
@@ -37,6 +49,18 @@
       "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
       "image": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_02.0c5.7qx17u9kl.jpg?akim=1&imdensity=1&imwidth=960",
       "imageAlt": "Official Rockstar promotional image: Vice City 02",
+      "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
+    },
+    {
+      "id": "circoloco-20261204",
+      "category": "updates",
+      "tag": "Soundtrack",
+      "date": "2026-12-04",
+      "title": "Vice City Dreamin’ Soundtrack Compilation Announced",
+      "summary": "CircoLoco Records plans a March 2027 album collecting music featured on its GTA VI radio station. The first single, Larry Latenight’s Addicted, is available now.",
+      "url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
+      "image": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_09.0~ng.c8ack3fp.jpg?akim=1&imdensity=1&imwidth=960",
+      "imageAlt": "Official Rockstar promotional image: Vice City 09",
       "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
     },
     {
@@ -52,6 +76,18 @@
       "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
     },
     {
+      "id": "patch-20261130",
+      "category": "updates",
+      "tag": "Title Update",
+      "date": "2026-11-30",
+      "title": "November 30 Title Update Released",
+      "summary": "The major post-launch maintenance update addresses progression, stability, vehicle behaviour, weather and interface issues. Our Patch Notes page covers the verified release history.",
+      "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "image": "",
+      "imageAlt": "",
+      "imageSource": ""
+    },
+    {
       "id": "deluxe-20261123",
       "category": "updates",
       "tag": "Soundtrack",
@@ -62,6 +98,18 @@
       "image": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_05.0~r~o0jzpp4a-.jpg?akim=1&imdensity=1&imwidth=960",
       "imageAlt": "Official Rockstar promotional image: Vice City 05",
       "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
+    },
+    {
+      "id": "patch-20261123",
+      "category": "updates",
+      "tag": "Title Update",
+      "date": "2026-11-23",
+      "title": "November 23 Launch Fixes Released",
+      "summary": "Rockstar published launch fixes covering crashes, autosaving, weather, phone calls and several gameplay issues. See our Patch Notes archive for details.",
+      "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+      "image": "",
+      "imageAlt": "",
+      "imageSource": ""
     },
     {
       "id": "gtavi-album-available-20261120",
@@ -232,6 +280,18 @@
       "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
     },
     {
+      "id": "extended-announced-20260806",
+      "category": "updates",
+      "tag": "Presentation",
+      "date": "2026-08-06",
+      "title": "Extended Look Presentation Announced",
+      "summary": "Rockstar announced an August 27 presentation, with a Netflix premiere followed by release on its own website and YouTube channel.",
+      "url": "https://www.rockstargames.com/newswire/article/9k2kaa1o3297k9/grand-theft-auto-vi-an-extended-look",
+      "image": "",
+      "imageAlt": "",
+      "imageSource": ""
+    },
+    {
       "id": "gtavi-preorders-20260624",
       "category": "launch",
       "tag": "Pre-Orders",
@@ -242,6 +302,18 @@
       "image": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg?akim=1&imdensity=1&imwidth=960",
       "imageAlt": "Official Rockstar Games GTA VI promotional screenshot: Vice City 01",
       "imageSource": "https://www.rockstargames.com/VI/media/screenshots"
+    },
+    {
+      "id": "preorders-announced-20260618",
+      "category": "launch",
+      "tag": "Pre-Orders",
+      "date": "2026-06-18",
+      "title": "June 25 Pre-Order Date Announced",
+      "summary": "Rockstar announced June 25 as the start date for digital and selected retail pre-orders, with wishlists available through console storefronts.",
+      "url": "https://www.rockstargames.com/newswire/article/517oa135328155/grand-theft-auto-vi-pre-orders-begin-on-june-25",
+      "image": "",
+      "imageAlt": "",
+      "imageSource": ""
     },
     {
       "id": "gtavi-date-20251106",

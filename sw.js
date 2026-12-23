@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v6.3.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v31';
+/* Vice City Hub · PWA v6.3.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v32';
 const CORE=[
   "./",
   "./index.html",

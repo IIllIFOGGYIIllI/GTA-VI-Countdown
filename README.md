@@ -378,3 +378,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.3 — Personal map shortcuts
 
 - Removed the dedicated No Flushers panel; original quest guide, records and deep links remain. Pin categories, individual locations or named current filters; select multiple shortcuts or show all pinned together. Shortcuts are stored separately from found progress, included in full backups and cloud sync. Reset filters does not delete pins.
+
+## v6.3.1 — December 23 editorial review
+
+- Checked official GTA VI Newswire and Support listings. December 8 remains the latest verified patch; December 11 remains the latest dedicated GTA VI Newswire announcement. Added six missing related/archive announcements and patch headlines, updated the review dates, retained source citations and spoiler-conscious summaries. Fixed the ambiguous pinned-location browser test locator. No change to player storage or Firebase configuration.

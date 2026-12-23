@@ -175,7 +175,7 @@ class SiteTests(unittest.TestCase):
         news=json.loads((ROOT/'data/news.json').read_text(encoding='utf-8'))
         shots=json.loads((ROOT/'data/screenshots.json').read_text(encoding='utf-8'))
         guide=json.loads((ROOT/'data/official-guide.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(news['articles']),21)
+        self.assertEqual(len(news['articles']),27)
         self.assertEqual(len(guide['items']),19)
         self.assertEqual(len(shots['items']),138)
         shotmap={a['image']:a for a in shots['items']}
@@ -205,7 +205,7 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v31",sw)
+        self.assertIn("vice-city-hub-v32",sw)
         self.assertIn('"./field-guide.html"',pre)
         self.assertIn('"./assets/field-guide.css?v=1.0.0"',pre)
     def test_pwa_and_multiroute_shortcuts(self):
@@ -445,7 +445,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v31',worker)
+        self.assertIn('vice-city-hub-v32',worker)
         self.assertIn('"./field-guide.html"',worker)
         self.assertIn('"./assets/field-guide.css?v=1.0.0"',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
