@@ -370,3 +370,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.1 — App-native map selectors
 
 - Replaced browser-native filter popups with styled, searchable selection dialogs and mobile bottom sheets for group, category, area, completion, map style, marker display, sorting and saved presets. Original selects remain the backing state and fallback; keyboard focus, Escape, current selection and reset synchronisation are preserved. Corrected the login-page browser test section selector. No data, Firebase configuration or saved progress keys changed.
+
+## v6.2 — Map-first workspace
+
+- Replaced duplicated desktop navigation and stacked controls with a compact map toolbar, dedicated side filter/result panel and large primary map canvas. Mobile map appears first, with a collapsible filter/results panel and return-to-map control. Moved backup/help beneath the workspace; preserved every map control, category, coordinate, progress ID and Firebase setting. Corrected v6.1's missing function brace that blocked publishing. Added desktop/mobile layout checks and retained picker tests.

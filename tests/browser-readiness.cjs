@@ -142,14 +142,14 @@ async function main(){
   }
   await runCase('Legacy map redirects to the only interactive map',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
-   try{const page=await ctx.newPage();await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'card-1',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));await page.goto(BASE+'leonida-map.html');await page.waitForURL('**/guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('[data-atlas-layer="collectibles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/1 [Rr]esults/);await page.locator('[data-atlas-layer="vehicles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/0 [Rr]esults/);await page.locator('[data-atlas-layer="all"]').click();assert.equal(await page.locator('#leonida-map-viewport').count(),0);await page.locator('#atlas-plus').click();await page.locator('#atlas-reset').click();}finally{await ctx.close();}
+   try{const page=await ctx.newPage();await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'card-1',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));await page.goto(BASE+'leonida-map.html');await page.waitForURL('**/guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('[data-atlas-layer="collectibles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/1 [Rr]esults/);await page.locator('[data-atlas-layer="vehicles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/0 [Rr]esults/);await page.locator('[data-atlas-layer="all"]').click();assert.equal(await page.locator('#leonida-map-viewport').count(),0);await page.locator('#atlas-plus').click();await page.locator('#atlas-reset').click();}finally{await ctx.close();}
   });
   await runCase('Smart atlas overview, place labels and marker modes',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const items=Array.from({length:120},(_,i)=>({key:'map-'+i,name:'Collectible '+i,group:'Collectibles',category:'card',categoryName:'Cards',area:'Test District',x:-3500+(i%12)*20,y:1000+Math.floor(i/12)*20,source:'fixture',verification:'game_files'}));
     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items}}));await page.route('https://gta6.fbritoferreira.com/tiles/**',r=>r.abort());
-    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);
     await page.waitForFunction(()=>document.getElementById('atlas-view-status').dataset.labels==='1');
     assert.equal(await page.locator('.mobile-tabbar a[href="./guide-collectible-map.html"]').getAttribute('aria-current'),'page');
     assert.equal(await page.locator('#atlas-view-status').getAttribute('data-markers'),'0');
@@ -165,12 +165,12 @@ async function main(){
    try{const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const items=[{key:'a',name:"joey's hidden package",group:'collectibles',category:'package',categoryName:'hidden packages',area:'vice city',x:-3500,y:1000,source:'fixture',verification:'game_files'},{key:'b',name:'WAiNK card',group:'collectibles',category:'card',categoryName:'trading cards',area:'vice city',x:-3480,y:1020,source:'fixture',verification:'game_files'},{key:'c',name:'spray can',group:'collectibles',category:'spray',categoryName:'spray cans',area:'vice city',x:-3460,y:1040,source:'fixture',verification:'game_files'}];
     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items}}));await page.route('https://gta6.fbritoferreira.com/tiles/**',r=>r.abort());
-    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);
     assert.match(await page.locator('#collect-map-list').textContent(),/Joey's Hidden Package/);assert.match(await page.locator('#collect-map-list').textContent(),/WAiNK Card/);
     await page.locator('#atlas-category-panel > summary').click();await page.locator('#atlas-category-clear').click();await page.locator('.atlas-category-option').filter({hasText:'Hidden Packages'}).locator('input').check();await page.locator('.atlas-category-option').filter({hasText:'Trading Cards'}).locator('input').check();
     assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);
     await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);await page.locator('#atlas-style').selectOption('night');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('vc-leonida-atlas-prefs-v1')||'{}').style==='night');
-    await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#atlas-style').inputValue(),'night');assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);
+    await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.equal(await page.locator('#atlas-style').inputValue(),'night');assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);
     await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/3 Locations/);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
@@ -179,7 +179,7 @@ async function main(){
    try{const page=await ctx.newPage();const requested=[];page.on('request',r=>requested.push(r.url()));
     const items=[{key:'a',name:'Flamingo 1',group:'Collectibles',category:'cocaine-flamingos',categoryName:'Cocaine Flamingos',area:'Vice City',x:-3500,y:1000,source:'fixture',verification:'game_files'},{key:'b',name:'Fuel Stop',group:'Cars and travel',category:'gas-stations',categoryName:'Gas Stations',area:'Vice City',x:-3400,y:1100,source:'fixture',verification:'game_files'}];
     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());await page.route('https://gta6.fbritoferreira.com/tiles/**',r=>r.abort());
-    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.equal(await page.locator('#atlas-style').inputValue(),'colour');await page.waitForFunction(()=>document.getElementById('atlas-scale-label').textContent.length>0);assert.ok(requested.some(u=>u.includes('yanis,18')||u.includes('yanis%2C18')));
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.equal(await page.locator('#atlas-style').inputValue(),'colour');await page.waitForFunction(()=>document.getElementById('atlas-scale-label').textContent.length>0);assert.ok(requested.some(u=>u.includes('yanis,18')||u.includes('yanis%2C18')));
     assert.deepEqual(await page.evaluate(items=>items.map(x=>window.VCHAtlasIcons.type(x)),items),['flamingo','fuel']);assert.equal(await page.locator('#collect-map-list .atlas-type-icon').count(),2);
     await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);await page.locator('#atlas-style').selectOption('day');await page.waitForFunction(()=>document.getElementById('atlas-style').value==='day');
    }finally{await ctx.close();}
@@ -189,7 +189,7 @@ async function main(){
    try{const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const items=[{key:'a',name:'Card One',group:'Collectibles',category:'card',categoryName:'Cards',area:'Vice City',x:-3500,y:1000,source:'fixture',verification:'game_files'},{key:'b',name:'Flamingo One',group:'Collectibles',category:'flamingo',categoryName:'Flamingos',area:'Port Gellhorn',x:-3400,y:1100,source:'fixture',verification:'game_files'},{key:'c',name:'Fuel Stop',group:'Services',category:'gas-stations',categoryName:'Gas Stations',area:'Vice City',x:-3300,y:1200,source:'fixture',verification:'screenshot_derived'}];
     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());
-    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);
     await page.locator('#atlas-category-panel > summary').click();await page.locator('#atlas-category-clear').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/0 Locations/);
     await page.locator('.atlas-layer-group').filter({hasText:'Collectibles'}).locator('summary').click();await page.locator('.atlas-layer-group').filter({hasText:'Collectibles'}).getByRole('button',{name:'Show Group'}).click();assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);
     await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);await page.locator('#atlas-area').selectOption('Vice City');assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);
@@ -206,7 +206,7 @@ async function main(){
    await page.locator('[data-nf-check]').first().check();assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);
    const unrelated={key:'other',name:'Other Place',category:'landmark-named',categoryName:'Named Buildings',group:'Landmarks',x:0,y:0,source:'fixture',verification:'game_files'};
    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-22',items:[...items,unrelated]}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());
-   await page.goto(BASE+'guide-collectible-map.html?quest=no-flushers');await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.match(await page.locator('#atlas-results-summary').textContent(),/16 Locations/);assert.equal(await page.locator('#atlas-no-flushers').getAttribute('aria-pressed'),'true');assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);assert.equal(await page.evaluate(r=>window.VCHAtlasIcons.type(r),items[0]),'noflusher');await page.locator('#atlas-no-flushers').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/17 Locations/);assert.deepEqual(errors,[]);
+   await page.goto(BASE+'guide-collectible-map.html?quest=no-flushers');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.match(await page.locator('#atlas-results-summary').textContent(),/16 Locations/);assert.equal(await page.locator('#atlas-no-flushers').getAttribute('aria-pressed'),'true');assert.match(await page.locator('[data-nf-progress]').first().textContent(),/1 \/ 10 Required/);assert.equal(await page.evaluate(r=>window.VCHAtlasIcons.type(r),items[0]),'noflusher');await page.locator('#atlas-no-flushers').click();assert.match(await page.locator('#atlas-results-summary').textContent(),/17 Locations/);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
   await runCase('Unified progress preserves map identities and restores old and complete backups',async()=>{
@@ -220,11 +220,22 @@ async function main(){
     assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Map-first desktop workspace and mobile filter collapse',async()=>{
+   for(const width of [375,1366]){
+    const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+    try{const page=await ctx.newPage();const items=[{key:'workspace-test',name:'Test Card',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'fixture',verification:'game_files'}];await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-23',items}}));await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-open-panel').waitFor({state:width<850?'visible':'hidden'});
+     const b=await page.evaluate(()=>{const map=document.getElementById('atlas-stage').getBoundingClientRect(),p=document.getElementById('atlas-control-panel'),panel=p.getBoundingClientRect();return {mapTop:map.top,mapWidth:map.width,mapLeft:map.left,mapBottom:map.bottom,panelRight:panel.right,panelTop:panel.top,open:p.open,overflow:document.documentElement.scrollWidth-innerWidth};});
+     assert.ok(b.mapTop<360,'Map should be immediately accessible '+JSON.stringify(b));assert.ok(b.overflow<=2,'Workspace overflow '+JSON.stringify(b));
+     if(width>850){assert.equal(b.open,true);assert.ok(b.mapLeft>=b.panelRight);assert.ok(b.mapWidth>width*.6);}
+     else{assert.equal(b.open,false);assert.ok(b.panelTop>b.mapBottom);await page.locator('#atlas-open-panel').click();assert.equal(await page.locator('#atlas-control-panel').evaluate(e=>e.open),true);await page.locator('#atlas-back-map').click();assert.equal(await page.locator('#atlas-control-panel').evaluate(e=>e.open),false);}
+    }finally{await ctx.close();}
+   }
+  });
   await runCase('Styled searchable atlas pickers retain native filter state',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{const page=await ctx.newPage();const items=Array.from({length:12},(_,i)=>({key:'picker-'+i,name:'Test '+i,group:'Collectibles',category:'card',categoryName:'Cards',x:-3500+i*20,y:1000,area:'Area '+i,source:'fixture',verification:'game_files'}));
     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-23',items}}));
-    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);
     await page.locator('[data-picker-for="atlas-area"]').click();await page.locator('#atlas-picker .atlas-picker-search').fill('Area 11');await page.locator('#atlas-picker .atlas-picker-option').filter({hasText:'Area 11'}).click();
     assert.equal(await page.locator('#atlas-area').inputValue(),'Area 11');assert.match(await page.locator('#atlas-results-summary').textContent(),/1 Locations/);assert.match(await page.locator('[data-picker-for="atlas-area"]').textContent(),/Area 11/);
     await page.locator('#atlas-reset-filters').click();assert.match(await page.locator('[data-picker-for="atlas-area"]').textContent(),/All Areas/);await page.locator('[data-picker-for="atlas-style"]').click();await page.keyboard.press('Escape');assert.equal(await page.locator('#atlas-picker').isVisible(),false);
@@ -350,12 +361,12 @@ async function main(){
     await page.locator('#mission-steps').waitFor({state:'visible'});
     assert.match(await page.locator('#mission-steps').textContent(),/Andrew/);
     await page.goto(BASE+'guide-collectible-map.html');
-    await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);
     assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);
     await page.locator('#atlas-filter-settings').evaluate(e=>e.open=true);await page.locator('#collect-map-category').selectOption('card');
     assert.match(await page.locator('#collect-map-page').textContent(),/1 [Rr]esults/);
     await page.evaluate(()=>localStorage.setItem('vice-launch-preferences-v1',JSON.stringify({strict:true})));
-    await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);
     assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
     await page.locator('#collect-map-hide').click();
     assert.equal(await page.locator('#collect-map-frame iframe').count(),0);
@@ -752,8 +763,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v29')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v29');
+      if(!keys.includes('vice-city-hub-v30')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v30');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
