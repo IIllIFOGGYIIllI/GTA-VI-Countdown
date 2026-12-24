@@ -61,7 +61,7 @@ window.ViceGuideTracker=Object.freeze({
    const total={story:0,explore:0,discovery:0};
    const out={};
    for(const [id,field] of fields){
-    const manual=clamp(Number(field.input.value),field.item.target);const value=field.linked?window.VCHMapProgress.effective(id,manual,field.item.target):manual;if(field.linked)field.linked.textContent=window.VCHMapProgress.hint(id)+' Effective: '+value+' / '+field.item.target;
+    const manual=clamp(Number(field.input.value),field.item.target);const value=field.linked?window.VCHMapProgress.effective(id,manual,field.item.target):manual;if(field.linked){field.linked.textContent=window.VCHMapProgress.hint(id)+' Effective: '+value+' / '+field.item.target;field.input.title='Manual in-game total; map progress is included separately.';field.row.dataset.effective=String(value);}
     out[id]=manual;total[field.item.category]++;
     const finished=value>=field.item.target;
     if(finished){complete++;counts[field.item.category]++;}
@@ -95,6 +95,6 @@ window.ViceGuideTracker=Object.freeze({
    try{localStorage.removeItem(key);}catch{}
    refresh();
   });
-  refresh();if(window.VCHMapProgress){window.VCHMapProgress.load().then(()=>{if(panel.contains(list))refresh();}).catch(()=>{if(panel.contains(list))refresh();});const update=e=>{if(!panel.contains(list)){window.removeEventListener('storage',update);return;}if(e.key==='vc-leonida-atlas-found-v1')refresh();};window.addEventListener('storage',update);}
+  refresh();if(window.VCHMapProgress){window.VCHMapProgress.load().then(()=>{if(panel.contains(list))refresh();}).catch(()=>{if(panel.contains(list))refresh();});const update=e=>{if(!panel.contains(list)){window.removeEventListener('storage',update);return;}if(e.key==='vc-leonida-atlas-found-v1')refresh();else if(e.key===key){try{const latest=JSON.parse(localStorage.getItem(key)||'{}');for(const [id,field] of fields)field.input.value=String(clamp(Number(latest[id]),field.item.target));}catch{}refresh();}};window.addEventListener('storage',update);}
  }
 });

@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v7.0.1 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v44';
+/* Vice City Hub · PWA v7.1.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v45';
 const CORE=[
   "./",
   "./index.html",
@@ -79,7 +79,7 @@ const CORE=[
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
   "./assets/companion-theme.css?v=5.3.0",
-  "./assets/interface-polish.css?v=7.0.1",
+  "./assets/interface-polish.css?v=7.1.0",
   "./guide-vehicles.html",
   "./guide-no-flushers.html",
   "./assets/no-flushers.js?v=5.7.0",
@@ -113,7 +113,7 @@ const CORE=[
   "./assets/leonida-map.js?v=4.2.0",
   "./assets/hub-home.css?v=4.4.0",
   "./assets/hub-home.js?v=4.2.0",
-  "./assets/player-dashboard.js?v=7.0.1",
+  "./assets/player-dashboard.js?v=7.1.0",
   "./assets/acquisition-planner.js?v=6.5.2",
   "./assets/acquisition-planner.css?v=6.5.2",
   "./assets/playthrough-planner.js?v=6.6.0",

@@ -176,6 +176,33 @@ async function main(){
     }finally{await ctx.close();}
    }
   });
+  await runCase('Shared map marks update checklists and completion counts in both directions',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();
+    const items=[{key:'scan-a',name:'Example Landmark',category:'waink-scans',categoryName:'WAiNK scans',group:'Collectibles',x:10,y:20,source:'test',verification:'game_files'},{key:'scan-b',name:'Example Landmark',category:'waink-scans',categoryName:'WAiNK scans',group:'Collectibles',x:20,y:30,source:'test',verification:'game_files'},{key:'vehicle-a',name:'Example vehicle',category:'standout-vehicles',categoryName:'Standout vehicles',group:'Cars and travel',x:40,y:50,source:'test',verification:'game_files'}];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));
+    await page.route('**/data/knowledge/collectibles.json',r=>r.fulfill({json:{schema:1,importedAt:'test',license:'test',rows:[{id:'exact',name:'Example Landmark',group:'WAiNK scans',fields:{x:10,y:20}},{id:'unknown',name:'Example Landmark',group:'WAiNK scans',fields:{x:999,y:999}}]}}));
+    await page.goto(BASE+'guide-collectible-directory.html?category=waink-scans');
+    const exact=page.locator('#record-exact input[type=checkbox]');await exact.waitFor({state:'visible'});
+    const mapCheck=page.locator('#player-location-list input[type=checkbox]').first();await mapCheck.waitFor({state:'visible'});
+    await exact.check();assert.equal(await mapCheck.isChecked(),true);
+    assert.equal(await page.locator('#record-unknown input[type=checkbox]').isChecked(),false);
+    await mapCheck.uncheck();assert.equal(await exact.isChecked(),false);
+    await exact.check();
+    assert.equal(await page.evaluate(()=>window.VCHMapProgress.count('waink')),1);
+    await page.goto(BASE+'guide-completion.html');
+    await page.locator('[data-guide-reveal="completion-master-tracker"]').click();
+    const row=page.locator('.guide-tracker-row').filter({has:page.locator('[data-req="r15"]')});
+    await row.locator('.vch-linked-count').waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.querySelector('[data-req="r15"]').closest('.guide-tracker-row').dataset.effective==='1');
+    assert.equal(await page.locator('[data-req="r15"]').inputValue(),'0');
+    await page.evaluate(()=>window.VCHMapProgress.mark('scan-a',false));
+    await page.waitForFunction(()=>document.querySelector('[data-req="r15"]').closest('.guide-tracker-row').dataset.effective==='0');
+    await page.locator('[data-req="r15"]').fill('25');await page.evaluate(()=>window.VCHMapProgress.mark('scan-b',true));
+    assert.equal(await row.getAttribute('data-effective'),'25');
+   }finally{await ctx.close();}
+  });
   await runCase('Legacy map redirects to the only interactive map',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{const page=await ctx.newPage();await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'card-1',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));await page.goto(BASE+'leonida-map.html');await page.waitForURL('**/guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('[data-atlas-layer="collectibles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/1 [Rr]esults/);await page.locator('[data-atlas-layer="vehicles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/0 [Rr]esults/);await page.locator('[data-atlas-layer="all"]').click();assert.equal(await page.locator('#leonida-map-viewport').count(),0);await page.locator('#atlas-plus').click();await page.locator('#atlas-reset').click();}finally{await ctx.close();}
