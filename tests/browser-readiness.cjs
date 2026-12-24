@@ -250,6 +250,22 @@ async function main(){
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Optional sessions count new marks once, retain progress and persist across navigation',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:850},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage(),items=[{key:'old',name:'Old Scan',category:'waink-scans'},{key:'new',name:'New Scan',category:'waink-scans'},{key:'card-a',name:'Same Card',category:'cards-bywrestling'},{key:'card-b',name:'Same Card',category:'cards-bywrestling'}].map((r,i)=>({...r,categoryName:r.category,group:'Collectibles',x:i+10,y:i+20,source:'fixture',verification:'game_files'}));
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false}}));
+    await page.goto(BASE+'guide-progress.html#stream-session');await page.waitForFunction(()=>!document.getElementById('session-start').disabled);
+    await page.evaluate(()=>window.VCHMapProgress.mark('old',true));await page.locator('#session-start').click();
+    await page.evaluate(()=>{window.VCHMapProgress.mark('new',true);window.VCHMapProgress.mark('card-a',true);localStorage.setItem('vc-knowledge-progress-v1',JSON.stringify({trophies:{example:true}}));});
+    await page.waitForFunction(()=>document.getElementById('session-locations').textContent==='+2'&&document.getElementById('session-trophies').textContent==='+1');
+    await page.reload();await page.locator('#session-end').waitFor({state:'visible'});
+    await page.evaluate(()=>window.VCHMapProgress.mark('card-b',false));await page.waitForFunction(()=>document.getElementById('session-locations').textContent==='+1');
+    await page.locator('#session-end').click();assert.equal(await page.locator('#session-history').isVisible(),true);
+    assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['old']),true);assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['new']),true);assert.match(await page.locator('#session-locations').textContent(),/\+1/);
+    await assertReadable(page,'session panel');
+   }finally{await ctx.close();}
+  });
   await runCase('Card identity aliases, complete sets and coverage',async()=>{
    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
    try{

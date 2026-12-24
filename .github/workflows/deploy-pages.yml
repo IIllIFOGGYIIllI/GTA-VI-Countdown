@@ -57,6 +57,7 @@ jobs:
           node --check sw.js
           node --check assets/official-guide.js
           node --check assets/site-pages.js
+          node --check assets/session-tracker.js
           node --check assets/launch-week-core.js
           node --check assets/launch-week.js
           node --check assets/region-clock.js
