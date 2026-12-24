@@ -107,7 +107,7 @@
  const content=make('div','vch-workspace-content');main.before(layout);layout.append(side,content);content.append(main);
  const dialog=make('dialog','vch-navigation-drawer');dialog.setAttribute('aria-labelledby','vch-nav-drawer-title');const head=make('div','vch-drawer-heading');const title=make('strong','','Browse Vice City Hub');title.id='vch-nav-drawer-title';const close=make('button','guide-btn','Close');close.type='button';head.append(title,close);dialog.append(head,build());document.body.append(dialog);
  const open=make('button','guide-btn vch-nav-open','☰ Browse Pages');open.type='button';open.setAttribute('aria-haspopup','dialog');
- if(page==='guide-collectible-map'){const bar=main.querySelector('.atlas-toolbar');if(bar)bar.prepend(open);else content.prepend(open);}else content.prepend(open);
+ if(page==='guide-collectible-map'){const bar=main.querySelector('.atlas-load-strip');if(bar)bar.prepend(open);else content.prepend(open);}else content.prepend(open);
  open.addEventListener('click',()=>dialog.showModal());close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('a'))dialog.close();});dialog.addEventListener('close',()=>open.focus());
  }
  }

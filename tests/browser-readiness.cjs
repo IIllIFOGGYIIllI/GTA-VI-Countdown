@@ -196,7 +196,7 @@ async function main(){
      for(const [file,selector] of [["guide-session.html","#stream-session"],["guide-wishlist.html","[data-acquisition-planner]"],["guide-garages.html","[data-garage-tracker]"],["guide-playthrough.html","[data-playthrough]"],["guide-map-progress.html","[data-player-progress]"],["guide-map-coverage.html","#map-coverage"],["guide-collection-targets.html","[data-companion-count]"],["guide-backups.html","#companion-export"]]){
       const response=await page.goto(BASE+file);assert.equal(response.status(),200);assert.ok(await page.locator(selector).first().isVisible(),file);assert.equal(await page.locator('.vch-workspace-sidebar a[aria-current=page]').count(),1);const sizes=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(sizes.scroll<=sizes.w+2,file+JSON.stringify(sizes));await assertReadable(page,file+' '+width);
      }
-     await page.goto(BASE+'guide-collectible-map.html');assert.equal(await sidebar.isVisible(),false);assert.equal(await page.locator('.vch-nav-open').isVisible(),true);
+     await page.goto(BASE+'guide-collectible-map.html');assert.equal(await sidebar.isVisible(),false);assert.equal(await page.locator('.vch-nav-open').isVisible(),true);await page.locator('.vch-nav-open').click();await drawer.waitFor({state:'visible'});await drawer.getByRole('link',{name:'My Progress',exact:true}).click();await page.waitForURL('**/guide-progress.html');
     }finally{await ctx.close();}
    }
   });
