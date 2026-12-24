@@ -140,6 +140,24 @@ async function main(){
     }finally{await ctx.close();}
    });
   }
+  await runCase('Remaining public website pages at mobile and desktop widths',async()=>{
+   const covered=new Set(routes.map(([file])=>file));covered.add('leonida-map.html');
+   const remaining=fs.readdirSync(ROOT).filter(file=>file.endsWith('.html')&&!covered.has(file));
+   for(const width of [375,1366]){
+    const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});
+    try{
+     const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+     for(const file of remaining){
+      const response=await page.goto(BASE+file,{waitUntil:'load'});assert.equal(response.status(),200,file);
+      assert.ok(await page.locator('main').isVisible(),file+' main content');
+      const sizes=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+      assert.ok(sizes.scroll<=sizes.width+2,file+' horizontal overflow '+JSON.stringify(sizes));
+      if(width===375)await page.screenshot({path:path.join(SHOTS,'v69-'+file.replace('.html','')+'-mobile.png'),fullPage:true});
+     }
+     assert.deepEqual(errors,[],'JavaScript exceptions');
+    }finally{await ctx.close();}
+   }
+  });
   await runCase('Legacy map redirects to the only interactive map',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{const page=await ctx.newPage();await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'card-1',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));await page.goto(BASE+'leonida-map.html');await page.waitForURL('**/guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('[data-atlas-layer="collectibles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/1 [Rr]esults/);await page.locator('[data-atlas-layer="vehicles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/0 [Rr]esults/);await page.locator('[data-atlas-layer="all"]').click();assert.equal(await page.locator('#leonida-map-viewport').count(),0);await page.locator('#atlas-plus').click();await page.locator('#atlas-reset').click();}finally{await ctx.close();}
