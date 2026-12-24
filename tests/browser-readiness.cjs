@@ -372,6 +372,14 @@ async function main(){
     assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Illegal operation category includes compounds and related community reports',async()=>{
+   const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();const items=[{key:'gang-a',name:'Test Operation',category:'illegal-operations',categoryName:'Illegal Operations',group:'Crime',x:10,y:20,source:'fixture',verification:'game_files'},{key:'gang-b',name:'Test Compound',category:'criminal-compounds',categoryName:'Criminal Compounds',group:'Crime',x:100,y:200,source:'fixture',verification:'game_files'},{key:'gang-c',name:'Extra Report',category:'community-illegal-operations',categoryName:'Illegal Operations (Community Reports)',group:'Crime',x:300,y:400,source:'openmap',verification:'community_report',communityCandidate:true,comparisonCategory:'illegal-operations',comparisonCategories:['illegal-operations','criminal-compounds'],sourceId:'test-report'}];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));await page.goto(BASE+'guide-collectible-map.html?category=illegal-operations');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.waitForFunction(()=>document.getElementById('atlas-results-summary').textContent.includes('3 Locations'));assert.match(await page.locator('#atlas-filter-summary').textContent(),/1 Community Reports/);
+    await page.locator('.atlas-result').filter({hasText:'Extra Report'}).getByRole('button').click();assert.match(await page.locator('#atlas-confidence').textContent(),/community report/);await page.locator('#atlas-quick-mark').click();assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['gang-c']),true);
+   }finally{await ctx.close();}
+  });
   await runCase('Map pin accuracy and coordinate correction details',async()=>{
    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
    try{

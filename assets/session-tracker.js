@@ -6,7 +6,7 @@ const labels={'waink-scans':'WAiNK Scans','ahol-street-art':'AHOL Street Art','m
 const norm=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
 function snapshot(rows,marks,trophies){
  const unique=new Map();
- for(const r of rows){if(marks[r.key]!==true)continue;
+ for(const r of rows){if(marks[r.key]!==true||r.communityCandidate)continue;
   const card=String(r.category).startsWith('cards-'),id=card?'card:'+r.category+':'+norm(r.name):'pin:'+r.key;
   unique.set(id,{id,label:card?'Collectible Cards':labels[r.category]||String(r.categoryName||'Other Locations')});
  }
