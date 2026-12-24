@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v7.4.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v51';
+/* Vice City Hub · PWA v7.4.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v52';
 const CORE=[
   "./",
   "./index.html",
@@ -87,7 +87,7 @@ const CORE=[
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
   "./assets/companion-theme.css?v=5.3.0",
-  "./assets/interface-polish.css?v=7.4.0",
+  "./assets/interface-polish.css?v=7.4.1",
   "./guide-vehicles.html",
   "./guide-no-flushers.html",
   "./assets/no-flushers.js?v=5.7.0",

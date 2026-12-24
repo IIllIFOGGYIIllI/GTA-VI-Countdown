@@ -64,13 +64,13 @@
  document.querySelectorAll('.mobile-tabbar').forEach(el=>{el.innerHTML=mobileMarkup;const account=el.querySelector('[data-section="news"]');if(account){account.href='./login.html';account.dataset.section='login';account.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span>'; }const map=el.querySelector('[data-section="guide-collectible-map"]');if(map)el.prepend(map);});
  document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin===location.origin&&u.pathname.endsWith('/leonida-map.html'))a.href='./guide-collectible-map.html'+u.search;}catch{}});
  const cta=document.querySelector('.nav-cta');if(companion&&cta){cta.href='./login.html';cta.textContent='Sign In';cta.setAttribute('data-account-link','');}
- if(companion){const brand=document.querySelector('.brand');if(brand){brand.innerHTML="<span class=\"vch-wordmark\" aria-hidden=\"true\"><span class=\"vch-script\">Vice City</span><span class=\"vch-hub\">HUB</span></span>";brand.setAttribute('aria-label','Vice City Hub home');}document.querySelectorAll('.footer-bottom span:first-child').forEach(el=>{if(el.textContent.includes('Vice City Hub'))el.innerHTML='© <span id="current-year">2026</span> Vice City Hub · v7.4.0 · Unofficial fan project.';});}
+ if(companion){const brand=document.querySelector('.brand');if(brand){brand.innerHTML="<span class=\"vch-wordmark\" aria-hidden=\"true\"><span class=\"vch-script\">Vice City</span><span class=\"vch-hub\">HUB</span></span>";brand.setAttribute('aria-label','Vice City Hub home');}document.querySelectorAll('.footer-bottom span:first-child').forEach(el=>{if(el.textContent.includes('Vice City Hub'))el.innerHTML='© <span id="current-year">2026</span> Vice City Hub · v7.4.1 · Unofficial fan project.';});}
  document.querySelectorAll('.desktop-nav a,.site-pages-menu a,.mobile-tabbar a').forEach(link=>{
   const active=new URL(link.getAttribute('href'),location.href).pathname===new URL(mainTarget,location.href).pathname;
   link.classList.toggle('is-active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
  });
  if(companion){const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/player-dashboard.css?v=6.4.0';document.head.append(style);const button=document.createElement('button');button.type='button';button.className='vch-global-search-button';button.setAttribute('data-global-search','');button.setAttribute('aria-label','Search Vice City Hub');button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';document.querySelector('.nav-wrap')?.insertBefore(button,document.querySelector('.nav-cta'));const script=document.createElement('script');script.src='./assets/player-dashboard.js?v=7.2.0';script.async=true;document.body.append(script);const pc=document.createElement('link');pc.rel='stylesheet';pc.href='./assets/acquisition-planner.css?v=6.5.2';document.head.append(pc);const ps=document.createElement('script');ps.src='./assets/acquisition-planner.js?v=6.5.2';ps.async=true;document.body.append(ps);if(document.querySelector('[data-garage-tracker],[data-playthrough]')){const cl=document.createElement('link');cl.rel='stylesheet';cl.href='./assets/playthrough-planner.css?v=6.6.0';document.head.append(cl);const pl=document.createElement('script');pl.src='./assets/playthrough-planner.js?v=6.6.0';document.body.append(pl);}}
- if(companion){document.body.classList.add('vch-polished');const polish=document.createElement('link');polish.rel='stylesheet';polish.href='./assets/interface-polish.css?v=7.4.0';document.head.append(polish);}
+ if(companion){document.body.classList.add('vch-polished');const polish=document.createElement('link');polish.rel='stylesheet';polish.href='./assets/interface-polish.css?v=7.4.1';document.head.append(polish);}
 
  // Shared navigation workspace. Map filters retain their dedicated layout.
  if(companion){
@@ -97,7 +97,7 @@
  let count=0;for(const article of main.querySelectorAll('article.guide-article,section.guide-hero')){
  const heading=article.querySelector('h1,h2');if(!heading||heading.closest('[hidden]')||count>=12)continue;
  if(!article.id){let id='section-'+(++count);while(document.getElementById(id))id+='-item';article.id=id;}else count++;
- const a=make('a','',heading.textContent.trim());a.href='#'+article.id;list.append(a);
+ const a=make('a','','Jump to: '+heading.textContent.trim());a.href='#'+article.id;list.append(a);
  }
  if(list.childNodes.length>1){local.append(list);navigation.append(local);}
  return navigation;
@@ -107,8 +107,8 @@
  const content=make('div','vch-workspace-content');main.before(layout);layout.append(side,content);content.append(main);
  const dialog=make('dialog','vch-navigation-drawer');dialog.setAttribute('aria-labelledby','vch-nav-drawer-title');const head=make('div','vch-drawer-heading');const title=make('strong','','Browse Vice City Hub');title.id='vch-nav-drawer-title';const close=make('button','guide-btn','Close');close.type='button';head.append(title,close);dialog.append(head,build());document.body.append(dialog);
  const open=make('button','guide-btn vch-nav-open','☰ Browse Pages');open.type='button';open.setAttribute('aria-haspopup','dialog');
- if(page==='guide-collectible-map'){const bar=main.querySelector('.atlas-load-strip');if(bar)bar.prepend(open);else content.prepend(open);}else content.prepend(open);
- open.addEventListener('click',()=>dialog.showModal());close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('a'))dialog.close();});dialog.addEventListener('close',()=>open.focus());
+ if(page==='guide-collectible-map'){const bar=main.querySelector('.atlas-compact-account'),previous=bar?.querySelector('a[href="./guide-progress.html"]');open.textContent='☰ Pages';open.setAttribute('aria-label','Browse Pages');if(previous)previous.replaceWith(open);else if(bar)bar.append(open);else content.prepend(open);}else content.prepend(open);
+ open.addEventListener('click',()=>dialog.showModal());close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('a'))dialog.close();});dialog.addEventListener('close',()=>open.focus({preventScroll:true}));
  }
  }
 

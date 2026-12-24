@@ -129,3 +129,6 @@ body.vch-polished{color:var(--vch-copy);color-scheme:dark}
 @media(max-width:1279px){.vch-workspace-content>.vch-nav-open{margin-left:max(16px,calc((100% - 1200px)/2))}}
 
 .vch-workspace-map .atlas-load-strip .vch-nav-open{min-height:30px!important;font-size:12px!important;padding:5px 9px!important}.vch-navigation-drawer{margin:auto;inset:0}
+
+/* Keep the map navigation in the existing account row, without adding toolbar height. */
+.vch-workspace-map .atlas-compact-account .vch-nav-open{display:inline-flex!important;align-items:center;justify-content:center;flex:none;margin:0!important;padding:0 4px!important;min-height:0!important;line-height:1.35;font-size:inherit!important;background:transparent;border:0;color:#a8fff0;border-radius:4px;white-space:nowrap}.vch-workspace-map .atlas-compact-account .vch-nav-open:hover{background:#263c4b}.vch-workspace-map .atlas-compact-account [data-cloud-status]{min-width:0;flex:1;overflow-wrap:break-word}.vch-workspace-map .atlas-compact-account a{flex:none}
