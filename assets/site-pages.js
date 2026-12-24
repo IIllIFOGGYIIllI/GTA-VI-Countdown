@@ -2,6 +2,29 @@
 (()=>{
  'use strict';
  const page=document.body.dataset.page||'home';
+
+ /* Shared map identity and derived progress. Manual game totals remain independent
+    of location flags; an exact mapped record has one canonical completion value. */
+ const mapStore='vc-leonida-atlas-found-v1';
+ const mapRead=()=>{try{const x=JSON.parse(localStorage.getItem(mapStore)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}};
+ const mapNotify=()=>window.dispatchEvent(new StorageEvent('storage',{key:mapStore,newValue:JSON.stringify(mapRead())}));
+ const mapWrite=(id,value)=>{if(typeof id!=='string'||!id||['__proto__','constructor','prototype'].includes(id))throw Error('Invalid location');const state=mapRead();state[id]=value===true;localStorage.setItem(mapStore,JSON.stringify(state));mapNotify();return state;};
+ const mapGroups={waink:['waink-scans'],underwater:['underwater'],flamingos:['cocaine-flamingos'],hoops:['basketball'],stunts:['stunt-jumps','under-the-bridge','knife-flights','base-jumps']};
+ const reqGroups={r15:'waink',r16:'underwater',r19:'flamingos',r28:'hoops',r30:'stunts'};
+ let mapRows=null,mapLoading=null,mapIndex=null;
+ const normMap=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const coordinate=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)?x+','+y:null;
+ const number=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))?Number(v):null;
+ function buildMapIndex(rows){mapRows=rows;mapIndex=new Map();for(const row of rows){const xy=coordinate(row.x,row.y);if(!xy)continue;const name=normMap(row.name),key=xy+'|'+name;const list=mapIndex.get(key)||[];list.push(row);mapIndex.set(key,list);}return rows;}
+ async function loadMapProgress(){if(mapRows)return mapRows;if(!mapLoading)mapLoading=fetch('./data/atlas/places.json').then(r=>{if(!r.ok)throw Error('Map unavailable');return r.json();}).then(d=>{if(d.schema!==1||!Array.isArray(d.items))throw Error('Invalid map');return buildMapIndex(window.VCHNoFlushers?.merge(d.items)||d.items);}).finally(()=>{mapLoading=null;});return mapLoading;}
+ function matchingMapRecord(record){if(!mapRows||!mapIndex)return null;const fields=record.fields||{};const name=normMap(record.name);const typeNames=new Set([record.group,fields.category,fields.categoryName,fields.group,fields.type,fields.kind].map(normMap).filter(Boolean));for(const source of [fields,fields.coordinates,fields.coords,fields.position,fields.location,fields.map_coordinates,fields.mapCoordinates]){if(!source||typeof source!=='object'||Array.isArray(source))continue;const x=number(source.x??source.map_x??source.mapX),y=number(source.y??source.map_y??source.mapY);if(x===null||y===null)continue;const candidates=(mapIndex.get(coordinate(x,y)+'|'+name)||[]).filter(r=>[r.category,r.categoryName,r.group].some(v=>typeNames.has(normMap(v))));if(candidates.length===1)return candidates[0];}return null;}
+ function mapCount(group){if(!mapRows||!mapGroups[group])return null;const found=mapRead(),unique=new Set();for(const r of mapRows){if(found[r.key]===true&&mapGroups[group].includes(r.category))unique.add(r.category+'|'+(coordinate(r.x,r.y)||r.key));}return unique.size;}
+ const mappedGroup=id=>reqGroups[id]||id;
+ function mapEffective(id,manual,target){const n=mapCount(mappedGroup(id));return Math.min(target,Math.max(0,Number(manual)||0,n??0));}
+ function mapHint(id){const group=mappedGroup(id);const n=mapCount(group);return n===null?'Map progress unavailable or loading.':n+' confirmed map '+(n===1?'location':'locations')+' · Manual totals are retained.';}
+ const mapLink=id=>{const group=mappedGroup(id);return mapGroups[group]?.length===1?'./guide-collectible-map.html?category='+encodeURIComponent(mapGroups[group][0]):'./guide-collectible-directory.html?category='+encodeURIComponent(group);};
+ window.VCHMapProgress=Object.freeze({read:mapRead,mark:mapWrite,notify:mapNotify,load:loadMapProgress,register:buildMapIndex,match:matchingMapRecord,count:mapCount,effective:mapEffective,hint:mapHint,link:mapLink,group:mappedGroup,supported:id=>Object.hasOwn(mapGroups,mappedGroup(id))});
+
  const companion=page==='login'||page==='home'||page==='app'||page==='news'||page==='patch-notes'||page==='field-guide'||page==='guides'||page==='player-hub'||page.startsWith('guide-')||page.startsWith('mission-');
  if(companion){window.VCHMapActivity=(r,action,found)=>{if(!r||typeof r.key!=='string')return;const key='vc-leonida-atlas-activity-v1';try{const data=JSON.parse(localStorage.getItem(key)||'{}')||{},at=Date.now();data.last={key:r.key,at};if(action==='mark'){const events={...(data.events||{}),[r.key]:{key:r.key,name:String(r.name||'Map Location').slice(0,150),at,found:found===true}};data.events=Object.fromEntries(Object.entries(events).sort((a,b)=>(b[1]?.at||0)-(a[1]?.at||0)).slice(0,30));}localStorage.setItem(key,JSON.stringify(data));window.dispatchEvent(new StorageEvent('storage',{key,newValue:JSON.stringify(data)}));}catch{}};const css=document.createElement('link');css.rel='stylesheet';css.href='./assets/cloud-account.css?v=6.7.1';document.head.append(css);import('./cloud-sync.mjs?v=6.7.1').catch(()=>{document.querySelectorAll('[data-cloud-status],#cloud-status').forEach(e=>e.textContent='Cloud Service Unavailable — Local Progress Still Works');});document.body.classList.add('vc-companion');const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/companion-theme.css?v=5.3.0';document.head.append(style);}
  if(page==='leonida-map'){location.replace('./guide-collectible-map.html'+location.search);return;}

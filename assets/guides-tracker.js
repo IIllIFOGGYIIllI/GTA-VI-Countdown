@@ -45,7 +45,7 @@ window.ViceGuideTracker=Object.freeze({
    input.value=String(clamp(Number(saved[item.id]),item.target));
    right.append(input,make('span','/ '+(item.unit==='currency'?'$':'')+Number(item.target).toLocaleString('en-US')));
    row.append(texts,right);groups.get(item.category).section.append(row);
-   fields.set(item.id,{input,row,item});
+   const mapped=window.VCHMapProgress?.supported(item.id);let linked=null;if(mapped){linked=make('small','Loading map progress…','vch-linked-count');const a=make('a','Open Linked Map Checklist ↗','vch-linked-map');a.href=window.VCHMapProgress.link(item.id);texts.append(linked,a);}fields.set(item.id,{input,row,item,linked});
   });
   const note=make('p','Progress is saved on this device and synchronised when you use a verified cloud account. The tracker does not read your game save.','guide-source-note');
   const actions=make('div',null,'guide-tracker-actions');
@@ -61,8 +61,8 @@ window.ViceGuideTracker=Object.freeze({
    const total={story:0,explore:0,discovery:0};
    const out={};
    for(const [id,field] of fields){
-    const value=clamp(Number(field.input.value),field.item.target);
-    out[id]=value;total[field.item.category]++;
+    const manual=clamp(Number(field.input.value),field.item.target);const value=field.linked?window.VCHMapProgress.effective(id,manual,field.item.target):manual;if(field.linked)field.linked.textContent=window.VCHMapProgress.hint(id)+' Effective: '+value+' / '+field.item.target;
+    out[id]=manual;total[field.item.category]++;
     const finished=value>=field.item.target;
     if(finished){complete++;counts[field.item.category]++;}
     field.row.classList.toggle('is-complete',finished);
@@ -82,7 +82,7 @@ window.ViceGuideTracker=Object.freeze({
   exportButton.addEventListener('click',()=>{
    const rows=[['category','requirement','current','target','unit']];
    for(const field of fields.values()){
-    rows.push([field.item.category,field.item.label,field.input.value,String(field.item.target),field.item.unit]);
+    rows.push([field.item.category,field.item.label,String(field.linked?window.VCHMapProgress.effective(field.item.id,field.input.value,field.item.target):field.input.value),String(field.item.target),field.item.unit]);
    }
    const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -90,11 +90,11 @@ window.ViceGuideTracker=Object.freeze({
    setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   resetButton.addEventListener('click',()=>{
-   if(!confirm('Clear all 35 tracked requirement counts from this browser?'))return;
+   if(!confirm('Clear all 35 manually entered counts? Linked map progress will be retained.'))return;
    for(const field of fields.values())field.input.value='0';
    try{localStorage.removeItem(key);}catch{}
    refresh();
   });
-  refresh();
+  refresh();if(window.VCHMapProgress){window.VCHMapProgress.load().then(()=>{if(panel.contains(list))refresh();}).catch(()=>{if(panel.contains(list))refresh();});const update=e=>{if(!panel.contains(list)){window.removeEventListener('storage',update);return;}if(e.key==='vc-leonida-atlas-found-v1')refresh();};window.addEventListener('storage',update);}
  }
 });

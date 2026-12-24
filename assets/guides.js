@@ -116,7 +116,7 @@ const normalise=(input,value)=>{
 const renderTargets=()=>{
  let done=0;
  for(const input of targetInputs){
-  const goal=Number(input.dataset.goal),count=normalise(input,input.value);
+  const goal=Number(input.dataset.goal),manual=normalise(input,input.value),id=input.dataset.guideTarget,linked=window.VCHMapProgress?.supported(id),count=linked?window.VCHMapProgress.effective(id,manual,goal):manual;if(linked){let hint=input.closest('.guide-target')?.querySelector('.vch-linked-count');if(!hint){hint=document.createElement('small');hint.className='vch-linked-count';input.closest('.guide-target')?.append(hint);}if(hint)hint.textContent=window.VCHMapProgress.hint(id)+' Effective: '+count+' / '+goal;}
   const bar=input.closest('.guide-target')?.querySelector('progress');
   if(bar)bar.value=count;
   input.setAttribute('aria-valuetext',count+' of '+goal);
@@ -125,6 +125,7 @@ const renderTargets=()=>{
  if(targetStatus)targetStatus.textContent=done+' of '+targetInputs.length+' goals reached · saved on this device only';
 };
 if(targetInputs.length){
+ if(window.VCHMapProgress){window.VCHMapProgress.load().then(renderTargets).catch(renderTargets);window.addEventListener('storage',e=>{if(e.key==='vc-leonida-atlas-found-v1')renderTargets();});}
  for(const input of targetInputs){
   input.value=String(normalise(input,targetSaved[input.dataset.guideTarget]??0));
   input.addEventListener('input',()=>{
