@@ -1,0 +1,4425 @@
+{
+  "schema": 1,
+  "primary": "https://github.com/clientswebynite-blip/gta6-leonida-data/tree/ed1b8df860bed5a3e3e9824f7b48ff8253969fba",
+  "secondary": "https://github.com/fbritoferreira/gta6/tree/754e2987f6cec73b1ddcbf661d5c7b574eb237e3",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "method": "Exact normalised unique name within matching category and kind. Differences over 1 km excluded from comparisons. Candidates have screenshot references and descriptions, are at least 150 m from the primary category, and are not independently verified. They are excluded from official collection requirements.",
+  "stats": {
+    "waink-scans": {
+      "primary": 108,
+      "secondary": 127,
+      "matched": 88,
+      "over50": 3,
+      "over100": 2,
+      "candidates": 6
+    },
+    "underwater": {
+      "primary": 33,
+      "secondary": 33,
+      "matched": 32,
+      "over50": 7,
+      "over100": 4,
+      "candidates": 0
+    },
+    "garages": {
+      "primary": 21,
+      "secondary": 21,
+      "matched": 18,
+      "over50": 2,
+      "over100": 2,
+      "candidates": 0
+    },
+    "standout-vehicles": {
+      "primary": 68,
+      "secondary": 1008,
+      "matched": 2,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "unique-weapons": {
+      "primary": 3,
+      "secondary": 387,
+      "matched": 1,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "easter-eggs": {
+      "primary": 31,
+      "secondary": 332,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "races": {
+      "primary": 32,
+      "secondary": 56,
+      "matched": 15,
+      "over50": 13,
+      "over100": 11,
+      "candidates": 0
+    },
+    "safehouses": {
+      "primary": 5,
+      "secondary": 27,
+      "matched": 2,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "gun-stores": {
+      "primary": 25,
+      "secondary": 559,
+      "matched": 14,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "casual-street": {
+      "primary": 17,
+      "secondary": 559,
+      "matched": 4,
+      "over50": 4,
+      "over100": 4,
+      "candidates": 0
+    },
+    "formal": {
+      "primary": 10,
+      "secondary": 559,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "sportswear": {
+      "primary": 11,
+      "secondary": 559,
+      "matched": 1,
+      "over50": 1,
+      "over100": 1,
+      "candidates": 0
+    },
+    "footwear": {
+      "primary": 17,
+      "secondary": 559,
+      "matched": 1,
+      "over50": 1,
+      "over100": 1,
+      "candidates": 0
+    },
+    "thrift": {
+      "primary": 5,
+      "secondary": 559,
+      "matched": 5,
+      "over50": 5,
+      "over100": 5,
+      "candidates": 0
+    },
+    "souvenir-swimwear": {
+      "primary": 24,
+      "secondary": 559,
+      "matched": 24,
+      "over50": 24,
+      "over100": 24,
+      "candidates": 0
+    },
+    "gyms": {
+      "primary": 10,
+      "secondary": 30,
+      "matched": 7,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "fishing": {
+      "primary": 34,
+      "secondary": 39,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "meditations": {
+      "primary": 11,
+      "secondary": 11,
+      "matched": 9,
+      "over50": 2,
+      "over100": 1,
+      "candidates": 0
+    },
+    "playlists": {
+      "primary": 7,
+      "secondary": 7,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "arcade": {
+      "primary": 31,
+      "secondary": 51,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "golf": {
+      "primary": 2,
+      "secondary": 30,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "mini-golf": {
+      "primary": 3,
+      "secondary": 30,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "shooting-ranges": {
+      "primary": 15,
+      "secondary": 15,
+      "matched": 2,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "cocaine-flamingos": {
+      "primary": 123,
+      "secondary": 132,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 1
+    },
+    "meteorites": {
+      "primary": 304,
+      "secondary": 327,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 7
+    },
+    "scoop-containers": {
+      "primary": 304,
+      "secondary": 419,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 57
+    },
+    "ahol-street-art": {
+      "primary": 112,
+      "secondary": 112,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "murals": {
+      "primary": 5,
+      "secondary": 5,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "basketball": {
+      "primary": 100,
+      "secondary": 100,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "stunt-jumps": {
+      "primary": 130,
+      "secondary": 130,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "drone-races": {
+      "primary": 41,
+      "secondary": 42,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    },
+    "doubloons": {
+      "primary": 99,
+      "secondary": 90,
+      "matched": 0,
+      "over50": 0,
+      "over100": 0,
+      "candidates": 0
+    }
+  },
+  "items": {
+    "game:waink-scans-64604864": {
+      "name": "Landmarks: Bonanza Giant",
+      "category": "waink-scans",
+      "original": [
+        -4123,
+        8147
+      ],
+      "alternate": [
+        -4131,
+        8141
+      ],
+      "sourceId": "waink-landmark-002",
+      "description": "",
+      "distance": 10
+    },
+    "game:waink-scans-45c92bc1": {
+      "name": "Landmarks: Outlaw's Cabin",
+      "category": "waink-scans",
+      "original": [
+        -3574,
+        8128
+      ],
+      "alternate": [
+        -3552,
+        8154
+      ],
+      "sourceId": "waink-landmark-001",
+      "description": "A member reports a weapon variant in the fireplace.",
+      "distance": 34
+    },
+    "game:waink-scans-cd67110d": {
+      "name": "Curiosities: Wreck of the Meerwunder",
+      "category": "waink-scans",
+      "original": [
+        -5357,
+        8080
+      ],
+      "alternate": [
+        -5274,
+        8138
+      ],
+      "sourceId": "waink-curiosity-001",
+      "description": "",
+      "distance": 101
+    },
+    "game:waink-scans-802b7bec": {
+      "name": "Curiosities: C0-B8 Fairing",
+      "category": "waink-scans",
+      "original": [
+        -5421,
+        7891
+      ],
+      "alternate": [
+        -5411,
+        7888
+      ],
+      "sourceId": "waink-curiosity-002",
+      "description": "A meteorite fragment is next to it.",
+      "distance": 10
+    },
+    "game:waink-scans-f7af9904": {
+      "name": "Curiosities: C0-B8 Engine",
+      "category": "waink-scans",
+      "original": [
+        -4215,
+        7817
+      ],
+      "alternate": [
+        -4224,
+        7814
+      ],
+      "sourceId": "waink-curiosity-003",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-fc136132": {
+      "name": "Curiosities: C0-B8 Debris",
+      "category": "waink-scans",
+      "original": [
+        -5932,
+        7656
+      ],
+      "alternate": [
+        -5930,
+        7658
+      ],
+      "sourceId": "waink-curiosity-004",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-62a2c004": {
+      "name": "Sculptures: Junkyard T-Rex",
+      "category": "waink-scans",
+      "original": [
+        -2658,
+        7541
+      ],
+      "alternate": [
+        -2653,
+        7542
+      ],
+      "sourceId": "waink-sculpture-001",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-1140ea11": {
+      "name": "Landmarks: Lawton Co. Paper Mill",
+      "category": "waink-scans",
+      "original": [
+        -4078,
+        7394
+      ],
+      "alternate": [
+        -4074,
+        7392
+      ],
+      "sourceId": "waink-landmark-003",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-48143319": {
+      "name": "Curiosities: Fossilized Prints",
+      "category": "waink-scans",
+      "original": [
+        -4388,
+        7376
+      ],
+      "alternate": [
+        -4390,
+        7379
+      ],
+      "sourceId": "waink-curiosity-005",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-abeb6698": {
+      "name": "Sculptures: Chariot to Valhalla",
+      "category": "waink-scans",
+      "original": [
+        -4839,
+        7055
+      ],
+      "alternate": [
+        -4845,
+        7062
+      ],
+      "sourceId": "waink-sculpture-002",
+      "description": "On the left side of the road.",
+      "distance": 9
+    },
+    "game:waink-scans-b0430ca4": {
+      "name": "Landmarks: Tallaloko Amphitheater",
+      "category": "waink-scans",
+      "original": [
+        -2499,
+        7049
+      ],
+      "alternate": [
+        -2480,
+        7053
+      ],
+      "sourceId": "waink-landmark-004",
+      "description": "",
+      "distance": 19
+    },
+    "game:waink-scans-9cb12ff7": {
+      "name": "Curiosities: Intriguing Substance",
+      "category": "waink-scans",
+      "original": [
+        -1299,
+        6927
+      ],
+      "alternate": [
+        -1296,
+        6928
+      ],
+      "sourceId": "waink-curiosity-006",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-3847ef39": {
+      "name": "Landmarks: Grayson Assembly",
+      "category": "waink-scans",
+      "original": [
+        -5497,
+        6894
+      ],
+      "alternate": [
+        -5504,
+        6877
+      ],
+      "sourceId": "waink-curiosity-007",
+      "description": "",
+      "distance": 18
+    },
+    "game:waink-scans-454705ce": {
+      "name": "Sculptures: Mother Rushwood",
+      "category": "waink-scans",
+      "original": [
+        -949,
+        6850
+      ],
+      "alternate": [
+        -944,
+        6851
+      ],
+      "sourceId": "waink-sculpture-003",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-5be0fc79": {
+      "name": "Curiosities: Pet Cemetery",
+      "category": "waink-scans",
+      "original": [
+        -5625,
+        6603
+      ],
+      "alternate": [
+        -5613,
+        6624
+      ],
+      "sourceId": "waink-curiosity-008",
+      "description": "",
+      "distance": 24
+    },
+    "game:waink-scans-76112427": {
+      "name": "Curiosities: Fairy Lane",
+      "category": "waink-scans",
+      "original": [
+        -5448,
+        6587
+      ],
+      "alternate": [
+        -5443,
+        6589
+      ],
+      "sourceId": "waink-curiosity-009",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-3572cad9": {
+      "name": "Landmarks: Kalaga Lookout",
+      "category": "waink-scans",
+      "original": [
+        -4110,
+        6433
+      ],
+      "alternate": [
+        -4102,
+        6426
+      ],
+      "sourceId": "waink-landmark-005",
+      "description": "",
+      "distance": 11
+    },
+    "game:waink-scans-37fdc8f9": {
+      "name": "Landmarks: Grayson Cairns",
+      "category": "waink-scans",
+      "original": [
+        -4259,
+        6344
+      ],
+      "alternate": [
+        -4256,
+        6346
+      ],
+      "sourceId": "waink-landmark-006",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-9a610a2e": {
+      "name": "Landmarks: St. Lucia Lighthouse",
+      "category": "waink-scans",
+      "original": [
+        659,
+        6321
+      ],
+      "alternate": [
+        672,
+        6333
+      ],
+      "sourceId": "waink-landmark-007",
+      "description": "",
+      "distance": 18
+    },
+    "game:waink-scans-07acc4a3": {
+      "name": "Curiosities: Imperial Spanish Ruins",
+      "category": "waink-scans",
+      "original": [
+        -4592,
+        6197
+      ],
+      "alternate": [
+        -4589,
+        6198
+      ],
+      "sourceId": "waink-curiosity-010",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-6ea7f9fc": {
+      "name": "Curiosities: Lovers Lookout",
+      "category": "waink-scans",
+      "original": [
+        -4990,
+        5964
+      ],
+      "alternate": [
+        -4995,
+        5965
+      ],
+      "sourceId": "waink-curiosity-011",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-62bfd52b": {
+      "name": "Sculptures: Monument of Leonidan Supremacy",
+      "category": "waink-scans",
+      "original": [
+        -5871,
+        5543
+      ],
+      "alternate": [
+        -5872,
+        5552
+      ],
+      "sourceId": "waink-sculpture-004",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-8fc5267c": {
+      "name": "Landmarks: Hoffman Observatory",
+      "category": "waink-scans",
+      "original": [
+        -4426,
+        5358
+      ],
+      "alternate": [
+        -4426,
+        5360
+      ],
+      "sourceId": "waink-landmark-008",
+      "description": "",
+      "distance": 2
+    },
+    "game:waink-scans-8ede46fe": {
+      "name": "Landmarks: Unidentified Building",
+      "category": "waink-scans",
+      "original": [
+        132,
+        5294
+      ],
+      "alternate": [
+        134,
+        5299
+      ],
+      "sourceId": "waink-landmark-009",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-8295f19c": {
+      "name": "Landmarks: Farmer Scrumpy's Apple Orchard",
+      "category": "waink-scans",
+      "original": [
+        -5835,
+        5293
+      ],
+      "alternate": [
+        -5830,
+        5270
+      ],
+      "sourceId": "waink-landmark-010",
+      "description": "",
+      "distance": 24
+    },
+    "game:waink-scans-66595514": {
+      "name": "Sculptures: Thrillbilly Mascot",
+      "category": "waink-scans",
+      "original": [
+        -4838,
+        4356
+      ],
+      "alternate": [
+        -4838,
+        4352
+      ],
+      "sourceId": "waink-sculpture-005",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-f84a2b24": {
+      "name": "Landmarks: Old Goliath",
+      "category": "waink-scans",
+      "original": [
+        -3365,
+        4244
+      ],
+      "alternate": [
+        -3360,
+        4243
+      ],
+      "sourceId": "waink-landmark-011",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-7ad380fe": {
+      "name": "Curiosities: Spaceship House",
+      "category": "waink-scans",
+      "original": [
+        -3197,
+        4074
+      ],
+      "alternate": [
+        -3194,
+        4074
+      ],
+      "sourceId": "waink-curiosity-012",
+      "description": "The Alien Frenchie is here too.",
+      "distance": 3
+    },
+    "game:waink-scans-98d6d3f7": {
+      "name": "Curiosities: Dino Golf",
+      "category": "waink-scans",
+      "original": [
+        -4514,
+        3829
+      ],
+      "alternate": [
+        -4512,
+        3830
+      ],
+      "sourceId": "waink-curiosity-013",
+      "description": "",
+      "distance": 2
+    },
+    "game:waink-scans-3c62bc41": {
+      "name": "Curiosities: Anti Sugar Residence",
+      "category": "waink-scans",
+      "original": [
+        -3192,
+        3745
+      ],
+      "alternate": [
+        -3190,
+        3747
+      ],
+      "sourceId": "waink-curiosity-014",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-77621344": {
+      "name": "Sculptures: Monument Of Leonida",
+      "category": "waink-scans",
+      "original": [
+        -5926,
+        3591
+      ],
+      "alternate": [
+        -5926,
+        3590
+      ],
+      "sourceId": "waink-sculpture-006",
+      "description": "",
+      "distance": 1
+    },
+    "game:waink-scans-6917d7cc": {
+      "name": "Landmarks: Howe Dairy Farm's Big Udder",
+      "category": "waink-scans",
+      "original": [
+        -5047,
+        3387
+      ],
+      "alternate": [
+        -5046,
+        3386
+      ],
+      "sourceId": "waink-landmark-012",
+      "description": "",
+      "distance": 1
+    },
+    "game:waink-scans-ce50cc93": {
+      "name": "Landmarks: Wild Hog Point Radar Base",
+      "category": "waink-scans",
+      "original": [
+        -7515,
+        3243
+      ],
+      "alternate": [
+        -7517,
+        3242
+      ],
+      "sourceId": "waink-landmark-013",
+      "description": "",
+      "distance": 2
+    },
+    "game:waink-scans-fea8d8b1": {
+      "name": "Landmarks: Gellhorn Fun Fair",
+      "category": "waink-scans",
+      "original": [
+        -6528,
+        3233
+      ],
+      "alternate": [
+        -6531,
+        3235
+      ],
+      "sourceId": "waink-landmark-014",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-1636b22b": {
+      "name": "Landmarks: Tucker's Citrus Farms Water Tower",
+      "category": "waink-scans",
+      "original": [
+        -3914,
+        2967
+      ],
+      "alternate": [
+        -3910,
+        2966
+      ],
+      "sourceId": "waink-landmark-015",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-05cfa3c6": {
+      "name": "Sculptures: Neptune Rises",
+      "category": "waink-scans",
+      "original": [
+        1285,
+        2749
+      ],
+      "alternate": [
+        1293,
+        2749
+      ],
+      "sourceId": "waink-sculpture-007",
+      "description": "",
+      "distance": 8
+    },
+    "game:waink-scans-0a0ab1ad": {
+      "name": "Curiosities: Selkie Hole",
+      "category": "waink-scans",
+      "original": [
+        -4527,
+        2690
+      ],
+      "alternate": [
+        -4528,
+        2691
+      ],
+      "sourceId": "waink-curiosity-015",
+      "description": "",
+      "distance": 1
+    },
+    "game:waink-scans-b2200677": {
+      "name": "Curiosities: Belville Topiary",
+      "category": "waink-scans",
+      "original": [
+        -1109,
+        2633
+      ],
+      "alternate": [
+        -1104,
+        2634
+      ],
+      "sourceId": "waink-curiosity-016",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-dfeecac6": {
+      "name": "Landmarks: Sky Ride",
+      "category": "waink-scans",
+      "original": [
+        -4185,
+        2630
+      ],
+      "alternate": [
+        -4182,
+        2630
+      ],
+      "sourceId": "waink-landmark-016",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-d4a349e5": {
+      "name": "Curiosities: Deserted Home",
+      "category": "waink-scans",
+      "original": [
+        -4082,
+        2036
+      ],
+      "alternate": [
+        -4077,
+        2035
+      ],
+      "sourceId": "waink-curiosity-017",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-796727d5": {
+      "name": "Sculptures: Gimme All Your Oil",
+      "category": "waink-scans",
+      "original": [
+        -115,
+        2021
+      ],
+      "alternate": [
+        -106,
+        2022
+      ],
+      "sourceId": "waink-sculpture-008",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-bf43e4f0": {
+      "name": "Curiosities: Camp Moonflower",
+      "category": "waink-scans",
+      "original": [
+        -4116,
+        1879
+      ],
+      "alternate": [
+        -4112,
+        1878
+      ],
+      "sourceId": "waink-curiosity-018",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-846f2004": {
+      "name": "Curiosities: Hovercraft Crash",
+      "category": "waink-scans",
+      "original": [
+        -9114,
+        1795
+      ],
+      "alternate": [
+        -9120,
+        1795
+      ],
+      "sourceId": "waink-curiosity-019",
+      "description": "",
+      "distance": 6
+    },
+    "game:waink-scans-c4792a0f": {
+      "name": "Sculptures: Catalan Blvd Garden",
+      "category": "waink-scans",
+      "original": [
+        -211,
+        1640
+      ],
+      "alternate": [
+        -211,
+        1643
+      ],
+      "sourceId": "waink-sculpture-010",
+      "description": "Located near the shore.",
+      "distance": 3
+    },
+    "game:waink-scans-7c90e6ae": {
+      "name": "Sculptures: Princess Robot Bubblegum Statue",
+      "category": "waink-scans",
+      "original": [
+        1987,
+        1563
+      ],
+      "alternate": [
+        1990,
+        1562
+      ],
+      "sourceId": "waink-sculpture-009",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-b432fc0e": {
+      "name": "Sculptures: Vice Museum of Art Sculpture",
+      "category": "waink-scans",
+      "original": [
+        1831,
+        1449
+      ],
+      "alternate": [
+        1840,
+        1446
+      ],
+      "sourceId": "waink-sculpture-011",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-db68b0a9": {
+      "name": "Sculptures: Buckskin Swamp Totem",
+      "category": "waink-scans",
+      "original": [
+        -4145,
+        1163
+      ],
+      "alternate": [
+        -4141,
+        1162
+      ],
+      "sourceId": "waink-sculpture-012",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-f4ea4f70": {
+      "name": "Landmarks: Fleeca Field",
+      "category": "waink-scans",
+      "original": [
+        -1475,
+        1017
+      ],
+      "alternate": [
+        -1603,
+        1046
+      ],
+      "sourceId": "waink-landmark-017",
+      "description": "Scan the \"Let's Go Manatees\" sign in front of the main entrance, not the stadium itself.",
+      "distance": 131
+    },
+    "game:waink-scans-0077eb1b": {
+      "name": "Sculptures: Blanco Memorial",
+      "category": "waink-scans",
+      "original": [
+        792,
+        930
+      ],
+      "alternate": [
+        803,
+        931
+      ],
+      "sourceId": "waink-sculpture-013",
+      "description": "",
+      "distance": 11
+    },
+    "game:waink-scans-d6b6c5f2": {
+      "name": "Sculptures: FLAM Gummies",
+      "category": "waink-scans",
+      "original": [
+        -113,
+        692
+      ],
+      "alternate": [
+        -90,
+        688
+      ],
+      "sourceId": "waink-sculpture-014",
+      "description": "",
+      "distance": 23
+    },
+    "game:waink-scans-0ab33f0c": {
+      "name": "Landmarks: Sahara Arena",
+      "category": "waink-scans",
+      "original": [
+        -367,
+        477
+      ],
+      "alternate": [
+        -362,
+        477
+      ],
+      "sourceId": "waink-landmark-018",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-6f6ea589": {
+      "name": "Sculptures: The Grand Turkey of Capri",
+      "category": "waink-scans",
+      "original": [
+        -6631,
+        396
+      ],
+      "alternate": [
+        -6634,
+        394
+      ],
+      "sourceId": "waink-sculpture-015",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-71fe6503": {
+      "name": "Curiosities: Promotional Sand Vehicles",
+      "category": "waink-scans",
+      "original": [
+        2007,
+        316
+      ],
+      "alternate": [
+        2032,
+        326
+      ],
+      "sourceId": "waink-curiosity-020",
+      "description": "",
+      "distance": 27
+    },
+    "game:waink-scans-75df7d7a": {
+      "name": "Landmarks: Dock Ring",
+      "category": "waink-scans",
+      "original": [
+        21,
+        131
+      ],
+      "alternate": [
+        29,
+        128
+      ],
+      "sourceId": "waink-landmark-019",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-c3c30405": {
+      "name": "Curiosities: Halloween House",
+      "category": "waink-scans",
+      "original": [
+        -6698,
+        60
+      ],
+      "alternate": [
+        -6646,
+        45
+      ],
+      "sourceId": "waink-curiosity-021",
+      "description": "",
+      "distance": 54
+    },
+    "game:waink-scans-c1f9828e": {
+      "name": "Landmarks: IAA's Friends of Freedom",
+      "category": "waink-scans",
+      "original": [
+        -371,
+        -84
+      ],
+      "alternate": [
+        -355,
+        -77
+      ],
+      "sourceId": "waink-landmark-020",
+      "description": "WAiNK Landmark. The drunk man sitting by the wall is Jose Bermudez: ask him what really happened to start the secret President Russo's Bunkers questline. He sends you to his apartment on NW 4th Avenue in Little Cuba. Next to the Catalan Blvd - F bus stop.",
+      "distance": 17
+    },
+    "game:waink-scans-ab48c0a5": {
+      "name": "Sculptures: Large Lure",
+      "category": "waink-scans",
+      "original": [
+        1565,
+        -318
+      ],
+      "alternate": [
+        1574,
+        -320
+      ],
+      "sourceId": "waink-sculpture-016",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-a746bab9": {
+      "name": "Landmarks: Downtown Periscope",
+      "category": "waink-scans",
+      "original": [
+        -332,
+        -327
+      ],
+      "alternate": [
+        -326,
+        -326
+      ],
+      "sourceId": "waink-landmark-021",
+      "description": "",
+      "distance": 6
+    },
+    "game:waink-scans-ac1fcbf2": {
+      "name": "Sculptures: Leonida Snow",
+      "category": "waink-scans",
+      "original": [
+        -380,
+        -388
+      ],
+      "alternate": [
+        -374,
+        -387
+      ],
+      "sourceId": "waink-sculpture-017",
+      "description": "",
+      "distance": 6
+    },
+    "game:waink-scans-53cfd9b6": {
+      "name": "Landmarks: Vice City Sign",
+      "category": "waink-scans",
+      "original": [
+        -3767,
+        -458
+      ],
+      "alternate": [
+        -3763,
+        -461
+      ],
+      "sourceId": "waink-landmark-022",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-f0f73a1e": {
+      "name": "Landmarks: Belpoint Lighthouse",
+      "category": "waink-scans",
+      "original": [
+        -7977,
+        -500
+      ],
+      "alternate": [
+        -7981,
+        -499
+      ],
+      "sourceId": "waink-landmark-023",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-b4840d4e": {
+      "name": "Sculptures: Pixel Fountain",
+      "category": "waink-scans",
+      "original": [
+        -755,
+        -870
+      ],
+      "alternate": [
+        -749,
+        -870
+      ],
+      "sourceId": "waink-sculpture-018",
+      "description": "",
+      "distance": 6
+    },
+    "game:waink-scans-51d5e3c3": {
+      "name": "Curiosities: Big Entrance",
+      "category": "waink-scans",
+      "original": [
+        1861,
+        -1349
+      ],
+      "alternate": [
+        1869,
+        -1354
+      ],
+      "sourceId": "waink-curiosity-022",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-753e01e3": {
+      "name": "Curiosities: Mermaid Display",
+      "category": "waink-scans",
+      "original": [
+        184,
+        -1641
+      ],
+      "alternate": [
+        192,
+        -1642
+      ],
+      "sourceId": "waink-curiosity-023",
+      "description": "In the garage with the reptile terrariums, behind dirty plastic curtains, further in past the Style magazine. A member reports getting in through the trapdoor on the roof.",
+      "distance": 8
+    },
+    "game:waink-scans-4eefe39b": {
+      "name": "Landmarks: Aqua Stadium",
+      "category": "waink-scans",
+      "original": [
+        605,
+        -1870
+      ],
+      "alternate": [
+        602,
+        -1846
+      ],
+      "sourceId": "waink-landmark-024",
+      "description": "",
+      "distance": 24
+    },
+    "game:waink-scans-ad2ba072": {
+      "name": "Sculptures: Colossus",
+      "category": "waink-scans",
+      "original": [
+        -1165,
+        -1914
+      ],
+      "alternate": [
+        -1158,
+        -1920
+      ],
+      "sourceId": "waink-sculpture-019",
+      "description": "",
+      "distance": 9
+    },
+    "game:waink-scans-4c2f6232": {
+      "name": "Landmarks: Courtland Park Stadium",
+      "category": "waink-scans",
+      "original": [
+        -251,
+        -1931
+      ],
+      "alternate": [
+        -256,
+        -1917
+      ],
+      "sourceId": "waink-landmark-025",
+      "description": "",
+      "distance": 15
+    },
+    "game:waink-scans-d87f2bd5": {
+      "name": "Landmarks: Bobcat Key Experimental Home",
+      "category": "waink-scans",
+      "original": [
+        -6514,
+        -2414
+      ],
+      "alternate": [
+        -6547,
+        -2400
+      ],
+      "sourceId": "waink-landmark-026",
+      "description": "",
+      "distance": 36
+    },
+    "game:waink-scans-f8d41c2c": {
+      "name": "Landmarks: Pelican Valley Observation Tower",
+      "category": "waink-scans",
+      "original": [
+        -3749,
+        -2711
+      ],
+      "alternate": [
+        -3747,
+        -2714
+      ],
+      "sourceId": "waink-landmark-027",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-6cabd18b": {
+      "name": "Curiosities: Unidentified Animal Pen (UAP)",
+      "category": "waink-scans",
+      "original": [
+        -4902,
+        -2883
+      ],
+      "alternate": [
+        -4902,
+        -2883
+      ],
+      "sourceId": "waink-curiosity-024",
+      "description": "",
+      "distance": 0
+    },
+    "game:waink-scans-0fcf5402": {
+      "name": "Curiosities: NoFlusher Homestead",
+      "category": "waink-scans",
+      "original": [
+        -4813,
+        -4242
+      ],
+      "alternate": [
+        -4816,
+        -4246
+      ],
+      "sourceId": "waink-curiosity-025",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-6c95f469": {
+      "name": "Curiosities: Wetman Bay Carcass",
+      "category": "waink-scans",
+      "original": [
+        -4544,
+        -4605
+      ],
+      "alternate": [
+        -4544,
+        -4608
+      ],
+      "sourceId": "waink-curiosity-026",
+      "description": "",
+      "distance": 3
+    },
+    "game:waink-scans-2102ff86": {
+      "name": "Sculptures: TriAngler Sculpture",
+      "category": "waink-scans",
+      "original": [
+        -1450,
+        -4717
+      ],
+      "alternate": [
+        -1459,
+        -4691
+      ],
+      "sourceId": "waink-sculpture-020",
+      "description": "",
+      "distance": 28
+    },
+    "game:waink-scans-02bbf5c7": {
+      "name": "Curiosities: Dead Sharks",
+      "category": "waink-scans",
+      "original": [
+        -4123,
+        -4853
+      ],
+      "alternate": [
+        -4128,
+        -4848
+      ],
+      "sourceId": "waink-curiosity-027",
+      "description": "",
+      "distance": 7
+    },
+    "game:waink-scans-eb9cccf3": {
+      "name": "Curiosities: Vibrant Pond",
+      "category": "waink-scans",
+      "original": [
+        -3407,
+        -5180
+      ],
+      "alternate": [
+        -3392,
+        -5187
+      ],
+      "sourceId": "waink-curiosity-028",
+      "description": "",
+      "distance": 17
+    },
+    "game:waink-scans-dce11bad": {
+      "name": "Curiosities: Desert Island Piano",
+      "category": "waink-scans",
+      "original": [
+        -3868,
+        -5523
+      ],
+      "alternate": [
+        -3866,
+        -5526
+      ],
+      "sourceId": "waink-curiosity-029",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-406bf432": {
+      "name": "Curiosities: Goose Key Carcass",
+      "category": "waink-scans",
+      "original": [
+        -6619,
+        -5803
+      ],
+      "alternate": [
+        -6618,
+        -5805
+      ],
+      "sourceId": "waink-curiosity-030",
+      "description": "",
+      "distance": 2
+    },
+    "game:waink-scans-a35fd858": {
+      "name": "Landmarks: Badger R&D Tower",
+      "category": "waink-scans",
+      "original": [
+        -2648,
+        -6031
+      ],
+      "alternate": [
+        -2646,
+        -6035
+      ],
+      "sourceId": "waink-landmark-028",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-f5feb2ab": {
+      "name": "Curiosities: Christmas House",
+      "category": "waink-scans",
+      "original": [
+        -2777,
+        -6145
+      ],
+      "alternate": [
+        -2774,
+        -6147
+      ],
+      "sourceId": "waink-curiosity-031",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-38dab63b": {
+      "name": "Curiosities: Beach Party Site",
+      "category": "waink-scans",
+      "original": [
+        -5895,
+        -6168
+      ],
+      "alternate": [
+        -5894,
+        -6173
+      ],
+      "sourceId": "waink-curiosity-032",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-dc37e51f": {
+      "name": "Curiosities: Fingerpost",
+      "category": "waink-scans",
+      "original": [
+        -5965,
+        -6240
+      ],
+      "alternate": [
+        -5965,
+        -6246
+      ],
+      "sourceId": "waink-curiosity-033",
+      "description": "",
+      "distance": 6
+    },
+    "game:waink-scans-6a35c70d": {
+      "name": "Curiosities: Plunge Masters Deep Sea Chalet",
+      "category": "waink-scans",
+      "original": [
+        -2921,
+        -6300
+      ],
+      "alternate": [
+        -2918,
+        -6304
+      ],
+      "sourceId": "waink-curiosity-034",
+      "description": "Scan it at the back of the building (it looks like a mural).",
+      "distance": 5
+    },
+    "game:waink-scans-40e2e0c7": {
+      "name": "Sculptures: The Wonder Whale",
+      "category": "waink-scans",
+      "original": [
+        -2937,
+        -6427
+      ],
+      "alternate": [
+        -2938,
+        -6432
+      ],
+      "sourceId": "waink-sculpture-022",
+      "description": "",
+      "distance": 5
+    },
+    "game:waink-scans-355063d0": {
+      "name": "Curiosities: Derelict Spy Vessel",
+      "category": "waink-scans",
+      "original": [
+        -5553,
+        -6719
+      ],
+      "alternate": [
+        -5555,
+        -6720
+      ],
+      "sourceId": "waink-landmark-029",
+      "description": "A secret stash in the floor of the boat holds a special gun and a note about the Russo secret.",
+      "distance": 2
+    },
+    "game:waink-scans-a265eb23": {
+      "name": "Landmarks: Riquezas Keys Radome",
+      "category": "waink-scans",
+      "original": [
+        -8083,
+        -6803
+      ],
+      "alternate": [
+        -8086,
+        -6806
+      ],
+      "sourceId": "waink-landmark-030",
+      "description": "",
+      "distance": 4
+    },
+    "game:waink-scans-87e04768": {
+      "name": "Sculptures: Fatal Incursion Plaque",
+      "category": "waink-scans",
+      "original": [
+        -3394,
+        -6847
+      ],
+      "alternate": [
+        -3392,
+        -6854
+      ],
+      "sourceId": "waink-sculpture-023",
+      "description": "",
+      "distance": 7
+    },
+    "game:waink-scans-08eef812": {
+      "name": "Landmarks: Thicc Herbie",
+      "category": "waink-scans",
+      "original": [
+        -4915,
+        -7170
+      ],
+      "alternate": [
+        -4915,
+        -7171
+      ],
+      "sourceId": "waink-landmark-031",
+      "description": "",
+      "distance": 1
+    },
+    "game:waink-scans-8b80713a": {
+      "name": "Curiosities: Abismo Key Carcass",
+      "category": "waink-scans",
+      "original": [
+        -4472,
+        -7431
+      ],
+      "alternate": [
+        -4470,
+        -7440
+      ],
+      "sourceId": "waink-curiosity-035",
+      "description": "",
+      "distance": 9
+    },
+    "game:underwater-d6e70adc": {
+      "name": "Burg Facility 2",
+      "category": "underwater",
+      "original": [
+        840,
+        5490
+      ],
+      "alternate": [
+        904,
+        5536
+      ],
+      "sourceId": "easter-egg-015",
+      "description": "The computer in the base hints at 3 or 4 more around the map, marked by yellow buoys.",
+      "distance": 79
+    },
+    "game:underwater-b832c2ef": {
+      "name": "Burg Facility 3",
+      "category": "underwater",
+      "original": [
+        -9680,
+        3353
+      ],
+      "alternate": [
+        -9600,
+        3280
+      ],
+      "sourceId": "easter-egg-024",
+      "description": "Under a yellow buoy.",
+      "distance": 108
+    },
+    "game:underwater-f94b0a70": {
+      "name": "Selfie Circle",
+      "category": "underwater",
+      "original": [
+        -7989,
+        1947
+      ],
+      "alternate": [
+        -8003,
+        1944
+      ],
+      "sourceId": "underwater-019",
+      "description": "There is also a meteorite fragment on the southern edge.",
+      "distance": 14
+    },
+    "game:underwater-c9bf5999": {
+      "name": "Capri Sound Carcass",
+      "category": "underwater",
+      "original": [
+        -7761,
+        -515
+      ],
+      "alternate": [
+        -7772,
+        -520
+      ],
+      "sourceId": "underwater-016",
+      "description": "",
+      "distance": 12
+    },
+    "game:underwater-135a1295": {
+      "name": "Kraken Sculpture",
+      "category": "underwater",
+      "original": [
+        2427,
+        -1753
+      ],
+      "alternate": [
+        2443,
+        -1750
+      ],
+      "sourceId": "underwater-012",
+      "description": "",
+      "distance": 16
+    },
+    "game:underwater-7c8e1952": {
+      "name": "Aquatic Bones",
+      "category": "underwater",
+      "original": [
+        -7463,
+        -2823
+      ],
+      "alternate": [
+        -7474,
+        -2928
+      ],
+      "sourceId": "easter-egg-051",
+      "description": "A huge animal skeleton on the sea floor.",
+      "distance": 106
+    },
+    "game:underwater-0121bdb4": {
+      "name": "Bobcat Key Carcass",
+      "category": "underwater",
+      "original": [
+        -5746,
+        -2979
+      ],
+      "alternate": [
+        -5739,
+        -2972
+      ],
+      "sourceId": "underwater-007",
+      "description": "",
+      "distance": 10
+    },
+    "game:underwater-e5e5557c": {
+      "name": "Leonida Bay Carcass",
+      "category": "underwater",
+      "original": [
+        -5869,
+        -3757
+      ],
+      "alternate": [
+        -5874,
+        -3758
+      ],
+      "sourceId": "underwater-009",
+      "description": "Look for the dead fish floating on the surface above it.",
+      "distance": 5
+    },
+    "game:underwater-78b066c8": {
+      "name": "Burg Facility 4",
+      "category": "underwater",
+      "original": [
+        -7625,
+        -4806
+      ],
+      "alternate": [
+        -7624,
+        -4728
+      ],
+      "sourceId": "easter-egg-023",
+      "description": "Under a yellow buoy.",
+      "distance": 78
+    },
+    "game:underwater-a85b4b58": {
+      "name": "Nuestra Señora del Ocio",
+      "category": "underwater",
+      "original": [
+        -494,
+        -5278
+      ],
+      "alternate": [
+        -488,
+        -5302
+      ],
+      "sourceId": "underwater-004",
+      "description": "",
+      "distance": 25
+    },
+    "game:underwater-8ac631ea": {
+      "name": "Sunken Fighter Plane",
+      "category": "underwater",
+      "original": [
+        -1102,
+        -5463
+      ],
+      "alternate": [
+        -1097,
+        -5471
+      ],
+      "sourceId": "underwater-020",
+      "description": "",
+      "distance": 9
+    },
+    "game:underwater-f22ce262": {
+      "name": "Sailboat Wreck",
+      "category": "underwater",
+      "original": [
+        -598,
+        -5465
+      ],
+      "alternate": [
+        -585,
+        -5453
+      ],
+      "sourceId": "underwater-001",
+      "description": "",
+      "distance": 18
+    },
+    "game:underwater-e653fe54": {
+      "name": "Sunken Yacht",
+      "category": "underwater",
+      "original": [
+        -1407,
+        -5672
+      ],
+      "alternate": [
+        -1401,
+        -5669
+      ],
+      "sourceId": "underwater-024",
+      "description": "",
+      "distance": 7
+    },
+    "game:underwater-1face86a": {
+      "name": "Wrecked Sailing Ship",
+      "category": "underwater",
+      "original": [
+        -1012,
+        -5749
+      ],
+      "alternate": [
+        -1009,
+        -5738
+      ],
+      "sourceId": "underwater-014",
+      "description": "",
+      "distance": 11
+    },
+    "game:underwater-29af9ab4": {
+      "name": "Trolley Car Reefs",
+      "category": "underwater",
+      "original": [
+        -4295,
+        -5833
+      ],
+      "alternate": [
+        -4290,
+        -5833
+      ],
+      "sourceId": "underwater-013",
+      "description": "",
+      "distance": 5
+    },
+    "game:underwater-5ce2b447": {
+      "name": "Sunken Helicopter",
+      "category": "underwater",
+      "original": [
+        -1471,
+        -5976
+      ],
+      "alternate": [
+        -1463,
+        -5986
+      ],
+      "sourceId": "underwater-017",
+      "description": "",
+      "distance": 13
+    },
+    "game:underwater-4585daa1": {
+      "name": "Freighter Wreck",
+      "category": "underwater",
+      "original": [
+        -1293,
+        -6192
+      ],
+      "alternate": [
+        -1214,
+        -6038
+      ],
+      "sourceId": "easter-egg-053",
+      "description": "A sunken cargo ship on the sea floor; a meteorite fragment lies inside.",
+      "distance": 173
+    },
+    "game:underwater-dd2bcab6": {
+      "name": "Submerged Fishing Boat",
+      "category": "underwater",
+      "original": [
+        -946,
+        -6248
+      ],
+      "alternate": [
+        -902,
+        -6230
+      ],
+      "sourceId": "underwater-005",
+      "description": "",
+      "distance": 48
+    },
+    "game:underwater-e577e983": {
+      "name": "Underwater Hotel",
+      "category": "underwater",
+      "original": [
+        -3006,
+        -6281
+      ],
+      "alternate": [
+        -2996,
+        -6292
+      ],
+      "sourceId": "underwater-010",
+      "description": "",
+      "distance": 15
+    },
+    "game:underwater-9e26dfeb": {
+      "name": "Old Shipwreck",
+      "category": "underwater",
+      "original": [
+        -802,
+        -6363
+      ],
+      "alternate": [
+        -800,
+        -6351
+      ],
+      "sourceId": "underwater-021",
+      "description": "A red meteorite fragment lies below the boat.",
+      "distance": 12
+    },
+    "game:underwater-d95c1ed5": {
+      "name": "Sunken Passenger Jet",
+      "category": "underwater",
+      "original": [
+        -774,
+        -6591
+      ],
+      "alternate": [
+        -760,
+        -6601
+      ],
+      "sourceId": "underwater-025",
+      "description": "",
+      "distance": 17
+    },
+    "game:underwater-d948f83e": {
+      "name": "Burg Facility 1",
+      "category": "underwater",
+      "original": [
+        -8773,
+        -6754
+      ],
+      "alternate": [
+        -8804,
+        -6710
+      ],
+      "sourceId": "easter-egg-022",
+      "description": "Under a yellow buoy. There is a safe inside with a meteorite (code 80085).",
+      "distance": 54
+    },
+    "game:underwater-9f912d46": {
+      "name": "Urca de Cinco Torres",
+      "category": "underwater",
+      "original": [
+        -2575,
+        -6808
+      ],
+      "alternate": [
+        -2583,
+        -6812
+      ],
+      "sourceId": "underwater-002",
+      "description": "",
+      "distance": 9
+    },
+    "game:underwater-c1b7c718": {
+      "name": "Burg Facility 5",
+      "category": "underwater",
+      "original": [
+        -1444,
+        -6873
+      ],
+      "alternate": [
+        -1544,
+        -6820
+      ],
+      "sourceId": "easter-egg-021",
+      "description": "Under a yellow buoy. It starts the chain of finding meteorites in safes.",
+      "distance": 113
+    },
+    "game:underwater-2def4787": {
+      "name": "Nuestra Señora Lujuriosa",
+      "category": "underwater",
+      "original": [
+        -2779,
+        -6906
+      ],
+      "alternate": [
+        -2793,
+        -6914
+      ],
+      "sourceId": "underwater-015",
+      "description": "",
+      "distance": 16
+    },
+    "game:underwater-f6a66ba2": {
+      "name": "Urca de Santa Sierra",
+      "category": "underwater",
+      "original": [
+        -1875,
+        -7019
+      ],
+      "alternate": [
+        -1873,
+        -7047
+      ],
+      "sourceId": "underwater-008",
+      "description": "",
+      "distance": 28
+    },
+    "game:underwater-01a44be5": {
+      "name": "Sunken Fishing Vessel",
+      "category": "underwater",
+      "original": [
+        -2426,
+        -7026
+      ],
+      "alternate": [
+        -2425,
+        -7042
+      ],
+      "sourceId": "underwater-018",
+      "description": "",
+      "distance": 16
+    },
+    "game:underwater-d9077006": {
+      "name": "Wrecked Submarine",
+      "category": "underwater",
+      "original": [
+        -1523,
+        -7081
+      ],
+      "alternate": [
+        -1517,
+        -7117
+      ],
+      "sourceId": "easter-egg-058",
+      "description": "A submarine on the sea floor; a meteorite fragment lies beneath it.",
+      "distance": 36
+    },
+    "game:underwater-f0ed9dc4": {
+      "name": "Nuestra Señora de la Noche",
+      "category": "underwater",
+      "original": [
+        -2633,
+        -7159
+      ],
+      "alternate": [
+        -2626,
+        -7159
+      ],
+      "sourceId": "underwater-011",
+      "description": "",
+      "distance": 7
+    },
+    "game:underwater-5ecbafcb": {
+      "name": "Coral Farm",
+      "category": "underwater",
+      "original": [
+        -3889,
+        -7562
+      ],
+      "alternate": [
+        -3881,
+        -7581
+      ],
+      "sourceId": "underwater-022",
+      "description": "",
+      "distance": 21
+    },
+    "game:underwater-fe354869": {
+      "name": "Downed Private Jet",
+      "category": "underwater",
+      "original": [
+        -3296,
+        -7961
+      ],
+      "alternate": [
+        -3307,
+        -7978
+      ],
+      "sourceId": "underwater-006",
+      "description": "",
+      "distance": 20
+    },
+    "game:underwater-88ad17cf": {
+      "name": "Wrecked Galleon",
+      "category": "underwater",
+      "original": [
+        -4355,
+        -8107
+      ],
+      "alternate": [
+        -4371,
+        -8117
+      ],
+      "sourceId": "underwater-003",
+      "description": "",
+      "distance": 19
+    },
+    "game:garages-c9af17d6": {
+      "name": "Store n' Bolt",
+      "category": "garages",
+      "original": [
+        -2920,
+        4216
+      ],
+      "alternate": [
+        -2915,
+        4218
+      ],
+      "sourceId": "garage-009",
+      "description": "Price: $16,800; Parking spots: 1",
+      "distance": 5
+    },
+    "game:garages-5d083374": {
+      "name": "Wyatt Motors",
+      "category": "garages",
+      "original": [
+        -2681,
+        4033
+      ],
+      "alternate": [
+        -2678,
+        4035
+      ],
+      "sourceId": "garage-006",
+      "description": "Price: $21,600; Parking spots: 1",
+      "distance": 4
+    },
+    "game:garages-77982609": {
+      "name": "Port Gellhorn Station Garage",
+      "category": "garages",
+      "original": [
+        -6626,
+        3655
+      ],
+      "alternate": [
+        -6627,
+        3654
+      ],
+      "sourceId": "garage-010",
+      "description": "Parking spots: 1",
+      "distance": 1
+    },
+    "game:garages-5ff89913": {
+      "name": "Mitchel Auto Center",
+      "category": "garages",
+      "original": [
+        -5449,
+        3594
+      ],
+      "alternate": [
+        -5446,
+        3597
+      ],
+      "sourceId": "garage-002",
+      "description": "Price: $4,000; Parking spots: 1",
+      "distance": 4
+    },
+    "game:garages-1662fd70": {
+      "name": "Persistence Road Garage",
+      "category": "garages",
+      "original": [
+        -1709,
+        2634
+      ],
+      "alternate": [
+        -1706,
+        2637
+      ],
+      "sourceId": "garage-005",
+      "description": "Price: $7,600; Parking spots: 1",
+      "distance": 4
+    },
+    "game:garages-6eb30eb5": {
+      "name": "Bonita Court Garage",
+      "category": "garages",
+      "original": [
+        1511,
+        2053
+      ],
+      "alternate": [
+        1523,
+        2054
+      ],
+      "sourceId": "garage-007",
+      "description": "Price: $34,000; Parking spots: 1",
+      "distance": 12
+    },
+    "game:garages-b8420b51": {
+      "name": "NE 15th Street Garage",
+      "category": "garages",
+      "original": [
+        -343,
+        1709
+      ],
+      "alternate": [
+        -336,
+        1709
+      ],
+      "sourceId": "garage-012",
+      "description": "Parking spots: 2",
+      "distance": 7
+    },
+    "game:garages-0ba2dad9": {
+      "name": "Atlantic Court Garage",
+      "category": "garages",
+      "original": [
+        1825,
+        1021
+      ],
+      "alternate": [
+        1837,
+        1021
+      ],
+      "sourceId": "garage-008",
+      "description": "Price: $40,000; Parking spots: 1",
+      "distance": 12
+    },
+    "game:garages-bb8b6a81": {
+      "name": "Shore Court Garage",
+      "category": "garages",
+      "original": [
+        1951,
+        862
+      ],
+      "alternate": [
+        1965,
+        861
+      ],
+      "sourceId": "garage-014",
+      "description": "Ultimate Edition content; Parking spots: 1",
+      "distance": 14
+    },
+    "game:garages-00afaf5d": {
+      "name": "Thompson Court Garage",
+      "category": "garages",
+      "original": [
+        1655,
+        443
+      ],
+      "alternate": [
+        1667,
+        442
+      ],
+      "sourceId": "garage-011",
+      "description": "Parking spots: 2",
+      "distance": 12
+    },
+    "game:garages-3c5a68d1": {
+      "name": "Domestic Timbers",
+      "category": "garages",
+      "original": [
+        -1820,
+        442
+      ],
+      "alternate": [
+        -1815,
+        442
+      ],
+      "sourceId": "garage-018",
+      "description": "Randy gives you this garage, together with the Tempesta, when you finish his questline (Randy's Wish List). 1 parking spot.",
+      "distance": 5
+    },
+    "game:garages-dc33d6e2": {
+      "name": "Vela Rota Drive Garage",
+      "category": "garages",
+      "original": [
+        -6836,
+        17
+      ],
+      "alternate": [
+        -6838,
+        19
+      ],
+      "sourceId": "garage-004",
+      "description": "Price: $24,000; Parking spots: 1",
+      "distance": 3
+    },
+    "game:garages-87ec183e": {
+      "name": "7th Avenue Garage",
+      "category": "garages",
+      "original": [
+        -1407,
+        -698
+      ],
+      "alternate": [
+        -1402,
+        -698
+      ],
+      "sourceId": "garage-003",
+      "description": "Price: $12,000; Parking spots: 1",
+      "distance": 5
+    },
+    "game:garages-f6ba65e4": {
+      "name": "Pegassi Residences Garage",
+      "category": "garages",
+      "original": [
+        -3,
+        -1002
+      ],
+      "alternate": [
+        3,
+        -1002
+      ],
+      "sourceId": "garage-013",
+      "description": "Parking spots: 3",
+      "distance": 6
+    },
+    "game:garages-930e5970": {
+      "name": "Southside Storage",
+      "category": "garages",
+      "original": [
+        -1411,
+        -1281
+      ],
+      "alternate": [
+        -1405,
+        -1283
+      ],
+      "sourceId": "garage-017",
+      "description": "Reward for finding all 5 1010 Murals: the garage comes with the unique 1010 Cheetah inside. 1 parking spot.",
+      "distance": 6
+    },
+    "game:garages-e55f2cbd": {
+      "name": "Paradise Garage",
+      "category": "garages",
+      "original": [
+        -3989,
+        -3006
+      ],
+      "alternate": [
+        -4042,
+        -2730
+      ],
+      "sourceId": "garage-001",
+      "description": "A personal garage in Watson Bay, with a weapon locker and a secure place to deposit stolen goods to be fenced. Part of the Ultimate Edition.",
+      "distance": 281
+    },
+    "game:garages-38253df4": {
+      "name": "McClane Garage",
+      "category": "garages",
+      "original": [
+        -2349,
+        -3426
+      ],
+      "alternate": [
+        -2345,
+        -3429
+      ],
+      "sourceId": "garage-021",
+      "description": "A garage you can buy. Price and parking spots not confirmed yet.",
+      "distance": 5
+    },
+    "game:garages-074a5056": {
+      "name": "Scuttlebutt Drive Garage",
+      "category": "garages",
+      "original": [
+        -2327,
+        -5702
+      ],
+      "alternate": [
+        -2418,
+        -5812
+      ],
+      "sourceId": "garage-015",
+      "description": "Purchasable garage.",
+      "distance": 143
+    },
+    "game:standout-vehicles-0015b34d": {
+      "name": "Interdimensional Youga",
+      "category": "standout-vehicles",
+      "original": [
+        -4704,
+        5895
+      ],
+      "alternate": [
+        -4714,
+        5919
+      ],
+      "sourceId": "standout-vehicle-310",
+      "description": "Standout vehicle spot.",
+      "distance": 26
+    },
+    "game:standout-vehicles-f0b40401": {
+      "name": "Gator Shack Bison",
+      "category": "standout-vehicles",
+      "original": [
+        -5584,
+        -1411
+      ],
+      "alternate": [
+        -5580,
+        -1418
+      ],
+      "sourceId": "standout-vehicle-108",
+      "description": "Parked at the Gator Shack.",
+      "distance": 8
+    },
+    "gta6help:redneck-w-22": {
+      "name": "Redneck W-22",
+      "category": "unique-weapons",
+      "original": [
+        -3824,
+        7464
+      ],
+      "alternate": [
+        -3826,
+        7460
+      ],
+      "sourceId": "weapon-spawn-035",
+      "description": "Inside the derailed train.",
+      "distance": 4
+    },
+    "game:races-11fc713b": {
+      "name": "Animal Crackers: Strip Mine",
+      "category": "races",
+      "original": [
+        -2845,
+        7422
+      ],
+      "alternate": [
+        -3133,
+        6995
+      ],
+      "sourceId": "race-003",
+      "description": "",
+      "distance": 515
+    },
+    "game:races-f8913dbf": {
+      "name": "Animal Crackers: Log Jam",
+      "category": "races",
+      "original": [
+        -1310,
+        7022
+      ],
+      "alternate": [
+        -1437,
+        6528
+      ],
+      "sourceId": "race-006",
+      "description": "",
+      "distance": 510
+    },
+    "game:races-ad7530ff": {
+      "name": "Animal Crackers: Mountainside",
+      "category": "races",
+      "original": [
+        -3137,
+        6954
+      ],
+      "alternate": [
+        -3126,
+        7002
+      ],
+      "sourceId": "race-002",
+      "description": "",
+      "distance": 49
+    },
+    "game:races-c5615cab": {
+      "name": "Thrillbilly Mud Club: Skid Loop",
+      "category": "races",
+      "original": [
+        -3932,
+        5036
+      ],
+      "alternate": [
+        -3926,
+        4995
+      ],
+      "sourceId": "race-011",
+      "description": "",
+      "distance": 41
+    },
+    "game:races-ec2cca37": {
+      "name": "Thrillbilly Mud Club: Figure 8 Blitz",
+      "category": "races",
+      "original": [
+        -3825,
+        4992
+      ],
+      "alternate": [
+        -3923,
+        4995
+      ],
+      "sourceId": "race-012",
+      "description": "",
+      "distance": 98
+    },
+    "game:races-67caa523": {
+      "name": "Thrillbilly Mud Club: Hog Hustle",
+      "category": "races",
+      "original": [
+        -4106,
+        4483
+      ],
+      "alternate": [
+        -4038,
+        4701
+      ],
+      "sourceId": "race-019",
+      "description": "",
+      "distance": 228
+    },
+    "game:races-18677387": {
+      "name": "Thrillbilly Mud Club: Trash Dash",
+      "category": "races",
+      "original": [
+        -4100,
+        4362
+      ],
+      "alternate": [
+        -4042,
+        4691
+      ],
+      "sourceId": "race-023",
+      "description": "",
+      "distance": 334
+    },
+    "game:races-8927534c": {
+      "name": "Thrillbilly Mud Club: Muck Scramble",
+      "category": "races",
+      "original": [
+        -4115,
+        4358
+      ],
+      "alternate": [
+        -4038,
+        4698
+      ],
+      "sourceId": "race-020",
+      "description": "",
+      "distance": 349
+    },
+    "game:races-8e0361e7": {
+      "name": "Thrillbilly Mud Club: Big Mud",
+      "category": "races",
+      "original": [
+        -4240,
+        4356
+      ],
+      "alternate": [
+        -4035,
+        4704
+      ],
+      "sourceId": "race-018",
+      "description": "",
+      "distance": 404
+    },
+    "game:races-b449a9a2": {
+      "name": "Gellhorn Raceway: Rallycross Loop",
+      "category": "races",
+      "original": [
+        -6952,
+        2090
+      ],
+      "alternate": [
+        -6704,
+        2338
+      ],
+      "sourceId": "race-055",
+      "description": "3 laps, 10 racers, off-road rating 500-780.",
+      "distance": 351
+    },
+    "game:races-987401f7": {
+      "name": "Hit 'n' Run VC: Rialto Run",
+      "category": "races",
+      "original": [
+        1997,
+        1544
+      ],
+      "alternate": [
+        1427,
+        1325
+      ],
+      "sourceId": "race-042",
+      "description": "",
+      "distance": 611
+    },
+    "game:races-807f26df": {
+      "name": "Hit 'n' Run VC: Beach Blast",
+      "category": "races",
+      "original": [
+        1698,
+        367
+      ],
+      "alternate": [
+        1430,
+        1325
+      ],
+      "sourceId": "race-041",
+      "description": "",
+      "distance": 995
+    },
+    "game:races-53a9de07": {
+      "name": "Hit 'n' Run VC: Freeway Run",
+      "category": "races",
+      "original": [
+        -2018,
+        284
+      ],
+      "alternate": [
+        -1318,
+        -422
+      ],
+      "sourceId": "race-044",
+      "description": "",
+      "distance": 994
+    },
+    "game:races-3c67f69b": {
+      "name": "Hit 'n' Run VC: Airport Run",
+      "category": "races",
+      "original": [
+        -1685,
+        -609
+      ],
+      "alternate": [
+        -1315,
+        -422
+      ],
+      "sourceId": "race-043",
+      "description": "",
+      "distance": 415
+    },
+    "game:races-d03322af": {
+      "name": "Hit 'n' Run VC: Port Cruise",
+      "category": "races",
+      "original": [
+        640,
+        -1915
+      ],
+      "alternate": [
+        682,
+        -1840
+      ],
+      "sourceId": "race-047",
+      "description": "",
+      "distance": 86
+    },
+    "gtadb:L266": {
+      "name": "Jason's House",
+      "category": "safehouses",
+      "original": [
+        -2352,
+        -5530
+      ],
+      "alternate": [
+        -2355,
+        -5533
+      ],
+      "sourceId": "safehouse-001",
+      "description": "Jason's stilt house in Key Lento, lent to him by Brian. Jason and Lucia's first safehouse, in Chapter 1, until it goes up in flames in Home Sweet Home.",
+      "distance": 4
+    },
+    "gtadb:L304": {
+      "name": "Starlet Motel",
+      "category": "safehouses",
+      "original": [
+        -5366,
+        3476
+      ],
+      "alternate": [
+        -5354,
+        3462
+      ],
+      "sourceId": "safehouse-003",
+      "description": "Jason and Lucia's motel room in Port Gellhorn, Kelly County: their safehouse in Chapter 2, until Checking Out moves them to Vice City for good.",
+      "distance": 18
+    },
+    "game:gun-stores-f1658d7b": {
+      "name": "Biff's Gun Supply",
+      "category": "gun-stores",
+      "original": [
+        -3298,
+        4243
+      ],
+      "alternate": [
+        -3296,
+        4246
+      ],
+      "sourceId": "ammu-nation-024",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 4
+    },
+    "game:gun-stores-26679427": {
+      "name": "Gellhorn Outfitters",
+      "category": "gun-stores",
+      "original": [
+        -6743,
+        4032
+      ],
+      "alternate": [
+        -6749,
+        4042
+      ],
+      "sourceId": "ammu-nation-023",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 12
+    },
+    "game:gun-stores-b0ec6742": {
+      "name": "Tactical Outlet Guns",
+      "category": "gun-stores",
+      "original": [
+        -2018,
+        2820
+      ],
+      "alternate": [
+        -2013,
+        2813
+      ],
+      "sourceId": "ammu-nation-022",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 9
+    },
+    "game:gun-stores-261ea353": {
+      "name": "Black Eagle",
+      "category": "gun-stores",
+      "original": [
+        -2578,
+        1372
+      ],
+      "alternate": [
+        -2563,
+        1376
+      ],
+      "sourceId": "ammu-nation-018",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Expanded",
+      "distance": 16
+    },
+    "game:gun-stores-f5493ef7": {
+      "name": "Prestige Firearms",
+      "category": "gun-stores",
+      "original": [
+        1675,
+        1371
+      ],
+      "alternate": [
+        1683,
+        1379
+      ],
+      "sourceId": "ammu-nation-021",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Expanded",
+      "distance": 11
+    },
+    "game:gun-stores-b88abc3f": {
+      "name": "Vice City Gun & Pawn",
+      "category": "gun-stores",
+      "original": [
+        -1251,
+        642
+      ],
+      "alternate": [
+        -1248,
+        646
+      ],
+      "sourceId": "ammu-nation-003",
+      "description": "An Ammu-Nation gun shop in Rockridge, Vice City; Inventory: Standard",
+      "distance": 5
+    },
+    "game:gun-stores-5da1d4e8": {
+      "name": "Jackson Firearms",
+      "category": "gun-stores",
+      "original": [
+        -1718,
+        423
+      ],
+      "alternate": [
+        -1709,
+        422
+      ],
+      "sourceId": "ammu-nation-015",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 9
+    },
+    "game:gun-stores-3d657634": {
+      "name": "Quickscope",
+      "category": "gun-stores",
+      "original": [
+        -648,
+        216
+      ],
+      "alternate": [
+        -653,
+        218
+      ],
+      "sourceId": "ammu-nation-017",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 5
+    },
+    "game:gun-stores-8753c9d3": {
+      "name": "Woodhatch",
+      "category": "gun-stores",
+      "original": [
+        -6761,
+        -96
+      ],
+      "alternate": [
+        -6765,
+        -102
+      ],
+      "sourceId": "ammu-nation-009",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Expanded",
+      "distance": 7
+    },
+    "game:gun-stores-4ca1faa9": {
+      "name": "Vice City Firearms",
+      "category": "gun-stores",
+      "original": [
+        -1368,
+        -599
+      ],
+      "alternate": [
+        -1354,
+        -595
+      ],
+      "sourceId": "ammu-nation-013",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 15
+    },
+    "game:gun-stores-bcc6c222": {
+      "name": "Phil's Ammu-Nation",
+      "category": "gun-stores",
+      "original": [
+        -1793,
+        -2463
+      ],
+      "alternate": [
+        -1786,
+        -2474
+      ],
+      "sourceId": "ammu-nation-001",
+      "description": "Phil's Ammu-Nation gun store in Hamlet.",
+      "distance": 13
+    },
+    "game:gun-stores-671a9b74": {
+      "name": "Guns Aplenty!",
+      "category": "gun-stores",
+      "original": [
+        -4836,
+        -3368
+      ],
+      "alternate": [
+        -4835,
+        -3373
+      ],
+      "sourceId": "ammu-nation-007",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Hunting",
+      "distance": 5
+    },
+    "game:gun-stores-dca8af03": {
+      "name": "Big Shots",
+      "category": "gun-stores",
+      "original": [
+        -2324,
+        -3397
+      ],
+      "alternate": [
+        -2310,
+        -3402
+      ],
+      "sourceId": "ammu-nation-010",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Expanded",
+      "distance": 15
+    },
+    "game:gun-stores-4ec68001": {
+      "name": "Barrage Gun Supply",
+      "category": "gun-stores",
+      "original": [
+        -6416,
+        -6344
+      ],
+      "alternate": [
+        -6422,
+        -6349
+      ],
+      "sourceId": "ammu-nation-005",
+      "description": "Ammu-Nation distributor that stocks guns, mods, ammo, and equipment.; Inventory: Standard",
+      "distance": 8
+    },
+    "casual-street:Suburban": {
+      "name": "Suburban",
+      "category": "casual-street",
+      "original": [
+        -650,
+        20
+      ],
+      "alternate": [
+        -541,
+        -42
+      ],
+      "sourceId": "clothing-010",
+      "description": "Clothing store selling streetwear, footwear, and accessories.; Style: Streetwear",
+      "distance": 125
+    },
+    "casual-street:Urban Legendz": {
+      "name": "Urban Legendz",
+      "category": "casual-street",
+      "original": [
+        -740,
+        1232
+      ],
+      "alternate": [
+        -637,
+        1174
+      ],
+      "sourceId": "clothing-011",
+      "description": "Neighborhood clothing store selling streetwear and accessories.; Style: Streetwear",
+      "distance": 118
+    },
+    "casual-street:Drip Drops": {
+      "name": "Drip Drops",
+      "category": "casual-street",
+      "original": [
+        -1114,
+        1554
+      ],
+      "alternate": [
+        -1005,
+        1494
+      ],
+      "sourceId": "clothing-012",
+      "description": "Neighborhood clothing store selling streetwear and accessories.; Style: Streetwear",
+      "distance": 124
+    },
+    "casual-street:Stock 305, Stockyard": {
+      "name": "Stock 305",
+      "category": "casual-street",
+      "original": [
+        -444,
+        1825
+      ],
+      "alternate": [
+        -336,
+        1766
+      ],
+      "sourceId": "clothing-001",
+      "description": "A streetwear store in Stockyard with exclusive looks for Jason and Lucia. Only open with the Ultimate Edition.",
+      "distance": 123
+    },
+    "sportswear:Eris": {
+      "name": "Eris",
+      "category": "sportswear",
+      "original": [
+        -315,
+        458
+      ],
+      "alternate": [
+        -179,
+        410
+      ],
+      "sourceId": "clothing-024",
+      "description": "Multi-level Eris complex at the Sahara Arena, selling branded apparel, footwear, and accessories.; Style: Sportswear",
+      "distance": 144
+    },
+    "footwear:Flip Flop House": {
+      "name": "Flip Flop House",
+      "category": "footwear",
+      "original": [
+        -2532,
+        -5831
+      ],
+      "alternate": [
+        -2419,
+        -5891
+      ],
+      "sourceId": "footwear-001",
+      "description": "Low-end shoe store selling sandals, sneakers, and accessories.",
+      "distance": 128
+    },
+    "thrift:Nifty Threads Island Wear": {
+      "name": "Nifty Threads Island Wear",
+      "category": "thrift",
+      "original": [
+        -2777,
+        -6063
+      ],
+      "alternate": [
+        -2672,
+        -6118
+      ],
+      "sourceId": "clothing-066",
+      "description": "Vintage store selling clothing, footwear, and accessories at a bargain.; Style: Thrift",
+      "distance": 119
+    },
+    "thrift:Hamlet Thrift": {
+      "name": "Hamlet Thrift",
+      "category": "thrift",
+      "original": [
+        -2700,
+        -3537
+      ],
+      "alternate": [
+        -2602,
+        -3594
+      ],
+      "sourceId": "clothing-067",
+      "description": "Vintage store selling clothing, footwear, and accessories at a bargain.; Style: Thrift",
+      "distance": 113
+    },
+    "thrift:Aline's Thrift Store": {
+      "name": "Aline's Thrift Store",
+      "category": "thrift",
+      "original": [
+        -1114,
+        1490
+      ],
+      "alternate": [
+        -1011,
+        1430
+      ],
+      "sourceId": "clothing-068",
+      "description": "Vintage store selling clothing, footwear, and accessories at a bargain.; Style: Thrift",
+      "distance": 119
+    },
+    "thrift:Dr Froogal": {
+      "name": "Dr Froogal",
+      "category": "thrift",
+      "original": [
+        -483,
+        1863
+      ],
+      "alternate": [
+        -374,
+        1811
+      ],
+      "sourceId": "clothing-069",
+      "description": "Vintage store selling clothing, footwear, and accessories at a bargain.; Style: Thrift",
+      "distance": 121
+    },
+    "thrift:Bargain World, Port Gellhorn": {
+      "name": "Bargain World",
+      "category": "thrift",
+      "original": [
+        -6450,
+        2830
+      ],
+      "alternate": [
+        -6358,
+        2781
+      ],
+      "sourceId": "clothing-070",
+      "description": "Vintage store selling clothing, footwear, and accessories at a bargain.; Style: Thrift",
+      "distance": 104
+    },
+    "souvenir-swimwear:Leroy's": {
+      "name": "Leroy's",
+      "category": "souvenir-swimwear",
+      "original": [
+        -3267,
+        -6605
+      ],
+      "alternate": [
+        -3168,
+        -6659
+      ],
+      "sourceId": "clothing-043",
+      "description": "Nautical-themed souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 113
+    },
+    "souvenir-swimwear:The Wonder Whale": {
+      "name": "The Wonder Whale",
+      "category": "souvenir-swimwear",
+      "original": [
+        -3035,
+        -6347
+      ],
+      "alternate": [
+        -2934,
+        -6410
+      ],
+      "sourceId": "clothing-044",
+      "description": "Colorful souvenir store in an artist village, selling accessories and summer wear.; Style: Souvenir",
+      "distance": 119
+    },
+    "souvenir-swimwear:Billie's Key Lento Gift Shop": {
+      "name": "Billie's Key Lento Gift Shop",
+      "category": "souvenir-swimwear",
+      "original": [
+        -2493,
+        -5806
+      ],
+      "alternate": [
+        -2381,
+        -5862
+      ],
+      "sourceId": "clothing-045",
+      "description": "Roadside souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 125
+    },
+    "souvenir-swimwear:Key Lento Kahuna": {
+      "name": "Key Lento Kahuna",
+      "category": "souvenir-swimwear",
+      "original": [
+        -2275,
+        -5715
+      ],
+      "alternate": [
+        -2166,
+        -5770
+      ],
+      "sourceId": "clothing-046",
+      "description": "Waterside souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 122
+    },
+    "souvenir-swimwear:Lost Mines Souvenirs": {
+      "name": "Lost Mines Souvenirs",
+      "category": "souvenir-swimwear",
+      "original": [
+        -6347,
+        -637
+      ],
+      "alternate": [
+        -6253,
+        -691
+      ],
+      "sourceId": "clothing-005",
+      "description": "Quirky roadside souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 108
+    },
+    "souvenir-swimwear:Souvenir Shop": {
+      "name": "Souvenir Shop",
+      "category": "souvenir-swimwear",
+      "original": [
+        -2880,
+        845
+      ],
+      "alternate": [
+        -2778,
+        784
+      ],
+      "sourceId": "clothing-047",
+      "description": "",
+      "distance": 119
+    },
+    "souvenir-swimwear:Dollar Domain": {
+      "name": "Dollar Domain",
+      "category": "souvenir-swimwear",
+      "original": [
+        -2880,
+        793
+      ],
+      "alternate": [
+        -2778,
+        733
+      ],
+      "sourceId": "clothing-048",
+      "description": "",
+      "distance": 118
+    },
+    "souvenir-swimwear:Little Cuba Souvenir Store": {
+      "name": "Little Cuba Souvenir Store",
+      "category": "souvenir-swimwear",
+      "original": [
+        -1307,
+        84
+      ],
+      "alternate": [
+        -1206,
+        19
+      ],
+      "sourceId": "clothing-049",
+      "description": "Neighborhood souvenir store selling accessories, summer wear, and Cuban apparel.; Style: Souvenir",
+      "distance": 120
+    },
+    "souvenir-swimwear:Telegraphe": {
+      "name": "Telegraphe",
+      "category": "souvenir-swimwear",
+      "original": [
+        -418,
+        214
+      ],
+      "alternate": [
+        -310,
+        157
+      ],
+      "sourceId": "clothing-050",
+      "description": "Souvenir store in a mall, selling accessories and summer wear.; Style: Souvenir",
+      "distance": 122
+    },
+    "souvenir-swimwear:Sea Swell Gifts": {
+      "name": "Sea Swell Gifts",
+      "category": "souvenir-swimwear",
+      "original": [
+        -405,
+        98
+      ],
+      "alternate": [
+        -304,
+        32
+      ],
+      "sourceId": "clothing-051",
+      "description": "",
+      "distance": 121
+    },
+    "souvenir-swimwear:Starboard Souvenirs": {
+      "name": "Starboard Souvenirs",
+      "category": "souvenir-swimwear",
+      "original": [
+        -418,
+        59
+      ],
+      "alternate": [
+        -304,
+        0
+      ],
+      "sourceId": "clothing-052",
+      "description": "",
+      "distance": 128
+    },
+    "souvenir-swimwear:Vice Style": {
+      "name": "Vice Style",
+      "category": "souvenir-swimwear",
+      "original": [
+        -405,
+        59
+      ],
+      "alternate": [
+        -298,
+        0
+      ],
+      "sourceId": "clothing-053",
+      "description": "",
+      "distance": 122
+    },
+    "souvenir-swimwear:Sunshine Sally's": {
+      "name": "Sunshine Sally's",
+      "category": "souvenir-swimwear",
+      "original": [
+        -405,
+        59
+      ],
+      "alternate": [
+        -301,
+        -13
+      ],
+      "sourceId": "clothing-054",
+      "description": "",
+      "distance": 126
+    },
+    "souvenir-swimwear:Dock Ring Souvenirs": {
+      "name": "Dock Ring Souvenirs",
+      "category": "souvenir-swimwear",
+      "original": [
+        -405,
+        46
+      ],
+      "alternate": [
+        -298,
+        -16
+      ],
+      "sourceId": "clothing-055",
+      "description": "",
+      "distance": 124
+    },
+    "souvenir-swimwear:Coquina Box": {
+      "name": "Coquina Box",
+      "category": "souvenir-swimwear",
+      "original": [
+        -379,
+        20
+      ],
+      "alternate": [
+        -272,
+        -42
+      ],
+      "sourceId": "clothing-056",
+      "description": "",
+      "distance": 124
+    },
+    "souvenir-swimwear:Knick Knack Paddle Shack": {
+      "name": "Knick Knack Paddle Shack",
+      "category": "souvenir-swimwear",
+      "original": [
+        -367,
+        8
+      ],
+      "alternate": [
+        -262,
+        -51
+      ],
+      "sourceId": "clothing-057",
+      "description": "",
+      "distance": 120
+    },
+    "souvenir-swimwear:Island Gifts": {
+      "name": "Island Gifts",
+      "category": "souvenir-swimwear",
+      "original": [
+        -367,
+        20
+      ],
+      "alternate": [
+        -259,
+        -48
+      ],
+      "sourceId": "clothing-058",
+      "description": "",
+      "distance": 128
+    },
+    "souvenir-swimwear:Washed Ashore Souvenirs": {
+      "name": "Washed Ashore Souvenirs",
+      "category": "souvenir-swimwear",
+      "original": [
+        -315,
+        -6
+      ],
+      "alternate": [
+        -205,
+        -67
+      ],
+      "sourceId": "clothing-059",
+      "description": "Souvenir store in a mall, selling accessories and summer wear.; Style: Souvenir",
+      "distance": 126
+    },
+    "souvenir-swimwear:Coastal Souvenirs": {
+      "name": "Coastal Souvenirs",
+      "category": "souvenir-swimwear",
+      "original": [
+        1709,
+        561
+      ],
+      "alternate": [
+        1818,
+        509
+      ],
+      "sourceId": "clothing-060",
+      "description": "Low-end souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 121
+    },
+    "souvenir-swimwear:De'luge Swimwear": {
+      "name": "De'luge Swimwear",
+      "category": "souvenir-swimwear",
+      "original": [
+        1773,
+        910
+      ],
+      "alternate": [
+        1885,
+        858
+      ],
+      "sourceId": "clothing-061",
+      "description": "High-end clothing store selling casual wear and swimwear.; Style: Swimwear",
+      "distance": 123
+    },
+    "souvenir-swimwear:Larry's Lagoon": {
+      "name": "Larry's Lagoon",
+      "category": "souvenir-swimwear",
+      "original": [
+        1734,
+        1374
+      ],
+      "alternate": [
+        1853,
+        1309
+      ],
+      "sourceId": "clothing-062",
+      "description": "Large souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 136
+    },
+    "souvenir-swimwear:Waves": {
+      "name": "Waves",
+      "category": "souvenir-swimwear",
+      "original": [
+        1734,
+        1412
+      ],
+      "alternate": [
+        1853,
+        1350
+      ],
+      "sourceId": "clothing-063",
+      "description": "Large souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 134
+    },
+    "souvenir-swimwear:Gifts A GoGo": {
+      "name": "Gifts A GoGo",
+      "category": "souvenir-swimwear",
+      "original": [
+        1579,
+        1309
+      ],
+      "alternate": [
+        1696,
+        1242
+      ],
+      "sourceId": "clothing-064",
+      "description": "Low-end souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 135
+    },
+    "souvenir-swimwear:Beach Please": {
+      "name": "Beach Please",
+      "category": "souvenir-swimwear",
+      "original": [
+        1464,
+        1360
+      ],
+      "alternate": [
+        1581,
+        1306
+      ],
+      "sourceId": "clothing-065",
+      "description": "Touristy souvenir store selling accessories and summer wear.; Style: Souvenir",
+      "distance": 129
+    },
+    "game:gyms-50d812df": {
+      "name": "Aichi Condominiums Outdoor Gym",
+      "category": "gyms",
+      "original": [
+        1457,
+        2652
+      ],
+      "alternate": [
+        1488,
+        2643
+      ],
+      "sourceId": "gym-004",
+      "description": "",
+      "distance": 32
+    },
+    "game:gyms-4897df1f": {
+      "name": "Y Hotel Fitness Club",
+      "category": "gyms",
+      "original": [
+        1906,
+        1594
+      ],
+      "alternate": [
+        1901,
+        1603
+      ],
+      "sourceId": "gym-005",
+      "description": "",
+      "distance": 10
+    },
+    "game:gyms-a751658f": {
+      "name": "Dynamix Fitness",
+      "category": "gyms",
+      "original": [
+        -355,
+        1513
+      ],
+      "alternate": [
+        -358,
+        1510
+      ],
+      "sourceId": "gym-006",
+      "description": "",
+      "distance": 4
+    },
+    "game:gyms-64493084": {
+      "name": "Venus Fitness",
+      "category": "gyms",
+      "original": [
+        1601,
+        373
+      ],
+      "alternate": [
+        1606,
+        368
+      ],
+      "sourceId": "gym-007",
+      "description": "",
+      "distance": 7
+    },
+    "game:gyms-120e034a": {
+      "name": "Zenith",
+      "category": "gyms",
+      "original": [
+        -825,
+        -558
+      ],
+      "alternate": [
+        -813,
+        -563
+      ],
+      "sourceId": "gym-008",
+      "description": "",
+      "distance": 13
+    },
+    "game:gyms-deacf916": {
+      "name": "Vice Seven Condominiums Gym",
+      "category": "gyms",
+      "original": [
+        -1018,
+        -996
+      ],
+      "alternate": [
+        -1011,
+        -998
+      ],
+      "sourceId": "gym-009",
+      "description": "",
+      "distance": 7
+    },
+    "game:gyms-adb7fa47": {
+      "name": "Grand Majestic Gym",
+      "category": "gyms",
+      "original": [
+        -1045,
+        -1273
+      ],
+      "alternate": [
+        -1034,
+        -1258
+      ],
+      "sourceId": "gym-010",
+      "description": "",
+      "distance": 19
+    },
+    "game:meditations-0eb6cd76": {
+      "name": "Waterfall Meditation",
+      "category": "meditations",
+      "original": [
+        -2275,
+        7634
+      ],
+      "alternate": [
+        -2254,
+        7647
+      ],
+      "sourceId": "meditation-008",
+      "description": "Northwest of Tallaloko, on a river overlooking a waterfall. Meditate once as Jason and once as Lucia.",
+      "distance": 25
+    },
+    "game:meditations-a98945c1": {
+      "name": "Water Wheel Meditation",
+      "category": "meditations",
+      "original": [
+        -4054,
+        7405
+      ],
+      "alternate": [
+        -4064,
+        7410
+      ],
+      "sourceId": "meditation-006",
+      "description": "By the old water wheel on the river, next to the ruins of the Lawton Co. Paper Mill in south Moreau. Meditate once as Jason and once as Lucia.",
+      "distance": 11
+    },
+    "game:meditations-e95f2114": {
+      "name": "Jutting Cliff Meditation",
+      "category": "meditations",
+      "original": [
+        -3060,
+        7141
+      ],
+      "alternate": [
+        -3061,
+        7147
+      ],
+      "sourceId": "meditation-007",
+      "description": "In Mount Kalaga National Park, on a cliff by a tower overlooking a mine, north of Kalaga Reservoir. Meditate once as Jason and once as Lucia.",
+      "distance": 6
+    },
+    "game:meditations-bcba828f": {
+      "name": "Ascent Meditation",
+      "category": "meditations",
+      "original": [
+        -3407,
+        6322
+      ],
+      "alternate": [
+        -3401,
+        6330
+      ],
+      "sourceId": "meditation-010",
+      "description": "The final meditation, in the stone circle at the summit of Mount Kalaga. It only appears on the map after you have done all the other meditations, and needs both Jason and Lucia.",
+      "distance": 10
+    },
+    "game:meditations-b0d48494": {
+      "name": "Red Rocks Meditation",
+      "category": "meditations",
+      "original": [
+        -5179,
+        5097
+      ],
+      "alternate": [
+        -5159,
+        5107
+      ],
+      "sourceId": "meditation-005",
+      "description": "In Manifest Canyon, near where the railway crosses the highway. Meditate once as Jason and once as Lucia.",
+      "distance": 22
+    },
+    "game:meditations-15ad2f7b": {
+      "name": "Seaside Meditation",
+      "category": "meditations",
+      "original": [
+        402,
+        4888
+      ],
+      "alternate": [
+        367,
+        5022
+      ],
+      "sourceId": "meditation-009",
+      "description": "On a rocky outcrop on the beach east of Waning Sands. Meditate once as Jason and once as Lucia.",
+      "distance": 138
+    },
+    "game:meditations-1259c203": {
+      "name": "Worn Stone Meditation",
+      "category": "meditations",
+      "original": [
+        -4354,
+        1978
+      ],
+      "alternate": [
+        -4301,
+        2060
+      ],
+      "sourceId": "meditation-004",
+      "description": "At the water's edge of the Emerald River at Camp Moonflower. Meditate once as Jason and once as Lucia.",
+      "distance": 98
+    },
+    "game:meditations-9c3c224d": {
+      "name": "Swamp Meditation",
+      "category": "meditations",
+      "original": [
+        -3803,
+        1639
+      ],
+      "alternate": [
+        -3807,
+        1637
+      ],
+      "sourceId": "meditation-001",
+      "description": "On the wooden dock by the lookout tower in the middle of Buckskin Swamp. Meditate once as Jason and once as Lucia (2 of the 18 meditations). A boat or airboat is the easiest way to get there.",
+      "distance": 4
+    },
+    "game:meditations-b1f317b4": {
+      "name": "Smooth Sand Meditation",
+      "category": "meditations",
+      "original": [
+        -8692,
+        1086
+      ],
+      "alternate": [
+        -8707,
+        1087
+      ],
+      "sourceId": "meditation-003",
+      "description": "On a small sandbar off the west coast of Capri, north of Belpoint. Swim or take a boat. Meditate once as Jason and once as Lucia.",
+      "distance": 15
+    },
+    "game:shooting-ranges-c7830c44": {
+      "name": "Rodgers Ranch & Shooting Range",
+      "category": "shooting-ranges",
+      "original": [
+        -5968,
+        4545
+      ],
+      "alternate": [
+        -5965,
+        4550
+      ],
+      "sourceId": "shooting-range-004",
+      "description": "",
+      "distance": 6
+    },
+    "game:shooting-ranges-7238804a": {
+      "name": "Griffin Shooting Range",
+      "category": "shooting-ranges",
+      "original": [
+        -2321,
+        1246
+      ],
+      "alternate": [
+        -2317,
+        1248
+      ],
+      "sourceId": "shooting-range-014",
+      "description": "",
+      "distance": 4
+    }
+  },
+  "candidates": [
+    {
+      "id": "waink-curiosity-037",
+      "name": "\"Help me, help you, help me\"",
+      "category": "waink-scans",
+      "categoryName": "WAiNK scans",
+      "x": -5338,
+      "y": 3501,
+      "area": "Port Gellhorn",
+      "description": "On the table next to the entrance",
+      "nearest": 313
+    },
+    {
+      "id": "waink-curiosity-039",
+      "name": "Dolores the Snake",
+      "category": "waink-scans",
+      "categoryName": "WAiNK scans",
+      "x": -2357,
+      "y": -5520,
+      "area": "",
+      "description": "After Chapter 1, under the stairs: Dolores the snake with her eggs.",
+      "nearest": 588
+    },
+    {
+      "id": "waink-curiosity-047",
+      "name": "Zombie Deer Tattoo (WAiNK)",
+      "category": "waink-scans",
+      "categoryName": "WAiNK scans",
+      "x": -5711,
+      "y": 6787,
+      "area": "",
+      "description": "In the abandoned real estate office (with a ledger you can read): a zombie deer tattoo to scan on the ground.",
+      "nearest": 203
+    },
+    {
+      "id": "waink-curiosity-067",
+      "name": "Painted Cat",
+      "category": "waink-scans",
+      "categoryName": "WAiNK scans",
+      "x": -1194,
+      "y": 7163,
+      "area": "",
+      "description": "A cat painted in the colors of the United States.",
+      "nearest": 258
+    },
+    {
+      "id": "waink-curiosity-070",
+      "name": "Cartoon Labrador",
+      "category": "waink-scans",
+      "categoryName": "WAiNK scans",
+      "x": -1869,
+      "y": -5342,
+      "area": "",
+      "description": "A Labrador doodled on with a marker pen, roaming around the house. Scan it with WAiNK.",
+      "nearest": 752
+    },
+    {
+      "id": "waink-curiosity-073",
+      "name": "The Vault Poster",
+      "category": "waink-scans",
+      "categoryName": "WAiNK scans",
+      "x": -777,
+      "y": 481,
+      "area": "",
+      "description": "Scan “THE VAULT” poster with WAiNK at the entrance of the club.",
+      "nearest": 410
+    },
+    {
+      "id": "cocaine-flamingo-016",
+      "name": "Cocaine Flamingo (floaty)",
+      "category": "cocaine-flamingos",
+      "categoryName": "Cocaine flamingos",
+      "x": 396,
+      "y": 2418,
+      "area": "",
+      "description": "A flamingo floaty with cocaine underneath.",
+      "nearest": 718
+    },
+    {
+      "id": "meteorite-024",
+      "name": "Meteorite Fragment (beached whale)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -7229,
+      "y": 1488,
+      "area": "",
+      "description": "Inside the beached whale. Careful: when you approach it bursts, spilling a wheelchair, cocaine packages and the meteorite onto the beach.",
+      "nearest": 249
+    },
+    {
+      "id": "meteorite-096",
+      "name": "Meteorite Fragment (island)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -4726,
+      "y": 6943,
+      "area": "",
+      "description": "A member corrected the spot of the meteorite on this island.",
+      "nearest": 220
+    },
+    {
+      "id": "meteorite-106",
+      "name": "Meteorite Fragment (underwater)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -7466,
+      "y": -2714,
+      "area": "",
+      "description": "Underwater.",
+      "nearest": 210
+    },
+    {
+      "id": "meteorite-324",
+      "name": "Meteorite Fragments (underwater, 2)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -9177,
+      "y": -6880,
+      "area": "",
+      "description": "Two fragments south of the underwater base, next to a large meteorite.",
+      "nearest": 399
+    },
+    {
+      "id": "meteorite-325",
+      "name": "Meteorite Fragment (inside the globe)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -5865,
+      "y": 5550,
+      "area": "",
+      "description": "Inside the globe: jump in from a helicopter or a plane.",
+      "nearest": 775
+    },
+    {
+      "id": "meteorite-328",
+      "name": "Meteorite Fragment (island north of Mile Zero)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -7481,
+      "y": -4144,
+      "area": "",
+      "description": "On the small island north of Mile Zero.",
+      "nearest": 297
+    },
+    {
+      "id": "meteorite-329",
+      "name": "Meteorite Fragment (underwater cliff)",
+      "category": "meteorites",
+      "categoryName": "Meteorites",
+      "x": -7264,
+      "y": -5277,
+      "area": "",
+      "description": "Hard to spot even with the metal detector.",
+      "nearest": 209
+    },
+    {
+      "id": "scoop-container-008",
+      "name": "SCOOP Container (boat)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7499,
+      "y": -6513,
+      "area": "",
+      "description": "On the boat. Open it with the Cut-Off Tool; it can contain cocaine.",
+      "nearest": 231
+    },
+    {
+      "id": "scoop-container-043",
+      "name": "SCOOP Container",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -4810,
+      "y": 1456,
+      "area": "",
+      "description": "At the back of the building.",
+      "nearest": 245
+    },
+    {
+      "id": "scoop-container-067",
+      "name": "SCOOP Container (Big Pine)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -5281,
+      "y": -1782,
+      "area": "",
+      "description": "Off-road in the abandoned construction zone. Inside: a torture cell and a living space.",
+      "nearest": 456
+    },
+    {
+      "id": "scoop-container-070",
+      "name": "SCOOP Container ($330)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": 145,
+      "y": 224,
+      "area": "",
+      "description": "Only a small yellow box with cash inside.",
+      "nearest": 558
+    },
+    {
+      "id": "scoop-container-073",
+      "name": "SCOOP Container (impound)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -4225,
+      "y": -369,
+      "area": "",
+      "description": "On the right, next to the other containers.",
+      "nearest": 378
+    },
+    {
+      "id": "scoop-container-081",
+      "name": "SCOOP Container ($332)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -5072,
+      "y": -2514,
+      "area": "",
+      "description": "Can contain $332.",
+      "nearest": 335
+    },
+    {
+      "id": "scoop-container-082",
+      "name": "SCOOP Container (construction site)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -6968,
+      "y": -111,
+      "area": "",
+      "description": "In the construction zone.",
+      "nearest": 646
+    },
+    {
+      "id": "scoop-container-100",
+      "name": "SCOOP Container (gas station)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3150,
+      "y": 7012,
+      "area": "",
+      "description": "Next to the gas station.",
+      "nearest": 544
+    },
+    {
+      "id": "scoop-container-101",
+      "name": "SCOOP Crate (train wagon)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1620,
+      "y": -13,
+      "area": "",
+      "description": "Inside the abandoned blue train wagon. Can contain 3 Driip vapes.",
+      "nearest": 232
+    },
+    {
+      "id": "scoop-container-110",
+      "name": "SCOOP Container (Smokescreen Carbon RS)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -6160,
+      "y": 3973,
+      "area": "",
+      "description": "Use the bulldozer nearby to get to the container. Can contain a Smokescreen Carbon RS.",
+      "nearest": 301
+    },
+    {
+      "id": "scoop-container-120",
+      "name": "SCOOP Container (yellow ship, Crude Islands)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -8433,
+      "y": 2038,
+      "area": "",
+      "description": "Contains a video arcade game and 2 bricks of cocaine in washing machine",
+      "nearest": 734
+    },
+    {
+      "id": "scoop-container-126",
+      "name": "SCOOP Container (medkits)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -981,
+      "y": 7185,
+      "area": "",
+      "description": "Contained only medkits.",
+      "nearest": 164
+    },
+    {
+      "id": "scoop-container-135",
+      "name": "SCOOP Container (rare weapon)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -926,
+      "y": 6887,
+      "area": "",
+      "description": "Contained a rare weapon.",
+      "nearest": 166
+    },
+    {
+      "id": "scoop-container-141",
+      "name": "SCOOP Box (Sahara Arena loading bay)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -326,
+      "y": 449,
+      "area": "",
+      "description": "Inside the Sahara arena, in the loading bay",
+      "nearest": 210
+    },
+    {
+      "id": "scoop-container-146",
+      "name": "SCOOP Container (visible from the water)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1983,
+      "y": 8333,
+      "area": "",
+      "description": "Visible from the water",
+      "nearest": 339
+    },
+    {
+      "id": "scoop-container-148",
+      "name": "SCOOP Containers (wasteland)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": 858,
+      "y": 1433,
+      "area": "",
+      "description": "At the far end of the wasteland, in front of the pontoon.",
+      "nearest": 741
+    },
+    {
+      "id": "scoop-container-153",
+      "name": "SCOOP Crate (cocaine)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2906,
+      "y": 6551,
+      "area": "",
+      "description": "Crate containing cocaine",
+      "nearest": 798
+    },
+    {
+      "id": "scoop-container-159",
+      "name": "Scoop Container (On Ship)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": 722,
+      "y": -870,
+      "area": "",
+      "description": "On the Ship",
+      "nearest": 257
+    },
+    {
+      "id": "scoop-container-179",
+      "name": "SCOOP Container (behind the barn)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3800,
+      "y": 4264,
+      "area": "",
+      "description": "Behind the barn.",
+      "nearest": 468
+    },
+    {
+      "id": "scoop-container-182",
+      "name": "SCOOP Container (Peacock Estates)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1145,
+      "y": -2450,
+      "area": "",
+      "description": "In the south-east corner of the construction site.",
+      "nearest": 391
+    },
+    {
+      "id": "scoop-container-196",
+      "name": "SCOOP Crate (shed)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2207,
+      "y": 6017,
+      "area": "",
+      "description": "Inside the shed.",
+      "nearest": 240
+    },
+    {
+      "id": "scoop-container-201",
+      "name": "SCOOP Container (Molotovs)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -448,
+      "y": 4759,
+      "area": "",
+      "description": "Molotovs inside. Use the bulldozer from the construction site.",
+      "nearest": 484
+    },
+    {
+      "id": "scoop-container-205",
+      "name": "SCOOP Container (top of the stack)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7709,
+      "y": 5003,
+      "area": "",
+      "description": "On top of the containers, after the stunt jump.",
+      "nearest": 196
+    },
+    {
+      "id": "scoop-container-206",
+      "name": "SCOOP Container (island)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1745,
+      "y": 9101,
+      "area": "",
+      "description": "Near the spot where you get shot by the blow dart. Can contain cigarettes.",
+      "nearest": 663
+    },
+    {
+      "id": "scoop-container-211",
+      "name": "SCOOP Container",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1336,
+      "y": 9016,
+      "area": "",
+      "description": "Can contain sticky bombs.",
+      "nearest": 659
+    },
+    {
+      "id": "scoop-container-216",
+      "name": "SCOOP Crate (storage area)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1396,
+      "y": 834,
+      "area": "",
+      "description": "A smaller crate inside the storage area.",
+      "nearest": 163
+    },
+    {
+      "id": "scoop-container-346",
+      "name": "SCOOP Container (container ship deck)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7014,
+      "y": 4669,
+      "area": "",
+      "description": "On the deck of the small container ship.",
+      "nearest": 591
+    },
+    {
+      "id": "scoop-container-347",
+      "name": "SCOOP Container (6th floor)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -890,
+      "y": -1436,
+      "area": "",
+      "description": "On the 6th floor. Can contain Macizo Cigars.",
+      "nearest": 642
+    },
+    {
+      "id": "scoop-container-348",
+      "name": "SCOOP Crate (Hog House back yard)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -5428,
+      "y": 1162,
+      "area": "",
+      "description": "Wooden crate in the back yard, next to the red shipping container.",
+      "nearest": 475
+    },
+    {
+      "id": "scoop-container-350",
+      "name": "SCOOP Crate (barn)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2955,
+      "y": 7477,
+      "area": "",
+      "description": "In the barn, in the back right corner.",
+      "nearest": 534
+    },
+    {
+      "id": "scoop-container-352",
+      "name": "SCOOP Box (sticky bombs)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2939,
+      "y": 2305,
+      "area": "",
+      "description": "A wooden SCOOP box with sticky bombs inside.",
+      "nearest": 514
+    },
+    {
+      "id": "scoop-container-353",
+      "name": "SCOOP Box (sticky bombs)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2415,
+      "y": -1825,
+      "area": "",
+      "description": "A wooden crate with sticky bombs inside.",
+      "nearest": 381
+    },
+    {
+      "id": "scoop-container-354",
+      "name": "SCOOP Container",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2511,
+      "y": 9129,
+      "area": "",
+      "description": "A SCOOP container behind another container.",
+      "nearest": 808
+    },
+    {
+      "id": "scoop-container-358",
+      "name": "SCOOP Crate (car parts)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3388,
+      "y": -2258,
+      "area": "",
+      "description": "Pry it open. Under a shelter by the waterfront, between a blue barrel and a yellow concrete barrier. Car parts and loot inside.",
+      "nearest": 271
+    },
+    {
+      "id": "scoop-container-359",
+      "name": "SCOOP Container (yellow box and shovel)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -528,
+      "y": 4416,
+      "area": "",
+      "description": "A yellow box with money and a shovel inside.",
+      "nearest": 267
+    },
+    {
+      "id": "scoop-container-360",
+      "name": "SCOOP Crate (Flamingo Island seaplanes)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": 1015,
+      "y": 3216,
+      "area": "",
+      "description": "Two bags of weed inside.",
+      "nearest": 376
+    },
+    {
+      "id": "scoop-container-364",
+      "name": "SCOOP Container (on top of containers)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -5256,
+      "y": -854,
+      "area": "",
+      "description": "On top of other containers.",
+      "nearest": 321
+    },
+    {
+      "id": "scoop-container-366",
+      "name": "SCOOP Container (Cuban Hermes)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7872,
+      "y": 4713,
+      "area": "",
+      "description": "The SCOOP container next to the Albany Cuban Hermes.",
+      "nearest": 383
+    },
+    {
+      "id": "scoop-container-371",
+      "name": "SCOOP Container (Duke 556)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7011,
+      "y": -6349,
+      "area": "",
+      "description": "Contains a Duke 556 assault rifle.",
+      "nearest": 350
+    },
+    {
+      "id": "scoop-container-372",
+      "name": "SCOOP Container (sticky bombs)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7184,
+      "y": -6281,
+      "area": "",
+      "description": "Mostly sticky bombs.",
+      "nearest": 164
+    },
+    {
+      "id": "scoop-container-373",
+      "name": "SCOOP Crate (sniper ammo)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7216,
+      "y": -6414,
+      "area": "",
+      "description": "Sniper ammunition.",
+      "nearest": 237
+    },
+    {
+      "id": "scoop-container-375",
+      "name": "SCOOP Container (ammunition)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -7046,
+      "y": -6795,
+      "area": "",
+      "description": "On the side of a hangar.",
+      "nearest": 654
+    },
+    {
+      "id": "scoop-container-376",
+      "name": "SCOOP Container (beer)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -6625,
+      "y": -6712,
+      "area": "",
+      "description": "A SCOOP container full of beer.",
+      "nearest": 363
+    },
+    {
+      "id": "scoop-container-379",
+      "name": "SCOOP Container (military base)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -6917,
+      "y": -5772,
+      "area": "",
+      "description": "Open it with the Cut-Off Tool. Guarded by soldiers: sneak in on foot or land nearby by helicopter. Can contain a Vice City Flamingos card.",
+      "nearest": 599
+    },
+    {
+      "id": "scoop-container-380",
+      "name": "SCOOP Container (boat)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": 783,
+      "y": -44,
+      "area": "",
+      "description": "On the boat.",
+      "nearest": 257
+    },
+    {
+      "id": "scoop-container-386",
+      "name": "SCOOP Crate (warehouse)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -2532,
+      "y": 592,
+      "area": "",
+      "description": "In front of the warehouse.",
+      "nearest": 222
+    },
+    {
+      "id": "scoop-container-393",
+      "name": "SCOOP Container (boat)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1079,
+      "y": 1663,
+      "area": "",
+      "description": "On the boat.",
+      "nearest": 344
+    },
+    {
+      "id": "scoop-container-394",
+      "name": "SCOOP Container (cigars)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3202,
+      "y": 4711,
+      "area": "",
+      "description": "Can contain cigars.",
+      "nearest": 245
+    },
+    {
+      "id": "scoop-container-395",
+      "name": "SCOOP Box (beach)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -4468,
+      "y": 9389,
+      "area": "",
+      "description": "On the shore. Can contain Molotov cocktails.",
+      "nearest": 231
+    },
+    {
+      "id": "scoop-container-397",
+      "name": "SCOOP Crate (by the hand truck)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -6615,
+      "y": -6841,
+      "area": "",
+      "description": "A wooden SCOOP crate outside the building, next to a hand truck: break it open, no Cut-Off Tool needed. Random contents.",
+      "nearest": 351
+    },
+    {
+      "id": "scoop-container-403",
+      "name": "SCOOP Crate (behind the dumpsters)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3150,
+      "y": -3045,
+      "area": "",
+      "description": "In the abandoned car park, behind the dumpsters on the far right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+      "nearest": 375
+    },
+    {
+      "id": "scoop-container-404",
+      "name": "SCOOP Crate (store storeroom)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -6369,
+      "y": -6417,
+      "area": "",
+      "description": "In the storeroom of the store. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+      "nearest": 377
+    },
+    {
+      "id": "scoop-container-414",
+      "name": "SCOOP Crate (inside a shipping container)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3501,
+      "y": -2338,
+      "area": "",
+      "description": "Inside the shipping container at the far end of the lot. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+      "nearest": 261
+    },
+    {
+      "id": "scoop-container-415",
+      "name": "SCOOP Crate (loading bay)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -3160,
+      "y": -1169,
+      "area": "",
+      "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+      "nearest": 398
+    },
+    {
+      "id": "scoop-container-420",
+      "name": "SCOOP Crate (blue bins)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1664,
+      "y": 55,
+      "area": "",
+      "description": "Against the white and blue wall, next to the blue bins. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+      "nearest": 248
+    },
+    {
+      "id": "scoop-container-423",
+      "name": "SCOOP Container",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -1391,
+      "y": 7047,
+      "area": "",
+      "description": "Next to the other shipping containers, guarded by three people.",
+      "nearest": 285
+    },
+    {
+      "id": "scoop-container-427",
+      "name": "SCOOP Crate (Outside the Office)",
+      "category": "scoop-containers",
+      "categoryName": "SCOOP containers",
+      "x": -4011,
+      "y": 6854,
+      "area": "",
+      "description": "Upstairs, outside the office. Contents are random.",
+      "nearest": 157
+    }
+  ]
+}
