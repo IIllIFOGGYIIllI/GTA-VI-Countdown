@@ -265,7 +265,7 @@ async function main(){
   });
   await runCase('Cloud accounts remain optional before provider activation',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
-   try{const page=await ctx.newPage();await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));await page.goto(BASE+'login.html');await page.waitForFunction(()=>document.getElementById('cloud-status').textContent.includes('Not Yet Activated'));assert.equal(await page.locator('#cloud-unavailable').isVisible(),true);assert.equal(await page.locator('#cloud-guest').isVisible(),false);await page.goto(BASE+'guide-progress.html');await page.locator('.vch-backup-panel > summary').click();assert.equal(await page.locator('#player-backup-export').isVisible(),true);}finally{await ctx.close();}
+   try{const page=await ctx.newPage();await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));await page.goto(BASE+'login.html');await page.waitForFunction(()=>document.getElementById('cloud-status').textContent.includes('Not Yet Activated'));assert.equal(await page.locator('#cloud-unavailable').isVisible(),true);assert.equal(await page.locator('#cloud-guest').isVisible(),false);await page.goto(BASE+'guide-progress.html');await page.locator('.vch-backup-panel > summary').filter({hasText:'Progress Backup & Restore'}).click();assert.equal(await page.locator('#player-backup-export').isVisible(),true);}finally{await ctx.close();}
   });
   await runCase('Guides are separate pages with consent-only spoiler reveals',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
@@ -421,11 +421,11 @@ async function main(){
    try{
     const page=await ctx.newPage();
     await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));
-    await page.route('**/data/knowledge/trophies.json',r=>r.fulfill({json:{schema:1,importedAt:'test',license:'test',rows:[{id:'t1',name:'Example Trophy',group:'Bronze',fields:{description:'Example requirement'}},{id:'t2',name:'Another Trophy',group:'Silver',fields:{description:'Another requirement'}}]}}));
+    await page.route('**/data/knowledge/trophies.json',r=>r.fulfill({json:{schema:1,importedAt:'test',license:'test',rows:[{id:'t1',name:'Example Trophy',group:'Bronze',fields:{description:'Example requirement',grade:'bronze',gamerscore:0,hidden:false,missable:false,spoiler:false,url:'https://example.com/trophy'}},{id:'t2',name:'Another Trophy',group:'Silver',fields:{description:'Another requirement'}}]}}));
     await page.goto(BASE+'guide-all-trophies.html');
     const check=page.getByRole('checkbox',{name:'Earned Example Trophy',exact:true});
     await check.waitFor({state:'visible'});
-    assert.equal(await page.locator('#record-t1 details').evaluate(e=>e.open),false);
+    assert.equal(await page.locator('#record-t1 details').evaluate(e=>e.open),false);assert.ok(await page.getByText('Example requirement',{exact:true}).isVisible());await page.locator('#record-t1 details summary').click();assert.ok(await page.getByText('Not Missable',{exact:true}).isVisible());assert.equal(await page.locator('#record-t1').getByText('false',{exact:true}).count(),0);
     await check.check();
     assert.ok((await page.locator('#knowledge-progress-panel').textContent()).includes('1 / 2 Earned'));
     await page.reload();await check.waitFor({state:'visible'});assert.equal(await check.isChecked(),true);
