@@ -73,3 +73,16 @@
 @media(max-width:850px){.atlas-workspace .atlas-page-title{margin-top:0!important;padding:4px 0!important}.atlas-workspace .atlas-compact-account{padding:3px 6px}.atlas-load-strip #collect-map-status{flex-basis:auto;flex:1;min-width:90px}.atlas-map-main .atlas-toolbar{margin:2px 0 5px}.atlas-workspace .atlas-map-main #collect-map-canvas{height:clamp(320px,calc(100dvh - 280px),700px)}}
 
 .atlas-route-tools{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}.atlas-route-tools button{font-size:11px;min-height:35px}.atlas-route-stop{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.atlas-panel-body #atlas-route-list{padding-left:20px;margin:8px 0}.atlas-panel-body #atlas-route-list li{margin:5px 0}.atlas-panel-body #atlas-route-list li button{border:1px solid #a6a1c655;background:#252c44;color:#e8e4f1;border-radius:5px;padding:6px;min-height:32px;cursor:pointer;font-size:11px}.atlas-panel-body #atlas-route-list li button:disabled{opacity:.4}.atlas-panel-body #atlas-route-status{font-size:11px;color:#8ff5e6}
+
+/* Stable cluster browser */
+#atlas-cluster{max-width:420px;padding:13px;border:1px solid #a6a1c688;border-radius:12px;background:#162034fa}
+.atlas-cluster-head{margin:0 0 8px;font-size:15px}
+.atlas-cluster-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#atlas-cluster-progress{font-size:12px;color:#bcece2;line-height:1.35}
+#atlas-cluster-zoom{padding:6px 10px;min-height:36px;font-size:12px;white-space:nowrap}
+#atlas-cluster-items{max-height:min(220px,34vh);overscroll-behavior:contain;border-radius:7px}
+.atlas-cluster-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;background:#202c41;border-bottom:1px solid #a6a1c633}
+.atlas-cluster-item{min-width:0;border:0;padding:10px;overflow-wrap:anywhere}
+.atlas-cluster-row input{width:20px;height:20px;accent-color:#70f4e2;cursor:pointer;justify-self:center}
+#atlas-cluster-more{margin-top:8px;width:100%}
+@media(max-width:600px){#atlas-cluster{max-width:none;padding:10px;bottom:8px}#atlas-cluster-items{max-height: min(175px,28vh)}}

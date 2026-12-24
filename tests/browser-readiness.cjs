@@ -223,6 +223,24 @@ async function main(){
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('World anchored cluster grouping and direct cluster checklist',async()=>{
+   const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage(),items=[{key:'a',name:'Scan A',x:-3500,y:1000},{key:'b',name:'Scan B',x:-3470,y:1030},{key:'c',name:'Scan C',x:-3000,y:1300}].map(r=>({...r,category:'waink-scans',categoryName:'WAiNK scans',group:'Collectibles',source:'test',verification:'game_files'}));
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));
+    await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());await page.route('https://gta6.fbritoferreira.com/tiles/**',r=>r.abort());
+    await page.addInitScript(()=>localStorage.setItem('vc-leonida-atlas-prefs-v1',JSON.stringify({cx:405,cy:480,scale:2.4,category:'waink-scans'})));
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});
+    const result=await page.evaluate(records=>{const build=window.VCHAtlasGrouping.build;const keys=(r,z)=>build(r,z,'smart',true).map(g=>g.items.map(x=>x.key).sort().join(',')).sort();return {first:keys(records,2.4),reversed:keys([...records].reverse(),2.4),close:keys(records,64),count:build(records,2.4,'smart',true).flatMap(g=>g.items).length};},items);
+    assert.deepEqual(result.first,result.reversed);assert.equal(result.count,3);assert.ok(result.close.length>result.first.length);
+    await page.waitForFunction(()=>Number(document.querySelector('#atlas-view-status').dataset.groups)>0);
+    const target=await page.evaluate(records=>{const group=window.VCHAtlasGrouping.build(records,2.4,'smart',true).find(g=>g.items.length>1);const b=document.querySelector('#collect-map-canvas').getBoundingClientRect();return {x:(group.x-405)*2.4+b.width/2,y:(group.y-480)*2.4+b.height/2};},items);
+    await page.locator('#collect-map-canvas').click({position:target});await page.locator('#atlas-cluster').waitFor({state:'visible'});
+    assert.ok(await page.locator('#atlas-cluster-title').textContent().then(s=>s.includes('Nearby Locations')));
+    const box=page.locator('#atlas-cluster-items input').first();await box.check();assert.match(await page.locator('#atlas-cluster-progress').textContent(),/1 Found/);
+    await page.locator('#atlas-cluster-zoom').click();assert.equal(await page.locator('#atlas-cluster').isVisible(),false);
+   }finally{await ctx.close();}
+  });
   await runCase('Atlas title case, multi-category filters and preference persistence',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
