@@ -398,3 +398,7 @@ Added category coverage totals, category sorting and wishlist completion on the 
 ### v6.5.2 — Vehicle acquisition reference
 
 Structured chapter milestones, mission names, missable deadlines, locations, trackers, registration fees and glass/tyre/body protection for all 16 suggested targets, with community reference links and explicit unknowns. Added chapter and armour filters. Corrected Stallion roof and Diablo Roofing prerequisite. Reference data is separate from player status and notes; only unedited legacy default notes are rendered with the revised defaults. Existing saved status and custom notes are not overwritten. No new storage keys or cloud rules.
+
+## v6.6 — Playthrough safety planning
+
+Added all 21 documented garages, garage ownership and purchase budget totals, and a spoiler-gated chapter review checklist. Progress is manual and syncs with existing accounts and backups. Garage status is separate from registered vehicles. Known opportunities are not guaranteed exhaustive; prices and availability require in-game confirmation.

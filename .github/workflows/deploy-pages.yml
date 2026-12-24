@@ -39,6 +39,7 @@ jobs:
           node --check assets/player-progress.js
           node --check assets/player-dashboard.js
           node --check assets/acquisition-planner.js
+          node --check assets/playthrough-planner.js
           node --check assets/cloud-sync.mjs
           node --check assets/cloud-core.mjs
           node tests/cloud-core.mjs

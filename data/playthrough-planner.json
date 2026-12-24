@@ -1,0 +1,407 @@
+{
+  "reviewed": "2026-12-24",
+  "sources": [
+    "https://gtanswers.com/guides/free-and-secret-garages/",
+    "https://gtanswers.com/guides/safehouses-and-garages/",
+    "https://www.powerpyx.com/gta-6-all-garage-locations/",
+    "https://gtanswers.com/guides/missables/",
+    "https://glorydays.gg/guides/missables"
+  ],
+  "garages": [
+    [
+      "mitchell",
+      "Mitchell Auto Center",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      5000
+    ],
+    [
+      "persistence",
+      "Persistence Road Garage",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      9500
+    ],
+    [
+      "seventh",
+      "7th Avenue Garage",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      15000
+    ],
+    [
+      "store-bolt",
+      "Store n' Bolt",
+      "Buy",
+      "3",
+      "Dubious Provenance",
+      1,
+      21000
+    ],
+    [
+      "wyatt",
+      "Wyatt Motors",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      27000
+    ],
+    [
+      "vela",
+      "Vela Rota Drive Garage",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      30000
+    ],
+    [
+      "bonita",
+      "Bonita Court Garage",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      42500
+    ],
+    [
+      "atlantic",
+      "Atlantic Court Garage",
+      "Buy",
+      "2",
+      "Daily Driver",
+      1,
+      50000
+    ],
+    [
+      "port",
+      "Port Gellhorn Station Garage",
+      "Story",
+      "2",
+      "Daily Driver",
+      1,
+      0
+    ],
+    [
+      "thompson",
+      "Thompson Court Garage",
+      "Story",
+      "4",
+      "Company Cars",
+      2,
+      0
+    ],
+    [
+      "ne15",
+      "NE 15th Street Garage",
+      "Story",
+      "5",
+      "Operation Savage Glory",
+      2,
+      0
+    ],
+    [
+      "pegassi",
+      "Pegassi Residences Garage",
+      "Story",
+      "5",
+      "Operation Savage Glory",
+      3,
+      0
+    ],
+    [
+      "delrio",
+      "Del Rio Boulevard Garage",
+      "Missable",
+      "3",
+      "Bayside Apartment laptop puzzle; claim Vanessa's Growler before The Cartel Heist.",
+      1,
+      0
+    ],
+    [
+      "southside",
+      "Southside Storage",
+      "Missable",
+      "3",
+      "Dealer's Choice; read the 1010 post early, photograph five murals and claim the 1010 Cheetah.",
+      1,
+      0
+    ],
+    [
+      "domestic",
+      "Domestic Timbers",
+      "Reward",
+      "4",
+      "Finish Randy's Wish List and Delivery Day; claim Raul's Tempesta separately.",
+      1,
+      0
+    ],
+    [
+      "scuttlebutt",
+      "Scuttlebutt Drive Garage",
+      "Reward",
+      "1",
+      "Start Cal's fishing challenges after Feng Shui; complete all five records, then check garage and Phoenix rewards separately.",
+      1,
+      0
+    ],
+    [
+      "diablo",
+      "Diablo Roofing Garage",
+      "Reward",
+      "?",
+      "Scan all 112 Ahol Street Art pieces; claim garage and Ahol Blista.",
+      1,
+      0
+    ],
+    [
+      "mcclane",
+      "McClane Garage",
+      "Reward",
+      "Post",
+      "Return to East Hamlet after the story. Original Ganado recovery may depend on choices.",
+      1,
+      0
+    ],
+    [
+      "paradise",
+      "Paradise Garage",
+      "Bonus",
+      "2",
+      "Thrillbillies; Ultimate Edition reward.",
+      1,
+      null
+    ],
+    [
+      "shore",
+      "Shore Court Garage",
+      "Bonus",
+      "3",
+      "Vintage Vice City Pack reward; verify entitlement.",
+      1,
+      null
+    ],
+    [
+      "caledonia",
+      "Caledonia Boulevard Garage",
+      "Bonus",
+      "3",
+      "Eligible GTA+ membership reward.",
+      1,
+      null
+    ]
+  ],
+  "tasks": [
+    [
+      "1",
+      "save1",
+      "Save before Tourist Trap",
+      "Keep a separate Chapter 1 save."
+    ],
+    [
+      "1",
+      "savings",
+      "Family Savings",
+      "Prepare savings before the chapter transition."
+    ],
+    [
+      "1",
+      "house",
+      "Home activities",
+      "Complete home repairs, homecoming errands and meditation early."
+    ],
+    [
+      "1",
+      "unique1",
+      "Unique mission rewards",
+      "Review Don Gone, Pipework, Feng Shui and Day Release reward opportunities."
+    ],
+    [
+      "1",
+      "side1",
+      "Chapter 1 optional jobs",
+      "Get Shirley's Rum, Steal the Scooter, Find the Lost Drugs and Ring the Bell! as soon as available."
+    ],
+    [
+      "1",
+      "fish",
+      "Start Cal's fishing challenges",
+      "Feng Shui starts the activity; later completion is possible."
+    ],
+    [
+      "1",
+      "ganado",
+      "Original Ganado",
+      "Personal cars and upgrades are normally lost at the chapter transition; preserve an early save."
+    ],
+    [
+      "2",
+      "save2",
+      "Save before Checking Out",
+      "Keep a separate save before leaving Starlet Motel."
+    ],
+    [
+      "2",
+      "early",
+      "Early optional activities",
+      "Ambulance Chaser, Overnight Charges necklace and the Delights event after Girl's Trip."
+    ],
+    [
+      "2",
+      "motel",
+      "Motel collectibles",
+      "Check cards and books before leaving; alternative locations may exist."
+    ],
+    [
+      "2",
+      "moses",
+      "Vehicle registration",
+      "Complete Moses; prioritise protected vehicles and verify registration."
+    ],
+    [
+      "2",
+      "daily",
+      "First garage and real estate app",
+      "Complete Daily Driver, verify Port Gellhorn Station Garage."
+    ],
+    [
+      "2",
+      "paradise",
+      "Paradise Garage",
+      "Check Ultimate Edition reward after Thrillbillies if eligible."
+    ],
+    [
+      "3",
+      "save3",
+      "Save before The Cartel Heist",
+      "Save at the start of Chapter 3 and before the heist."
+    ],
+    [
+      "3",
+      "growler",
+      "Vanessa's Growler",
+      "Claim the car and Del Rio Boulevard Garage separately before advancing."
+    ],
+    [
+      "3",
+      "cheetah",
+      "1010 Cheetah",
+      "Read the Snapmatic post as soon as available after Dealer's Choice; finish the five murals and Southside Storage reward."
+    ],
+    [
+      "3",
+      "yago",
+      "Race Against Yago",
+      "Do the timed activity immediately."
+    ],
+    [
+      "3",
+      "halifax",
+      "Dubious Provenance follow-ups",
+      "Review optional follow-ups and unique rewards. Save before making choices."
+    ],
+    [
+      "3",
+      "unique3",
+      "Mission-specific unique rewards",
+      "Review The Missing Link, Safe Word and Bricked Up before starting each mission."
+    ],
+    [
+      "3",
+      "randy",
+      "Randy's Wish List",
+      "Begin after Clonin' Keys, Makin' GS. Do not surrender a rare variant you want to keep."
+    ],
+    [
+      "3",
+      "gold",
+      "Garage purchasing",
+      "Check BuckMe Gold discount and Store n' Bolt availability."
+    ],
+    [
+      "3",
+      "bonuses",
+      "Eligible bonus garages",
+      "Check Shore Court and Caledonia rewards."
+    ],
+    [
+      "4",
+      "save4",
+      "Save before Power Play and Sunset",
+      "Keep separate saves before each mission."
+    ],
+    [
+      "4",
+      "felipe",
+      "Felipe's Impaler '80",
+      "Complete Bad Driver! before Power Play; choose the vehicle reward if desired."
+    ],
+    [
+      "4",
+      "furia",
+      "Dragon Gate Furia",
+      "Watch for the unique guest car outside the Y Hotel during Chapter 4."
+    ],
+    [
+      "4",
+      "unique4",
+      "Mission-specific unique rewards",
+      "Review Headliners, VCIA Takedown, Pilot Pete's first job and Watch It before proceeding."
+    ],
+    [
+      "4",
+      "side4",
+      "Timed optional activities",
+      "Check Shayna's call and Eddie Acosta's invitation as offered."
+    ],
+    [
+      "4",
+      "randyfinish",
+      "Complete Randy's questline",
+      "Finish Delivery Day and verify Tempesta and Domestic Timbers separately."
+    ],
+    [
+      "4",
+      "thompson",
+      "Thompson Court Garage",
+      "Complete Company Cars and confirm both spaces."
+    ],
+    [
+      "4",
+      "squalo",
+      "Eligible Squalo reward",
+      "Check the Ultimate Edition boat during Chapter 4."
+    ],
+    [
+      "5",
+      "save5",
+      "Save before Protective Custody",
+      "Keep a separate save before the final mission chain."
+    ],
+    [
+      "5",
+      "storygarages",
+      "Final story garages",
+      "After Operation Savage Glory verify NE 15th Street and Pegassi Residences."
+    ],
+    [
+      "Post",
+      "mcclane",
+      "McClane Garage",
+      "Return after the story; confirm garage and original vehicle separately."
+    ],
+    [
+      "Post",
+      "remaining",
+      "Outstanding collection goals",
+      "Review vehicle wishlist, garage tracker, map collections and completion checklist."
+    ]
+  ]
+}
