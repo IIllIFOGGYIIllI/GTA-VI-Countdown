@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "description": "Reviewed gameplay evidence only. No location is confirmed automatically by source agreement. Each record must identify its pin, exact current coordinates, dated gameplay evidence URL, method and reviewer note.",
+  "records": {}
+}

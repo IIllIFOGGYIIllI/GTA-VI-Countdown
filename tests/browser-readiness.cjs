@@ -380,6 +380,17 @@ async function main(){
     await page.locator('.atlas-result').filter({hasText:'Extra Report'}).getByRole('button').click();assert.match(await page.locator('#atlas-confidence').textContent(),/community report/);await page.locator('#atlas-quick-mark').click();assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['gang-c']),true);
    }finally{await ctx.close();}
   });
+  await runCase('Evidence dashboard distinguishes source agreement from gameplay confirmation',async()=>{
+   for(const width of [375,1366]){
+    const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+    try{
+     const page=await ctx.newPage(),items=[{key:'verify-a',name:'Verified Fixture A',category:'waink-scans',categoryName:'WAiNK Scans',group:'Collectibles',x:10,y:20,source:'fixture',verification:'game_files',verificationReview:{status:'cross_referenced',maxDisagreement:5}},{key:'verify-b',name:'Conflicting Fixture B',category:'waink-scans',categoryName:'WAiNK Scans',group:'Collectibles',x:100,y:200,source:'fixture',verification:'game_files',verificationReview:{status:'conflicting',maxDisagreement:95}}];
+     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));await page.goto(BASE+'guide-verification.html?pin=verify-b');
+     await page.locator('#verification-report-form').waitFor({state:'visible'});assert.equal(await page.locator('.verify-stat[data-status=confirmed] strong').textContent(),'0');assert.equal(await page.locator('.verify-stat[data-status=conflicting] strong').textContent(),'1');await page.locator('#verification-report-note').fill('Fixture discrepancy');await page.locator('#verification-report-form button[type=submit]').click();await page.waitForFunction(()=>document.getElementById('verification-report-status').textContent.includes('saved in this browser'));assert.equal(await page.locator('.verify-stat[data-status=confirmed] strong').textContent(),'0');assert.equal(await page.evaluate(()=>!!window.VCHMapProgress.read()['verify-b']),false);await page.reload();await page.locator('#verification-report-form').waitFor({state:'visible'});assert.equal(await page.locator('#verification-report-note').inputValue(),'Fixture discrepancy');await assertReadable(page,'verification dashboard');
+     await page.goto(BASE+'guide-collectible-map.html?pin=verify-b');await page.locator('#atlas-accuracy-panel').waitFor({state:'visible'});assert.equal(await page.locator('#atlas-review-status').textContent(),'Conflicting Coordinates');assert.match(await page.locator('#atlas-review-link').getAttribute('href'),/pin=verify-b/);
+    }finally{await ctx.close();}
+   }
+  });
   await runCase('Map pin accuracy and coordinate correction details',async()=>{
    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
    try{

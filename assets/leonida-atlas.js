@@ -160,6 +160,7 @@ function showAccuracy(r){
  if(!r)return;
  const a=accuracy(r);$('atlas-confidence').textContent=a.name;$('atlas-confidence-note').textContent=a.hint;
  $('atlas-confidence').dataset.level=r.verification||'unknown';
+ const review=window.VCHAtlasVerification,reviewStatus=review?.status(r)||'needs_verification';$('atlas-review-status').dataset.status=reviewStatus;$('atlas-review-status').textContent=review?.labels[reviewStatus]||'Needs Verification';$('atlas-review-link').href='./guide-verification.html?pin='+encodeURIComponent(r.key);
  const source=$('atlas-source-pin');source.hidden=!['gtavimap','gtadb','openmap','gta6help'].includes(r.source);
  source.href=r.communityCandidate?'https://gta6.fbritoferreira.com/l/'+encodeURIComponent(r.sourceId)+'/':'https://gta6help.com/map/?place='+encodeURIComponent(r.key);
  const photo=$('atlas-source-photo');let url=null;try{const u=new URL(r.photoUrl||'');if(u.protocol==='https:'&&u.hostname==='gta6help.com'&&u.pathname.startsWith('/images/map/places/'))url=u.href;}catch{}

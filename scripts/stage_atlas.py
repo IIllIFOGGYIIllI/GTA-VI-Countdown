@@ -9,6 +9,7 @@ import sys
 import urllib.request
 from pathlib import Path
 from atlas_reconcile import reconcile
+from atlas_verification import apply_reviews
 URL='https://gta6help.com/map/data/places.json'
 MIN=10000
 FALLBACK='https://raw.githubusercontent.com/clientswebynite-blip/gta6-leonida-data/main/data/map/places.csv'
@@ -105,7 +106,10 @@ def main():
         audit['invalidSecondaryRecords']=secondary['invalid']
         audit['sourceRevision']=secondary['source']
         print('Full atlas reconciliation: '+json.dumps(audit['totals'],sort_keys=True))
-        doc={'schema':1,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':URL,'snapshotSource':actual,'coverageAudit':audit,'attribution':'GTA6Help CC BY 4.0; GTAVIMap by jeanropke, Open GTA 6 Map by fbritoferreira CC BY 4.0; GTA VI Landmarks Data CC BY 4.0. Game artwork belongs to its owners.','items':items}
+        ledger=json.loads((Path(__file__).resolve().parents[1]/'data'/'atlas'/'verification-ledger.json').read_text(encoding='utf-8'))
+        verification_counts=apply_reviews(items,ledger)
+        print('Atlas evidence classification: '+json.dumps(verification_counts,sort_keys=True))
+        doc={'schema':1,'verificationSummary':verification_counts,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':URL,'snapshotSource':actual,'coverageAudit':audit,'attribution':'GTA6Help CC BY 4.0; GTAVIMap by jeanropke, Open GTA 6 Map by fbritoferreira CC BY 4.0; GTA VI Landmarks Data CC BY 4.0. Game artwork belongs to its owners.','items':items}
         temp=path.with_suffix('.tmp')
         temp.write_text(json.dumps(doc,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
         os.replace(temp,path)
@@ -113,7 +117,7 @@ def main():
     except Exception as exc:
         if path.exists():
             old=json.loads(path.read_text(encoding='utf-8'))
-            if old.get('schema')==1 and old.get('source')==URL and old.get('coverageAudit') and len(old.get('items',[]))>=MIN:
+            if old.get('schema')==1 and old.get('source')==URL and old.get('coverageAudit') and old.get('verificationSummary') and len(old.get('items',[]))>=MIN:
                 print(f'::warning::Using validated map snapshot {old["importedAt"]}: {exc}')
                 return
         raise RuntimeError('No complete map snapshot available') from exc

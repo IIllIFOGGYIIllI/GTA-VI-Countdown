@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="app-version" content="7.6.0">
+  <meta name="theme-color" content="#241739">
+  <meta name="description" content="Review every map record and preserve evidence before confirming a location.">
+  <meta property="og:title" content="Location Verification | Vice City Hub">
+  <meta property="og:description" content="Review every map record and preserve evidence before confirming a location.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iillifoggyiilli.github.io/GTA-VI-Countdown/guide-verification.html">
+  <meta name="color-scheme" content="dark">
+  <title>GTA VI Location Verification | Vice City Hub</title>
+  <link rel="canonical" href="https://iillifoggyiilli.github.io/GTA-VI-Countdown/guide-verification.html">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+    <link rel="stylesheet" href="./styles.css?v=2.2.0">
+  <link rel="stylesheet" href="./assets/vice-city-theme.css?v=2.2.0">
+  <link rel="stylesheet" href="./assets/mobile-experience.css?v=2.3.0">
+  <link rel="stylesheet" href="./assets/site-pages.css?v=4.1.0">
+  <link rel="stylesheet" href="./assets/guides.css?v=4.6.0">
+  <link rel="stylesheet" href="./assets/guide-library.css?v=4.7.0">
+  <script src="./assets/site-pages.js?v=4.6.0" defer></script>
+  <script src="./assets/guides.js?v=4.6.0" defer></script>
+  <script src="./assets/guide-library.js?v=4.7.0" defer></script>
+<script src="./assets/companion.js?v=4.9.0" defer></script><link rel="stylesheet" href="./assets/companion.css?v=4.9.1">
+<script src="./assets/no-flushers.js?v=5.7.0" defer></script><link rel="stylesheet" href="./assets/no-flushers.css?v=5.7.0">
+<script src="./assets/player-progress.js?v=6.3.0" defer></script><link rel="stylesheet" href="./assets/player-progress.css?v=5.8.0">
+<link rel="stylesheet" href="./assets/atlas-verification.css?v=7.6.0"><script defer src="./assets/atlas-verification.js?v=7.6.0"></script></head>
+<body data-page="guide-verification">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a href="./" class="brand" aria-label="Vice City Hub home">
+        <span class="brand-symbol">VI</span>
+        <span class="brand-words">Vice City<br><strong>Hub</strong></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./news.html">News</a><a href="./guides.html">Guides</a><a href="./leonida-files.html">Leonida Files</a><a href="./leonida-map.html">Map</a><a href="./media.html">Media</a><a href="./vice-city-history.html">History</a><a href="./story-journal.html">Story Journal</a><a href="./player-hub.html">Player Hub</a><a href="./app.html">The App</a></nav>
+      <details class="site-pages-menu"><summary>Pages</summary><nav aria-label="All website pages"><a href="./index.html">Home</a><a href="./news.html">News</a><a href="./guides.html">Guides</a><a href="./leonida-files.html">Leonida Files</a><a href="./leonida-map.html">Leonida Map</a><a href="./media.html">Media</a><a href="./vice-city-history.html">History</a><a href="./story-journal.html">Story Journal</a><a href="./player-hub.html">Player Hub</a><a href="./app.html">The App</a><a href="./launch-info.html">Launch Information</a><a href="./launch-kit.html">Launch Kit</a><a href="./countdown-archive.html">Launch Archive</a></nav></details>
+      <a class="nav-cta" href="./leonida-files.html#intel"><span class="live-dot" aria-hidden="true"></span><span id="header-state-label">Explore Leonida</span></a>
+    </div>
+  </header>
+  <main id="main" class="guides-page shell"><section class="guide-hero" id="guide-verification" aria-labelledby="verify-title"><span class="guide-eyebrow">VICE CITY HUB / MAP QUALITY</span><h1 id="verify-title">Location Verification</h1><p>Every map record is classified by its evidence. A matching source is not proof of an in-game location.</p><div class="guide-hero-links"><a href="./guide-collectible-map.html">Interactive Map</a><a href="./guide-map-coverage.html">Source Coverage</a></div></section><div class="guide-articles"><article class="guide-article" id="verification-dashboard"><h2>Verification Overview</h2><p id="verification-load" role="status">Loading evidence records…</p><button id="verification-retry" type="button" class="guide-btn" hidden>Retry</button><div id="verification-stats" class="verify-stats"></div><p>Confirmed In-Game requires reviewed gameplay evidence matching the current coordinates. Cross-Referenced means a named match within 15 metres, not independent verification. Differences greater than 50 metres are flagged. Single-source and ambiguous locations remain unverified.</p><details><summary>Verification by Category</summary><div class="guide-table-wrap"><table class="verify-table"><thead><tr><th>Category</th><th>Records</th><th>Confirmed</th><th>Cross-Referenced</th><th>Conflicting</th><th>Needs Verification</th><th>Reported Incorrect</th></tr></thead><tbody id="verification-category-body"></tbody></table></div></details></article><article class="guide-article" id="verification-directory"><h2>Location Evidence Directory</h2><div class="verify-controls"><label>Search Locations<input type="search" id="verification-search" placeholder="Name, pin ID or area"></label><label>Evidence Status<select id="verification-filter"><option value="">All Statuses</option><option value="confirmed">Confirmed In-Game</option><option value="cross_referenced">Cross-Referenced</option><option value="conflicting">Conflicting Coordinates</option><option value="needs_verification">Needs Verification</option><option value="reported_incorrect">Reported Incorrect</option></select></label><label>Category<select id="verification-category"><option value="">All Categories</option></select></label><label class="verify-check"><input id="verification-local-only" type="checkbox"> My Local Reports Only</label></div><div class="verify-actions"><button id="verification-export" type="button" class="guide-btn">Export Evidence Reports</button><span id="verification-report-count">0 local evidence reports</span></div><form id="verification-report-form" class="verify-report" hidden><h3>Record Location Evidence</h3><p id="verification-selected"></p><label>Observation<select id="verification-report-kind"><option value="incorrect">Incorrect Position</option><option value="found">Found at Listed Position</option><option value="missing">Not Found / Missing</option><option value="access">Access or Requirement Details</option><option value="duplicate">Possible Duplicate</option></select></label><label>Observations<textarea id="verification-report-note" rows="4" required maxlength="2000" placeholder="Describe the exact in-game location, chapter, access requirements or discrepancy."></textarea></label><label>Evidence Link or Screenshot Reference<input id="verification-report-evidence" maxlength="1000" placeholder="URL or screenshot filename"></label><p id="verification-report-status" role="status"></p><div class="verify-actions"><button type="submit" class="guide-btn">Save Local Report</button><button id="verification-report-close" type="button" class="guide-btn">Close Report</button></div><small>Reports remain in this browser until exported and reviewed. They do not change global verification or completion progress.</small></form><div id="verification-results" class="verify-records"></div><div class="verify-pagination"><button id="verification-prev" type="button" class="guide-btn" disabled>Previous</button><span id="verification-page" role="status"></span><button id="verification-next" type="button" class="guide-btn" disabled>Next</button></div></article></div></main>
+  <nav class="mobile-tabbar" aria-label="Mobile quick navigation">
+    <a href="./index.html" class="mobile-tab-link" data-section="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Home</span></a>
+    <a href="./news.html" class="mobile-tab-link" data-section="news"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h8M8 15h5"/></svg><span>News</span></a>
+    <a href="./leonida-map.html" class="mobile-tab-link" data-section="leonida-map"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a>
+    <a href="./media.html" class="mobile-tab-link" data-section="media"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 3 3-3 5 5"/></svg><span>Media</span></a>
+    <a href="./player-hub.html" class="mobile-tab-link" data-section="player-hub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Player Hub</span></a>
+  </nav>
+  <footer class="footer"><div class="shell"><div class="footer-main"><div><a href="./" class="footer-brand">Vice City Hub</a><p>Wish you were here. No spoilers, only sunsets.</p></div><div class="footer-links"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./spoilers.html">Spoiler Policy</a><a href="https://github.com/IIllIFOGGYIIllI/GTA-VI-Countdown/issues" target="_blank" rel="noopener noreferrer">Feedback ↗</a></div></div><div class="footer-bottom"><span>© <span id="current-year">2026</span> Vice City Hub · v4.6.0 · Unofficial fan project.</span><span>Grand Theft Auto VI and associated marks belong to Rockstar Games / Take-Two Interactive. Not affiliated or endorsed.</span></div></div></footer>
+  <div class="toast" role="status" id="toast" hidden></div>
+</body>
+</html>
