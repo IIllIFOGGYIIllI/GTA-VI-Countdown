@@ -104,3 +104,5 @@
 .atlas-workspace .atlas-category-option span,.atlas-workspace .atlas-picker-option-name{min-width:0;word-break:normal;overflow-wrap:break-word}
 .atlas-workspace .atlas-pin-shortcut{flex-wrap:wrap}.atlas-workspace .atlas-pin-shortcut span{flex:1 1 120px;min-width:0;overflow-wrap:break-word}
 .atlas-workspace .atlas-category-option small{flex:none}.atlas-workspace .atlas-route-stop{word-break:normal;overflow-wrap:break-word}
+
+#atlas-accuracy-panel{margin-top:9px;border-top:1px solid #a6a1c644;padding-top:9px}#atlas-accuracy-panel[hidden]{display:none!important}#atlas-confidence{color:#a8fff0;font-size:14px}#atlas-confidence[data-level=screenshot_derived],#atlas-confidence[data-level=description_derived],#atlas-confidence[data-level=external_dataset]{color:#ffd49a}#atlas-confidence-note{font-size:13px;color:#d7d0df;line-height:1.4}.atlas-accuracy-actions{display:flex;flex-wrap:wrap;gap:6px}.atlas-accuracy-actions .guide-btn{min-height:36px;font-size:12px;padding:7px 10px}#atlas-location-report{font-size:12px;white-space:pre-wrap;overflow-wrap:break-word;color:#a8fff0}#atlas-location-report:empty{display:none}

@@ -25,7 +25,7 @@ def normalize(data):
         if not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and -16384<=v<=16384 for v in (x,y)):
             raise ValueError('Invalid game coordinates: '+k)
         seen.add(k)
-        fields=('key','name','category','categoryName','group','x','y','area','near','note','source','verification','lastChecked')
+        fields=('key','name','category','categoryName','group','x','y','area','near','note','source','verification','lastChecked','mapUrl','pageUrl','photoUrl')
         row={f:r.get(f) for f in fields}
         for f in ('name','category','categoryName','group','source'):
             if not isinstance(row[f],str) or not row[f]:

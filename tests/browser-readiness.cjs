@@ -372,6 +372,20 @@ async function main(){
     assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Map pin accuracy and coordinate correction details',async()=>{
+   const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage(),items=[{key:'approx-test',name:'Approximate Store',category:'casual-street',categoryName:'Clothing Stores',group:'Shops',x:10,y:20,source:'gta6help',verification:'screenshot_derived',photoUrl:'https://gta6help.com/images/map/places/test.webp'}];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));
+    await page.goto(BASE+'guide-collectible-map.html?pin=approx-test');
+    await page.locator('#atlas-accuracy-panel').waitFor({state:'visible'});
+    assert.equal(await page.locator('#atlas-confidence').textContent(),'Approximate location');
+    assert.match(await page.locator('#atlas-confidence-note').textContent(),/city block/);
+    assert.equal(await page.locator('#atlas-source-photo').getAttribute('href'),items[0].photoUrl);
+    assert.match(await page.locator('#atlas-source-pin').getAttribute('href'),/place=approx-test/);
+    assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['approx-test']===true),false);
+   }finally{await ctx.close();}
+  });
   await runCase('WAiNK scans can be marked and undone directly on map',async()=>{
    for(const width of [375,1366]){
     const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
