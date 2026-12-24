@@ -1,0 +1,713 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-24",
+  "guides": [
+    {
+      "name": "Vice Got a Price!",
+      "category": "Platinum",
+      "when": "After all other trophies",
+      "steps": [
+        "Use Not Earned Only to find outstanding trophies.",
+        "Finish the remaining 54 trophies; the Platinum unlocks automatically."
+      ],
+      "tip": "No separate Platinum objective.",
+      "link": "guide-progress.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Just Like Paradise",
+      "category": "Story",
+      "when": "Chapter 1",
+      "steps": [
+        "Follow the opening story through Gone Fishing."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "mission-gone-fishing.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Paradise Lost",
+      "category": "Story",
+      "when": "Start of Chapter 2",
+      "steps": [
+        "Finish Chapter 1 and continue into the next chapter.",
+        "Complete What's in the Bag? if the trophy has not appeared."
+      ],
+      "tip": "No separate optional task.",
+      "link": "guide-chapter-2.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Tits Ass Drug Money",
+      "category": "Story",
+      "when": "Start of Chapter 3",
+      "steps": [
+        "Advance through Chapter 2.",
+        "Continue through Welcome to Vice City."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-3.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Vice City, Baby!",
+      "category": "Story",
+      "when": "Early Chapter 4",
+      "steps": [
+        "Finish Chapter 3.",
+        "Continue through Ocean Beach and Another Life."
+      ],
+      "tip": "It may appear after the chapter transition.",
+      "link": "guide-chapter-4.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Top Of The World, Ma",
+      "category": "Story",
+      "when": "End of Chapter 4",
+      "steps": [
+        "Progress the main story through Starting From Zero."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-4.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "You Gotta Know When to Get Off",
+      "category": "Story",
+      "when": "Chapter 5",
+      "steps": [
+        "Finish the final main story mission."
+      ],
+      "tip": "Keep a separate save before the finale if you want to revisit choices.",
+      "link": "guide-chapter-5.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Trust",
+      "category": "Story",
+      "when": "Chapter 2",
+      "steps": [
+        "Complete Breakfast Run during the main story."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-2.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Break the Bank",
+      "category": "Story",
+      "when": "Chapter 3",
+      "steps": [
+        "Follow the story until The Cartel Heist is completed."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-3.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Family Matters",
+      "category": "Story",
+      "when": "Chapter 4",
+      "steps": [
+        "Complete Child's Play."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-4.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "DWNFALL",
+      "category": "Story",
+      "when": "Chapter 4",
+      "steps": [
+        "Complete Headliners."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-4.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Hi-Jacked",
+      "category": "Story",
+      "when": "Chapter 4",
+      "steps": [
+        "Complete VCIA Takedown."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-4.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Snow Storm",
+      "category": "Story",
+      "when": "Chapter 5",
+      "steps": [
+        "Complete Operation Savage Glory."
+      ],
+      "tip": "Automatic story unlock.",
+      "link": "guide-chapter-5.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "A Long Road",
+      "category": "Completion",
+      "when": "Post-story checklist",
+      "steps": [
+        "Open Progress > Stats > 100% Completion after the finale.",
+        "Use the Hub's requirement tracker to work through unfinished categories."
+      ],
+      "tip": "Prioritise required totals over clearing every map marker.",
+      "link": "guide-completion.html#completion-master",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Cunning Stunts",
+      "category": "Activities",
+      "when": "Free roam",
+      "steps": [
+        "Complete 250 qualifying stunts across the four stunt types.",
+        "Use the map to group nearby locations into a route."
+      ],
+      "tip": "Continue to 300 for 100% completion.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Master of None",
+      "category": "Activities",
+      "when": "Free roam",
+      "steps": [
+        "Work through all nine activity categories in the game’s Progress menu.",
+        "Check off any category that has not registered."
+      ],
+      "tip": "Combine this with your 100% run; complete each stunt type if the trophy remains locked.",
+      "link": "guide-completion.html#completion-master",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": "Sources differ on individual subrequirements; the conservative approach is to finish every listed activity and stunt type."
+    },
+    {
+      "name": "The Shootist",
+      "category": "Activities",
+      "when": "After range access",
+      "steps": [
+        "Purchase the waiver at Griffin and Rodgers Ranch.",
+        "Earn gold in all 42 scored challenges: 18 at Griffin and 24 at Rodgers."
+      ],
+      "tip": "Skip unscored free-fire practice.",
+      "link": "guide-challenges.html",
+      "source": "https://gtanswers.com/guides/shooting-ranges-and-gold-medals/",
+      "note": ""
+    },
+    {
+      "name": "Top Fun",
+      "category": "Activities",
+      "when": "After drone races unlock",
+      "steps": [
+        "Find all 14 Top Fun locations.",
+        "Win a race at each venue."
+      ],
+      "tip": "Track venues separately from individual race variants.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/top-fun-drone-races/",
+      "note": ""
+    },
+    {
+      "name": "Earn Cash, Not Kudos",
+      "category": "Activities",
+      "when": "After races unlock",
+      "steps": [
+        "Win races at 20 distinct events.",
+        "Check the in-game race list before repeating an event."
+      ],
+      "tip": "Choose the easier routes first; repeated wins do not advance the distinct-event target.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/racing-and-race-challenges/",
+      "note": ""
+    },
+    {
+      "name": "Baited My Tackle",
+      "category": "Side Missions",
+      "when": "Chapter 1, after Feng Shui",
+      "steps": [
+        "Wait for Cal's fishing invitation.",
+        "Visit the marked fishing activity west of Key Lento and beat Cal."
+      ],
+      "tip": "Use the fishing guide for lure and reeling advice.",
+      "link": "mission-bigger-fish.html",
+      "source": "https://gtanswers.com/guides/fishing-guide/",
+      "note": ""
+    },
+    {
+      "name": "Stick Fiddler",
+      "category": "Activities",
+      "when": "From Chapter 1",
+      "steps": [
+        "Play one of the games available on the home TV or an arcade cabinet.",
+        "Finish the chosen game's levels."
+      ],
+      "tip": "A full completion is safer than relying on a reported start-and-quit shortcut.",
+      "link": "guide-challenges.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": "Guides disagree on whether simply starting a game counts; finish one to satisfy the stated trophy requirement."
+    },
+    {
+      "name": "Road to Rehabilitation",
+      "category": "Side Missions",
+      "when": "Chapter 3 · Lucia",
+      "steps": [
+        "Follow Andy's Cellerica job markers as Lucia.",
+        "Finish the chain with Puff Puff Pass."
+      ],
+      "tip": "Switch to Lucia if the contact does not appear.",
+      "link": "guide-missions.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "This Was No Boat Accident",
+      "category": "Side Missions",
+      "when": "Chapter 3 follow-up",
+      "steps": [
+        "Complete Kenton's dive objectives and contact him.",
+        "Return to the shop for Maritime Dispute when it becomes available."
+      ],
+      "tip": "Kenton's temporary absence in Chapter 2 is not necessarily a bug.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "The Lone Rider",
+      "category": "Side Missions",
+      "when": "Chapter 2 · after Coffee Break",
+      "steps": [
+        "Visit the Thrillbilly Mud Club.",
+        "Follow Billy's jobs through Hometown Heroes."
+      ],
+      "tip": "Complete the whole chain, not just the vehicle reward.",
+      "link": "guide-missions.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Strangers & Freaks",
+      "category": "Side Missions",
+      "when": "Free roam",
+      "steps": [
+        "Finish eight eligible stranger questlines.",
+        "Use the trophy counter to confirm each complete strand."
+      ],
+      "tip": "Prioritise Kirk, Kyle, Alvan, Yago, Pilot Pete, Dr. Merle, Freddie, Papa Audacity or Dodos Rising; ordinary contacts are not equivalent.",
+      "link": "guide-missions.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Supply & Demand",
+      "category": "Side Missions",
+      "when": "Chapter 3 · Key Cloner",
+      "steps": [
+        "Open Randy's vehicle wishlist and deliver requested cars.",
+        "Complete his follow-up jobs through Delivery Day."
+      ],
+      "tip": "Scan cars before delivery to check the wishlist match.",
+      "link": "guide-vehicles.html#acquisition-planner",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Spin On This!",
+      "category": "Side Missions",
+      "when": "Chapter 3 · Jason",
+      "steps": [
+        "Complete the story prerequisite Here, Kitty Kitty.",
+        "Clear Tyrone's lab objectives and finish Spin On This."
+      ],
+      "tip": "Use Jason for the quest chain.",
+      "link": "guide-missions.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Positive Mental Attitude",
+      "category": "Activities",
+      "when": "Chapter 1 onwards",
+      "steps": [
+        "Complete Lucia's introductory meditation if available.",
+        "Visit the eight repeatable sites with each protagonist.",
+        "Finish the couple's summit session once it appears."
+      ],
+      "tip": "Track all 18 sessions in the in-game meditation collection.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/meditation-locations-and-focus/",
+      "note": "Sources differ on whether missing the original tutorial matters; a Chapter 2 backup tutorial is reported. Do not assume the trophy is lost."
+    },
+    {
+      "name": "Fair Game",
+      "category": "Side Missions",
+      "when": "Chapter 2 · Jason",
+      "steps": [
+        "Begin Bret's Veteran Hunted quest.",
+        "Follow a unique-animal tip and complete Bret's requested photo and collection hand-off."
+      ],
+      "tip": "Check the unique-animal objective rather than hunting random animals.",
+      "link": "guide-wildlife.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Don't Touch My Deck",
+      "category": "Collectibles",
+      "when": "Free roam",
+      "steps": [
+        "Select three card sets and collect their missing cards.",
+        "Confirm each complete set in your collection menu."
+      ],
+      "tip": "Finish one set at a time rather than gathering random cards.",
+      "link": "guide-collection-sets.html",
+      "source": "https://gtanswers.com/guides/collectible-cards/",
+      "note": ""
+    },
+    {
+      "name": "You WAiNKer!",
+      "category": "Collectibles",
+      "when": "After WAiNK unlocks",
+      "steps": [
+        "Scan 100 distinct qualifying environmental locations.",
+        "Use the map to group nearby landmarks and other scannable objects."
+      ],
+      "tip": "Vehicle scans have a separate trophy.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "One Last Thing",
+      "category": "Completion",
+      "when": "Free roam",
+      "steps": [
+        "Open Progress > Challenges.",
+        "Finish 50 different challenges."
+      ],
+      "tip": "Leave harder challenges until you have checked what naturally completed.",
+      "link": "guide-challenges.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Hot Together",
+      "category": "Crime & Money",
+      "when": "Chapter 2 · partner free roam",
+      "steps": [
+        "Bring your partner along for an eligible in-game wanted-level event.",
+        "Escape the four-star pursuit with both protagonists."
+      ],
+      "tip": "Combine with the Chapter 4 bank-vault activity rather than starting a separate pursuit.",
+      "link": "guide-money-police.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Retail Therapy",
+      "category": "Crime & Money",
+      "when": "Chapter 2 onwards",
+      "steps": [
+        "Invite your partner.",
+        "Complete three consecutive in-game shop robberies while the wanted level remains active."
+      ],
+      "tip": "Choose a cluster of eligible shops in the game.",
+      "link": "guide-money-police.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Whip It Good",
+      "category": "Collectibles",
+      "when": "After WAiNK unlocks",
+      "steps": [
+        "Use WAiNK to scan 100 distinct vehicles.",
+        "Check your vehicle discovery list for missing models."
+      ],
+      "tip": "Scan traffic at a busy road instead of collecting every car.",
+      "link": "guide-vehicles.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Gunslinger",
+      "category": "Activities",
+      "when": "After Combat Focus unlocks",
+      "steps": [
+        "Enter an in-game gang encounter with a full Focus meter.",
+        "Defeat five eligible enemies during a single Combat Focus activation."
+      ],
+      "tip": "Improve Focus through activities first if the window is too short.",
+      "link": "guide-controls.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Catch Me If You Can",
+      "category": "Exploration",
+      "when": "Free roam",
+      "steps": [
+        "Visit Vice City International Airport in-game.",
+        "Board a passenger aircraft at a departure gate and fly away from the airport."
+      ],
+      "tip": "Gates E3/E4 are reported as convenient options.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Challenging Tank",
+      "category": "Exploration",
+      "when": "Free roam",
+      "steps": [
+        "Visit Mile Zero Air Station in-game.",
+        "Enter a military tank and complete the trophy's in-game combat condition."
+      ],
+      "tip": "Use a separate game save before entering the base.",
+      "link": "guide-collectible-map.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Sneakthief",
+      "category": "Crime & Money",
+      "when": "Chapter 3 · Snap Gun",
+      "steps": [
+        "Finish Yasmani's introduction to jewellery jobs.",
+        "Complete one jewellery robbery using its undetected approach."
+      ],
+      "tip": "Check the game's stealth objective and leave without triggering an alarm.",
+      "link": "guide-money-police.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Maximum Withdrawal",
+      "category": "Crime & Money",
+      "when": "Chapter 4 · bank vaults",
+      "steps": [
+        "Unlock the large bank-job activity through the optional story contact.",
+        "Complete five distinct bank vault jobs and escape in-game."
+      ],
+      "tip": "Finish all eight later for the 100% checklist.",
+      "link": "guide-completion.html#completion-master",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "A Classic Blitz Play",
+      "category": "Crime & Money",
+      "when": "Chapter 4 easiest",
+      "steps": [
+        "Complete That's Where The Money Is… and its armoured-truck-related objective.",
+        "Escape the in-game pursuit."
+      ],
+      "tip": "The bank-vault introduction can count, so check this before attempting a separate truck event.",
+      "link": "guide-money-police.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "The Goodtime State",
+      "category": "Exploration",
+      "when": "Free roam",
+      "steps": [
+        "Use an aircraft to reveal unexplored parts of Leonida.",
+        "Inspect the map for any remaining fog and revisit those regions."
+      ],
+      "tip": "Sweep the outer edges before checking inland gaps.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Pest Control",
+      "category": "Crime & Money",
+      "when": "Free roam",
+      "steps": [
+        "Complete an eligible gang operation for each of the nine gangs.",
+        "Check Progress > Gangs for missing groups."
+      ],
+      "tip": "All 39 operations are relevant to 100%, but one per gang is enough here.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "In The Beginning…",
+      "category": "Quick Unlocks",
+      "when": "Free roam",
+      "steps": [
+        "Visit the Ocean View Rooftop Bar on Ocean Beach.",
+        "Purchase and drink an Apple Martini at the bar."
+      ],
+      "tip": "This is a standalone trophy; no chain is required.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Capital Offense",
+      "category": "Quick Unlocks",
+      "when": "Chapter 3 · Key Cloner",
+      "steps": [
+        "Unlock the Key Cloner through Randy's introduction.",
+        "Use the blue Banshee at the south Vice City showroom for the specified in-game exit stunt."
+      ],
+      "tip": "Use the exact vehicle rather than another car.",
+      "link": "guide-vehicles.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Let's Go Bowling",
+      "category": "Crime & Money",
+      "when": "Chapter 2",
+      "steps": [
+        "Complete the Kingpin Bowling objective in Port Gellhorn.",
+        "Collect the watch, unique shotgun and safe reward; finish the escape."
+      ],
+      "tip": "Check the robbery's listed valuables before leaving.",
+      "link": "guide-collectible-map.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Personal Best",
+      "category": "Activities",
+      "when": "Chapter 2 · both protagonists",
+      "steps": [
+        "Train Jason and Lucia at a fitness club.",
+        "Continue until both Strength stats reach their maximum."
+      ],
+      "tip": "Work out together to advance both characters.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "Actions Speak Louder",
+      "category": "Completion",
+      "when": "Throughout the game",
+      "steps": [
+        "Enable Criminal Profile notifications.",
+        "Track 500 qualifying choices using the trophy progress counter."
+      ],
+      "tip": "Let this accumulate naturally; avoid deliberately becoming Irredeemable.",
+      "link": "guide-progress.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Bad Luck, I Guess",
+      "category": "Crime & Money",
+      "when": "Chapter 3 · Lucia",
+      "steps": [
+        "After unlocking Payday Loans, revisit the Little Cuba store as Lucia alone.",
+        "Complete the in-game robbery and leave the pursuit on foot."
+      ],
+      "tip": "Use the same store as the prologue, without Jason.",
+      "link": "guide-money-police.html",
+      "source": "https://gtanswers.com/guides/trophies/",
+      "note": ""
+    },
+    {
+      "name": "The Truth Is Out There",
+      "category": "Quick Unlocks",
+      "when": "Free roam · after 2 am",
+      "steps": [
+        "Visit the road northwest of Starlet Motel alone at night.",
+        "When the unusual roadside event appears, follow the encounter and finish its assistance objective."
+      ],
+      "tip": "If the event is absent, return another night.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/ufo-alien-questline/",
+      "note": ""
+    },
+    {
+      "name": "Ten Pin",
+      "category": "Quick Unlocks",
+      "when": "Free roam",
+      "steps": [
+        "Use a motorbike's in-game melee attack mechanic.",
+        "Register ten qualifying hits within one minute."
+      ],
+      "tip": "Use the game's trophy tracking to confirm the count.",
+      "link": "guide-collectible-map.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Dime on the Dollar",
+      "category": "Crime & Money",
+      "when": "Chapter 3 onwards",
+      "steps": [
+        "Unlock the marked-bill system through story progression.",
+        "Deliver a cumulative $250,000 in eligible marked bills to your game contacts."
+      ],
+      "tip": "Combine this with the bank jobs required for 100%.",
+      "link": "guide-money-police.html",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    },
+    {
+      "name": "Treat Yo Self",
+      "category": "Quick Unlocks",
+      "when": "Free roam",
+      "steps": [
+        "Spend a cumulative $100,000 at qualifying in-game shops.",
+        "Buy useful equipment and modifications as part of normal progression."
+      ],
+      "tip": "Do not spend money twice if you already need the purchases elsewhere.",
+      "link": "guide-money-police.html",
+      "source": "https://gtanswers.com/guides/misc-trophies-cleanup-guide/",
+      "note": ""
+    },
+    {
+      "name": "Little Boxes",
+      "category": "Collection",
+      "when": "Chapter 2 · after Daily Driver",
+      "steps": [
+        "Open Vice City Real Estate on the in-game phone.",
+        "Purchase its eight garage listings."
+      ],
+      "tip": "The trophy does not require the other unlockable or entitlement garages.",
+      "link": "guide-properties.html#garage-tracker",
+      "source": "https://gtanswers.com/guides/safehouses-and-garages/",
+      "note": ""
+    },
+    {
+      "name": "On the Spot",
+      "category": "Collection",
+      "when": "Chapter 2 · Scooter Bros",
+      "steps": [
+        "Unlock Scooter Bros and obtain enough parking capacity.",
+        "Register ten vehicles using the game's registration service."
+      ],
+      "tip": "Choose inexpensive eligible vehicles if you only need the trophy.",
+      "link": "guide-properties.html#garage-tracker",
+      "source": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap",
+      "note": ""
+    }
+  ]
+}

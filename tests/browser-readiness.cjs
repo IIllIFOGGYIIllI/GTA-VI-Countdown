@@ -440,10 +440,11 @@ async function main(){
     const page=await ctx.newPage();
     await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));
     await page.route('**/data/knowledge/trophies.json',r=>r.fulfill({json:{schema:1,importedAt:'test',license:'test',rows:[{id:'t1',name:'Example Trophy',group:'Bronze',fields:{description:'Example requirement',grade:'bronze',gamerscore:0,hidden:false,missable:false,spoiler:false,url:'https://example.com/trophy'}},{id:'t2',name:'Another Trophy',group:'Silver',fields:{description:'Another requirement'}}]}}));
+    await page.route('**/data/trophy-guides.json',r=>r.fulfill({json:{schema:1,guides:[{name:'Example Trophy',category:'Quick Unlocks',when:'Free roam',steps:['Finish the example objective.'],tip:'Use the example shortcut.',link:'guide-progress.html',source:'https://example.com/guide'}]}}));
     await page.goto(BASE+'guide-all-trophies.html');
     const check=page.getByRole('checkbox',{name:'Earned Example Trophy',exact:true});
     await check.waitFor({state:'visible'});
-    assert.equal(await page.locator('#record-t1 details').evaluate(e=>e.open),false);assert.ok(await page.getByText('Example requirement',{exact:true}).isVisible());await page.locator('#record-t1 details summary').click();assert.ok(await page.getByText('Not Missable',{exact:true}).isVisible());assert.equal(await page.locator('#record-t1').getByText('false',{exact:true}).count(),0);
+    assert.equal(await page.locator('#record-t1 details').evaluate(e=>e.open),false);assert.ok(await page.getByText('Example requirement',{exact:true}).isVisible());await page.locator('#record-t1 details summary').click();assert.ok(await page.getByText('Not Missable',{exact:true}).isVisible());assert.ok(await page.getByText('Finish the example objective.',{exact:true}).isVisible());assert.ok(await page.getByText('Use the example shortcut.',{exact:true}).isVisible());assert.equal(await page.locator('#record-t1').getByText('false',{exact:true}).count(),0);
     await check.check();
     assert.ok((await page.locator('#knowledge-progress-panel').textContent()).includes('1 / 2 Earned'));
     await page.reload();await check.waitFor({state:'visible'});assert.equal(await check.isChecked(),true);

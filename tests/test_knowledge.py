@@ -29,6 +29,18 @@ class KnowledgeTests(unittest.TestCase):
         kb.restore_trophy_names(rows)
         with self.assertRaises(ValueError):
             kb.restore_trophy_names([{'name':'Hidden trophy 1','fields':{'slug':'hidden-1','description':'Incorrect objective'}}])
+    def test_trophy_unlock_guide_coverage(self):
+        doc=json.loads((ROOT/'data/trophy-guides.json').read_text())
+        guides=doc['guides']
+        self.assertEqual(len(guides),55)
+        self.assertEqual(len({g['name'] for g in guides}),55)
+        for guide in guides:
+            self.assertTrue(guide['steps'] and guide['tip'] and guide['when'])
+            self.assertTrue(guide['source'].startswith('https://'))
+            self.assertTrue((ROOT/guide['link'].split('#')[0]).is_file())
+        hidden=json.loads((ROOT/'data/trophy-names.json').read_text())['names']
+        self.assertTrue({entry['name'] for entry in hidden.values()} <= {g['name'] for g in guides})
+        self.assertIn('./data/trophy-guides.json',(ROOT/'sw.js').read_text())
     def test_all_catalogues_deploy_and_spoiler_safe(self):
         config=kb.CONFIG['catalogues']
         self.assertEqual(len(config),15)

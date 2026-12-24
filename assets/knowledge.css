@@ -14,3 +14,23 @@
 .knowledge-trophies .knowledge-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 @media(max-width:1050px){.knowledge-trophies .knowledge-list{grid-template-columns:1fr}}
 @media(max-width:480px){.knowledge-row{grid-template-columns:minmax(0,1fr)!important}.knowledge-mark{justify-self:start}.knowledge-record .knowledge-facts-grid{grid-template-columns:1fr}.knowledge-facts-grid dd{grid-column:1}}
+
+/* Trophy unlock guide: compact collapsed cards, full-width focused reading */
+.knowledge-trophies .knowledge-list{grid-template-columns:minmax(0,1fr)}
+.knowledge-trophies .knowledge-row{align-items:center!important}
+.knowledge-trophies .knowledge-details>summary{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;min-height:40px;border-radius:8px;background:#243449;color:#9effeb;font-weight:700;list-style:none}
+.knowledge-trophies .knowledge-details>summary::-webkit-details-marker{display:none}
+.knowledge-trophies .knowledge-details>summary::after{content:'+';font-size:20px}
+.knowledge-trophies .knowledge-details[open]>summary::after{content:'−'}
+.knowledge-trophies .knowledge-details[open]{padding-bottom:4px}
+.trophy-guide-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.trophy-guide-meta span{font-size:12px;font-weight:650;border:1px solid #a6a1c655;padding:6px 9px;border-radius:6px;color:#d9e1ee}
+.trophy-guide-steps{padding-left:24px!important;margin:8px 0 14px!important}
+.trophy-guide-steps li{padding-left:5px;line-height:1.55!important}
+.knowledge-trophies .knowledge-details h4{font-size:16px;color:#fff2e7;margin:14px 0 6px}
+.trophy-guide-tip,.trophy-guide-warning{padding:12px 14px;background:#223943;border-left:3px solid #70f4e2;border-radius:7px;margin:12px 0;color:#e1f6f3}
+.trophy-guide-warning{background:#3b302c;border-color:#f0bc7c;color:#ffe2bd}
+.trophy-guide-tip strong,.trophy-guide-warning strong{font-size:13px}.trophy-guide-tip p,.trophy-guide-warning p{font-size:14px!important;margin:4px 0 0!important}
+.trophy-guide-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 4px}
+.knowledge-trophies .knowledge-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+@media(max-width:480px){.knowledge-trophies .knowledge-row{grid-template-columns:minmax(0,1fr)!important}.knowledge-trophies .knowledge-mark{justify-self:stretch}.trophy-guide-actions a{max-width:100%}}
