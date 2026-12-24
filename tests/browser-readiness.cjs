@@ -313,6 +313,23 @@ async function main(){
     assert.equal(result.found['test-collectible'],true);assert.equal(result.found.oldPin,true);assert.equal(result.unrelated,null);assert.equal(result.trophies.t1,true);assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('WAiNK scans can be marked and undone directly on map',async()=>{
+   for(const width of [375,1366]){
+    const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+    try{
+     const page=await ctx.newPage(),items=[{key:'scan-test-a',name:'Test Landmark',group:'Collectibles',category:'waink-scans',categoryName:'WAiNK scans',x:10,y:20,source:'fixture',verification:'game_files'},{key:'scan-test-b',name:'Second Landmark',group:'Collectibles',category:'waink-scans',categoryName:'WAiNK scans',x:100,y:200,source:'fixture',verification:'game_files'}];
+     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false}}));await page.route('https://raw.githubusercontent.com/rolux/gtadb.org/**',r=>r.abort());
+     await page.goto(BASE+'guide-collectible-map.html?pin=scan-test-a&category=waink-scans&remaining=1');
+     const button=page.locator('#atlas-quick-mark');await button.waitFor({state:'visible'});assert.equal(await button.textContent(),'Mark Scanned');
+     await button.click();assert.equal(await button.textContent(),'Undo Scan');assert.match(await page.locator('#atlas-mark-feedback').textContent(),/Saved/);
+     assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['scan-test-a']),true);assert.equal(await page.evaluate(()=>window.VCHMapProgress.count('waink')),1);
+     await button.click();assert.equal(await button.textContent(),'Mark Scanned');assert.equal(await page.evaluate(()=>window.VCHMapProgress.count('waink')),0);
+     await button.click();await page.goto(BASE+'guide-collectible-directory.html?category=waink-scans');
+     await page.locator('#player-location-list input[type=checkbox]').first().waitFor({state:'visible'});assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['scan-test-a']),true);
+     await page.goto(BASE+'guide-collectible-map.html?pin=scan-test-a');await button.waitFor({state:'visible'});assert.equal(await button.textContent(),'Undo Scan');
+    }finally{await ctx.close();}
+   }
+  });
   await runCase('Map-first desktop workspace and mobile filter collapse',async()=>{
    for(const width of [375,1366]){
     const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
