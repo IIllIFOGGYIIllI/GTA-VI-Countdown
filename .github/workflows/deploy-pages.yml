@@ -18,7 +18,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
@@ -71,6 +71,23 @@ jobs:
           python3 -m json.tool data/official-guide.json > /dev/null
           python3 -m json.tool data/screenshots.json > /dev/null
           python3 -m json.tool manifest.webmanifest > /dev/null
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install browser QA dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Require responsive browser verification before publication
+        run: |
+          node tests/companion-browser.cjs
+          node tests/browser-readiness.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: prepublish-browser-screenshots
+          path: browser-screenshots/
+          if-no-files-found: ignore
       - name: Prepare minimal static site
         run: |
           mkdir -p dist

@@ -15,7 +15,7 @@ body.vch-polished{color:var(--vch-copy);color-scheme:dark}
 .vch-polished .guide-directory-card h3{font:700 23px/1.2 'VCH Barlow',system-ui,sans-serif}
 .vch-polished .guide-article:not(.atlas-article){padding:clamp(15px,2.5vw,28px)}
 .vch-polished :is(.guide-article,.field-card,.knowledge-directory-card,.cloud-card) p{font-size:15px}
-.vch-polished :is(.guide-btn,.guide-reveal-btn,.guide-hero-links a,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.field-hero-actions a,.map-first-links a,.update-check){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:10px 14px;border-radius:9px;font:600 14px/1.25 'VCH Barlow',system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
+ .vch-polished :is(.guide-reveal-btn,.guide-hero-links a,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.field-hero-actions a,.map-first-links a,.update-check){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:10px 14px;border-radius:9px;font:600 14px/1.25 'VCH Barlow',system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
 .vch-polished :is(.guide-btn,.guide-reveal-btn,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.map-first-links a){background:#213449;border:1px solid #76d9cc65;color:#b6fff2}
 .vch-polished :is(.guide-btn,.guide-reveal-btn,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.map-first-links a):hover{background:#2c4b56;border-color:var(--vch-accent)}
 .vch-polished button:disabled{opacity:.52;cursor:not-allowed}
@@ -91,3 +91,28 @@ body.vch-polished{color:var(--vch-copy);color-scheme:dark}
 .collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.collection-set-card{background:#1b263a;border:1px solid #a6a1c655;border-radius:11px;padding:15px;min-width:0}.collection-set-card.is-complete{border-color:#70f4e2aa}.collection-set-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.collection-set-head h3{margin:0!important;font:700 19px/1.3 'VCH Barlow',system-ui,sans-serif!important;overflow-wrap:anywhere}.collection-set-head strong{white-space:nowrap;color:#9ffff0;font-variant-numeric:tabular-nums}.collection-set-card progress{width:100%;height:9px;accent-color:#70f4e2;margin:10px 0 5px}.collection-set-status{font-size:13px!important;margin:0 0 10px!important}.collection-actions{display:flex;flex-wrap:wrap;gap:7px}.collection-actions a{font-size:13px!important;min-height:36px!important;padding:7px 11px!important}
 .collection-card-details{margin-top:12px;border-top:1px solid #a6a1c644;padding-top:9px}.collection-card-details summary,.collection-all-categories summary{color:#a8fff0;cursor:pointer;font-weight:600}.collection-card-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #a6a1c633;font-size:14px}.collection-card-row label{min-width:0;overflow-wrap:anywhere}.collection-card-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.collection-pin-link{color:#9ffff0;text-decoration:underline;text-underline-offset:3px;font-size:13px}.collection-coverage-table{width:100%;border-collapse:collapse;font-size:14px}.collection-coverage-table td,.collection-coverage-table th{padding:12px 10px;border-bottom:1px solid #a6a1c644;text-align:left;vertical-align:top}.collection-coverage-table th{color:#d4cde1;white-space:nowrap}.collection-all-categories{margin-top:16px}.collection-all-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}.collection-category-link{display:grid;gap:4px;padding:10px;background:#253149;border-radius:8px;text-decoration:none}.collection-category-link small{font-size:12px;color:#c4bdd3}.collection-category-link strong{font-size:13px;color:#a8fff0}.collection-map-shortcut{margin:7px 0;font-size:13px}
 @media(max-width:650px){.collection-stats{grid-template-columns:1fr;gap:8px}.collection-stat{padding:12px}.collection-grid{grid-template-columns:1fr}.collection-card-row{grid-template-columns:minmax(0,1fr)}.collection-card-links{justify-content:flex-start;padding-left:27px}.collection-heading>div{flex-basis:100%}.collection-coverage-table{min-width:560px}}
+
+/* v7.2.2 — text has priority over decorative controls. Compound buttons opt into
+   their own layout rather than inheriting the single-line action layout. */
+.vch-polished .guide-btn{display:inline-block;max-width:100%;min-height:44px;padding:10px 14px;border-radius:9px;font:600 14px/1.3 'VCH Barlow',system-ui,sans-serif;text-align:center;white-space:normal;word-break:normal;overflow-wrap:break-word;text-decoration:none;box-sizing:border-box}
+.vch-polished main :is(.guide-article,.knowledge-record,.field-card,.guide-directory-card,.vch-plan-card,.vch-check-card,.progress-record,.progress-category,.collection-set-card,.patch-card,.news-card,.cloud-card){min-width:0}
+.vch-polished main :is(h1,h2,h3,h4,strong,p,li,dd,summary){word-break:normal;overflow-wrap:break-word}
+.vch-polished main :is(.vch-dash-row,.collection-set-head,.progress-record-head){flex-wrap:wrap;align-items:flex-start}
+.vch-polished main :is(.vch-dash-row,.collection-set-head)>strong{flex:1 1 120px;min-width:0;overflow-wrap:break-word}
+.vch-polished main :is(.vch-dash-row,.collection-set-head)>:is(span,small){flex-shrink:0}
+.vch-polished main :is(.vch-plan-heading,.guide-head,.field-section-head,.field-footer-panel,.guide-home-deepdive,.vch-dash-top,.collection-heading){flex-wrap:wrap;min-width:0}
+.vch-polished main :is(.vch-plan-heading,.guide-head,.field-section-head,.field-footer-panel,.guide-home-deepdive,.vch-dash-top)>div{flex:1 1 220px;min-width:0}
+.vch-polished main :is(.vch-plan-controls,.knowledge-controls,.progress-controls,.vch-search-form) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){box-sizing:border-box;min-width:0;max-width:100%}
+.vch-polished main :is(.guide-checklist,.guide-personal-checks,.vch-check-card,.knowledge-mark,.collection-card-row,.progress-record-head) input[type=checkbox]{flex:0 0 auto}
+.vch-polished main :is(.knowledge-row,.collection-card-row)>*{min-width:0}
+.vch-polished main .knowledge-name strong{overflow-wrap:break-word}
+.vch-polished main .knowledge-mark{overflow-wrap:normal}
+.vch-polished main .guide-table-wrap{max-width:100%;overflow-x:auto}
+.vch-polished main img{max-width:100%}
+@media(max-width:650px){
+ .vch-polished main .vch-dash-columns{grid-template-columns:minmax(0,1fr)}
+ .vch-polished main :is(.field-footer-panel,.guide-home-deepdive,.vch-dash-top)>:is(a,button){max-width:100%;flex:1 1 100%}
+ .vch-polished main .knowledge-row{grid-template-columns:minmax(0,1fr)}
+ .vch-polished main .knowledge-mark{justify-self:start;min-width:132px}
+ .vch-polished main .vch-plan-controls{grid-template-columns:minmax(0,1fr)}
+}

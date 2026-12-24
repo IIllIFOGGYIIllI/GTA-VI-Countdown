@@ -14,6 +14,31 @@ async function ready(){
   await new Promise(resolve=>setTimeout(resolve,150));}
  throw Error('Local preview server failed to start');
 }
+// Inspect real rendered words, not only document scroll width. A normal wrap
+// between words is fine; splitting ordinary words into three or more fragments
+// is a layout defect. Long URLs and intentional truncation are excluded.
+async function assertReadable(page,file){
+ await page.evaluate(()=>document.fonts.ready);
+ const failures=await page.evaluate(()=>{
+  const out=[],root=document.querySelector('main');if(!root)return out;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;while((node=walker.nextNode())){
+   const el=node.parentElement,txt=node.nodeValue||'';
+   if(!el||!/[A-Za-z]{5,}/.test(txt)||el.closest('script,style,svg,canvas,pre,code,[hidden],.vch-sr,.sr-only,.visually-hidden'))continue;
+   const style=getComputedStyle(el);if(style.visibility!=='visible'||style.textOverflow==='ellipsis'||el.closest('[aria-hidden="true"]'))continue;
+   if(!el.getClientRects().length||!el.checkVisibility({checkVisibilityCSS:true}))continue;
+   const range=document.createRange();
+   for(const m of txt.matchAll(/\b[A-Za-z]{5,24}\b/g)){
+    range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
+    const boxes=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0);
+    if(boxes.length>=3){out.push({tag:el.tagName,word:m[0],fragments:boxes.length,context:txt.trim().slice(0,100)});break;}
+   }
+   if(out.length>=12)break;
+  }
+  return out;
+ });
+ assert.deepEqual(failures,[],file+' contains severely compressed text');
+}
 const failures=[];
 async function runCase(name,fn){
  try{await fn();console.log('PASS '+name);}
@@ -125,6 +150,7 @@ async function main(){
       }
       assert.equal(await page.locator('.desktop-nav a[aria-current="page"],.site-pages-menu a[aria-current="page"]').count(),2,file);
       const title=await page.title();assert.ok(title.includes('GTA VI')||title.includes('Vice City'),file+' title');
+      await assertReadable(page,file+' @ '+width+'px');
       if(width===375)await page.screenshot({
        path:path.join(SHOTS,'v31-'+file.replace('.html','')+'-mobile.png'),fullPage:true});
      }
@@ -170,6 +196,7 @@ async function main(){
       assert.ok(await page.locator('main').isVisible(),file+' main content');
       const sizes=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
       assert.ok(sizes.scroll<=sizes.width+2,file+' horizontal overflow '+JSON.stringify(sizes));
+      await assertReadable(page,file+' @ '+width+'px');
       if(width===375)await page.screenshot({path:path.join(SHOTS,'v69-'+file.replace('.html','')+'-mobile.png'),fullPage:true});
      }
      assert.deepEqual(errors,[],'JavaScript exceptions');
@@ -327,6 +354,23 @@ async function main(){
      await button.click();await page.goto(BASE+'guide-collectible-directory.html?category=waink-scans');
      await page.locator('#player-location-list input[type=checkbox]').first().waitFor({state:'visible'});assert.equal(await page.evaluate(()=>window.VCHMapProgress.read()['scan-test-a']),true);
      await page.goto(BASE+'guide-collectible-map.html?pin=scan-test-a');await button.waitFor({state:'visible'});assert.equal(await button.textContent(),'Undo Scan');
+    }finally{await ctx.close();}
+   }
+  });
+  await runCase('Real record layouts preserve readable names at narrow widths',async()=>{
+   for(const width of [320,375,768,1366,1920]){
+    const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+    try{
+     const page=await ctx.newPage(),items=[{key:'layout-test',name:'Slinger',category:'waink-scans',categoryName:'Casual & Street Stores',group:'Collectibles',area:'Downtown, Vice City, Vice-Dale County',x:10,y:20,source:'fixture',verification:'game_files'},{key:'layout-long',name:'International Speedway Observation Platform',category:'waink-scans',categoryName:'WAiNK Scans',group:'Collectibles',area:'Port Gellhorn International Raceway',x:30,y:40,source:'fixture',verification:'game_files'}];
+     await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false}}));
+     await page.goto(BASE+'guide-collectible-map.html?category=waink-scans');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);
+     const row=page.locator('.atlas-result').filter({hasText:'Slinger'});await row.waitFor({state:'visible'});
+     const geometry=await row.evaluate(e=>{const name=e.querySelector('strong'),meta=e.querySelector('button small'),btn=e.querySelector('button'),r=name.getBoundingClientRect(),m=meta.getBoundingClientRect(),b=btn.getBoundingClientRect();const range=document.createRange();range.selectNodeContents(name);return {lines:range.getClientRects().length,nameWidth:r.width,buttonWidth:b.width,titleBottom:r.bottom,metadataTop:m.top};});
+     assert.equal(geometry.lines,1,JSON.stringify(geometry));assert.ok(geometry.nameWidth>geometry.buttonWidth*.6,JSON.stringify(geometry));assert.ok(geometry.metadataTop>=geometry.titleBottom-1,JSON.stringify(geometry));
+     await assertReadable(page,'map results @ '+width+'px');await row.screenshot({path:path.join(SHOTS,'map-result-'+width+'.png')});
+     await page.goto(BASE+'guide-collectible-directory.html?category=waink-scans');await page.locator('.progress-record').first().waitFor({state:'visible'});
+     const record=page.locator('.progress-record').filter({hasText:'Slinger'}).first();const dimensions=await record.evaluate(e=>{const h=e.querySelector('.progress-record-head').getBoundingClientRect(),l=e.querySelector('label').getBoundingClientRect(),a=e.querySelector('a').getBoundingClientRect();return {head:h.width,label:l.width,labelBottom:l.bottom,actionTop:a.top};});
+     assert.ok(dimensions.label>=dimensions.head*.95,JSON.stringify(dimensions));assert.ok(dimensions.actionTop>=dimensions.labelBottom-1,JSON.stringify(dimensions));await assertReadable(page,'collectible directory @ '+width+'px');
     }finally{await ctx.close();}
    }
   });

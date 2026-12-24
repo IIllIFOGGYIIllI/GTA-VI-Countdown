@@ -92,3 +92,15 @@
 #atlas-quick-mark{background:#70f4e2;color:#102633;border:1px solid #70f4e2;border-radius:8px;font:700 13px system-ui;padding:9px 11px;min-height:42px;cursor:pointer;flex-shrink:0}#atlas-quick-mark[aria-pressed=true]{background:#243f45;color:#b6fff2}#atlas-quick-close{align-self:flex-start;border:0;background:transparent;color:#e6dfef;font-size:22px;cursor:pointer;padding:0 3px;line-height:1.2}#atlas-quick-mark:focus-visible,#atlas-quick-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .atlas-directory-link{font-size:12px;color:#a8fff0}.atlas-cluster-row input,.atlas-result input{flex:none;cursor:pointer}
 @media(max-width:850px){.atlas-workspace .atlas-page-title .guide-hero-links{gap:4px;margin:0}.atlas-workspace .atlas-page-title .guide-hero-links a{min-height:30px!important;padding:4px 7px!important;font-size:11px!important}#atlas-quick-selection{padding:9px;gap:7px;bottom:34px}.atlas-quick-copy strong{font-size:13px}#atlas-quick-mark{font-size:12px;padding:7px 9px}}
+
+/* Map results: two text rows, fixed icon and completion control. */
+.atlas-workspace .atlas-panel-body .atlas-result{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:9px;padding:8px}
+.atlas-workspace .atlas-panel-body .atlas-result>button.guide-btn,.atlas-workspace .atlas-cluster-item{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;justify-items:stretch;align-content:center;gap:5px;width:100%;min-width:0;max-width:100%;text-align:left;white-space:normal;word-break:normal;overflow-wrap:break-word;box-sizing:border-box}
+.atlas-workspace .atlas-result-name{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:7px;width:100%;min-width:0}
+.atlas-workspace .atlas-result-name strong{display:block;font-size:14px;line-height:1.3;min-width:0;word-break:normal;overflow-wrap:break-word;text-align:left}
+.atlas-workspace .atlas-result-name:not(:has(.atlas-type-icon)){grid-template-columns:minmax(0,1fr)}
+.atlas-workspace .atlas-panel-body .atlas-result small,.atlas-workspace .atlas-cluster-item small{display:block;font-size:12px;line-height:1.4;margin:0;min-width:0;word-break:normal;overflow-wrap:break-word;text-align:left}
+.atlas-workspace .atlas-result input[type=checkbox]{width:20px;height:20px;justify-self:center;margin:0}
+.atlas-workspace .atlas-category-option span,.atlas-workspace .atlas-picker-option-name{min-width:0;word-break:normal;overflow-wrap:break-word}
+.atlas-workspace .atlas-pin-shortcut{flex-wrap:wrap}.atlas-workspace .atlas-pin-shortcut span{flex:1 1 120px;min-width:0;overflow-wrap:break-word}
+.atlas-workspace .atlas-category-option small{flex:none}.atlas-workspace .atlas-route-stop{word-break:normal;overflow-wrap:break-word}
