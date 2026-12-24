@@ -237,6 +237,12 @@ async function main(){
     await page.goto(BASE+'index.html');await page.locator('[data-dash="objectives"] progress').waitFor();assert.match(await page.locator('[data-dash="objectives"]').textContent(),/1 \/ 2/);await page.locator('[data-dash="objectives"] a').first().click();await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.match(await page.locator('#atlas-results-summary').textContent(),/2 Locations/);await page.goto(BASE+'index.html');await page.locator('#vch-global-search').waitFor({state:'attached'});await page.locator('.vch-global-search-button').click();await page.locator('#vch-global-search input').fill('Second Card');await page.locator('#vch-global-search select').selectOption('map');await page.locator('#vch-global-search button[type=submit]').click();await page.locator('.vch-search-result').filter({hasText:'Second Card'}).click();await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.match(await page.locator('#collect-map-selected').textContent(),/Second Card/);
    }finally{await ctx.close();}
   });
+  await runCase('Acquisition wishlist and manual map route preserve progression',async()=>{
+    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
+    try{const page=await ctx.newPage();const items=[{key:'route-a',name:'Route Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:10,y:20,source:'fixture',verification:'game_files'},{key:'route-b',name:'Route Bike',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:40,y:50,source:'fixture',verification:'game_files'}];await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-24',items}}));await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));await page.goto(BASE+'guide-vehicles.html');await page.waitForFunction(()=>!!window.VCHAcquisition);await page.locator('[data-plan-starter]').click();assert.equal(await page.locator('.vch-plan-card').count(),16);await page.getByLabel("Vanessa's Growler Status",{exact:true}).selectOption('Registered / Completed');await page.reload();await page.waitForFunction(()=>!!window.VCHAcquisition);assert.match(await page.locator('[data-plan-summary]').textContent(),/1 \/ 16 Completed/);
+    await page.goto(BASE+'guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#collect-map-list button').filter({hasText:'Route Car'}).click();await page.locator('#atlas-route-add').click();await page.locator('#collect-map-list button').filter({hasText:'Route Bike'}).click();await page.locator('#atlas-route-add').click();assert.match(await page.locator('#atlas-route-count').textContent(),/2 Stops/);await page.reload();await page.locator('#collect-map-frame').waitFor({state:'visible'});assert.match(await page.locator('#atlas-route-count').textContent(),/2 Stops/);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('vc-leonida-atlas-found-v1')||'{}')['route-a']===true),false);
+    }finally{await ctx.close();}
+  });
   await runCase('Pinned categories, exact locations and combined quick filters persist',async()=>{
    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
    try{const page=await ctx.newPage();const items=[{key:'p-card',name:'Test Card',category:'card',categoryName:'Trading Cards',group:'Collectibles',x:10,y:20,source:'fixture',verification:'game_files'},{key:'p-car',name:'Test Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:30,y:40,source:'fixture',verification:'game_files'},{key:'p-other',name:'Other Car',category:'car',categoryName:'Standout Vehicles',group:'Vehicles',x:50,y:60,source:'fixture',verification:'game_files'}];
@@ -779,8 +785,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v33')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v33');
+      if(!keys.includes('vice-city-hub-v34')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v34');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);

@@ -386,3 +386,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.4 — Player Experience Overhaul
 
 - Home and My Progress show pinned objectives, remaining collection/challenge categories, recent map activity and resume links. Dashboard counts come from map records; independent catalogue and console totals remain separate. Added on-demand global search for map locations, safe catalogues and internal guide pages, with exact record deep links. Story and character catalogues excluded. Added account last-successful-sync display and progress/backup shortcuts. Activity records are bounded and included in local backup and cloud sync. No Firebase plan, project, rules, news archive or map coordinates changed. News and patch verification dates remain December 23.
+
+## v6.5 — Acquisition planning and map routes
+
+- Independent vehicle, garage and collection wishlist with optional community-sourced starter targets, editable priorities/status/notes and atlas/catalogue links; cloud and full backup support. Manual route stop selection, reorder and nearest-neighbour straight-line suggestion, drawn on the native map. Not a road-routing engine. No existing progression reset, no invented coordinates. Shared reference-card styling. Full per-guide redesign and actual road-routing remain future work.
