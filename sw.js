@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v7.3.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v50';
+/* Vice City Hub · PWA v7.4.0 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v51';
 const CORE=[
   "./",
   "./index.html",
@@ -50,6 +50,14 @@ const CORE=[
   "./mission-ch5-01.html",
   "./mission-ch5-02.html",
   "./guide-progress.html",
+  "./guide-session.html",
+  "./guide-wishlist.html",
+  "./guide-garages.html",
+  "./guide-playthrough.html",
+  "./guide-map-progress.html",
+  "./guide-map-coverage.html",
+  "./guide-collection-targets.html",
+  "./guide-backups.html",
   "./guide-knowledge.html",
   "./guide-all-missions.html",
   "./guide-all-trophies.html",
@@ -79,7 +87,7 @@ const CORE=[
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
   "./assets/companion-theme.css?v=5.3.0",
-  "./assets/interface-polish.css?v=7.3.0",
+  "./assets/interface-polish.css?v=7.4.0",
   "./guide-vehicles.html",
   "./guide-no-flushers.html",
   "./assets/no-flushers.js?v=5.7.0",

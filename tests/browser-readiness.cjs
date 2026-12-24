@@ -184,6 +184,22 @@ async function main(){
     });assert.deepEqual(result,{before:1,same:1,different:2,merged:1,after:1});
    }finally{await ctx.close();}
   });
+  await runCase('Workspace sidebar and dedicated progression pages',async()=>{
+   for(const width of [375,1366,1920]){
+    const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+    try{
+     const page=await ctx.newPage();await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false}}));
+     await page.goto(BASE+'guide-progress.html');
+     const sidebar=page.locator('.vch-workspace-sidebar'),drawer=page.locator('.vch-navigation-drawer');
+     if(width>=1280){assert.equal(await sidebar.isVisible(),true);assert.equal(await page.locator('.vch-nav-open').isVisible(),false);await sidebar.getByText('Workspace',{exact:true}).waitFor();}
+     else{assert.equal(await sidebar.isVisible(),false);await page.locator('.vch-nav-open').click();await drawer.waitFor({state:'visible'});await drawer.getByRole('link',{name:'Play Session',exact:true}).click();await page.waitForURL('**/guide-session.html');}
+     for(const [file,selector] of [["guide-session.html","#stream-session"],["guide-wishlist.html","[data-acquisition-planner]"],["guide-garages.html","[data-garage-tracker]"],["guide-playthrough.html","[data-playthrough]"],["guide-map-progress.html","[data-player-progress]"],["guide-map-coverage.html","#map-coverage"],["guide-collection-targets.html","[data-companion-count]"],["guide-backups.html","#companion-export"]]){
+      const response=await page.goto(BASE+file);assert.equal(response.status(),200);assert.ok(await page.locator(selector).first().isVisible(),file);assert.equal(await page.locator('.vch-workspace-sidebar a[aria-current=page]').count(),1);const sizes=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(sizes.scroll<=sizes.w+2,file+JSON.stringify(sizes));await assertReadable(page,file+' '+width);
+     }
+     await page.goto(BASE+'guide-collectible-map.html');assert.equal(await sidebar.isVisible(),false);assert.equal(await page.locator('.vch-nav-open').isVisible(),true);
+    }finally{await ctx.close();}
+   }
+  });
   await runCase('Remaining public website pages at mobile and desktop widths',async()=>{
    const covered=new Set(routes.map(([file])=>file));covered.add('leonida-map.html');
    const remaining=fs.readdirSync(ROOT).filter(file=>file.endsWith('.html')&&!covered.has(file));
