@@ -223,6 +223,18 @@ async function main(){
     assert.deepEqual(errors,[]);
    }finally{await ctx.close();}
   });
+  await runCase('Card identity aliases, complete sets and coverage',async()=>{
+   const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();const items=Array.from({length:12},(_,i)=>({key:'card-'+i,name:'Card '+i,category:'cards-bywrestling',categoryName:'Backyard Wrestling',group:'Collectible cards',x:i+10,y:i+20,source:'test',verification:'game_files'}));items.push({...items[0],key:'alternate-card-0',x:200,y:300});
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));
+    await page.goto(BASE+'guide-collection-sets.html');const set=page.locator('[data-set="cards-bywrestling"]');await set.waitFor({state:'visible'});
+    const result=await page.evaluate(()=>{const a=window.VCHMapProgress;for(let i=0;i<12;i++)a.mark('card-'+i,true);const s=a.cards().find(x=>x.id==='cards-bywrestling');const before={pins:s.pins,mapped:s.mapped,found:s.found,complete:s.complete,sets:a.count('cards'),alias:a.read()['alternate-card-0']};a.mark('alternate-card-0',false);const after={found:a.cards().find(x=>x.id==='cards-bywrestling').found,sets:a.count('cards'),original:a.read()['card-0']};return {before,after};});
+    assert.deepEqual(result,{before:{pins:13,mapped:12,found:12,complete:true,sets:1,alias:true},after:{found:11,sets:0,original:false}});
+    await set.locator('summary').click();await set.getByRole('checkbox',{name:'Collected Card 0 — Backyard Wrestling',exact:true}).check();
+    assert.match(await set.textContent(),/12 \/ 12/);assert.ok(await page.locator('#collection-coverage').getByText('Current build',{exact:true}).isVisible());
+   }finally{await ctx.close();}
+  });
   await runCase('World anchored cluster grouping and direct cluster checklist',async()=>{
    const ctx=await browser.newContext({viewport:{width:1366,height:850},serviceWorkers:'block'});
    try{
