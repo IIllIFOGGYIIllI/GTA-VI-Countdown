@@ -390,3 +390,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ## v6.5 — Acquisition planning and map routes
 
 - Independent vehicle, garage and collection wishlist with optional community-sourced starter targets, editable priorities/status/notes and atlas/catalogue links; cloud and full backup support. Manual route stop selection, reorder and nearest-neighbour straight-line suggestion, drawn on the native map. Not a road-routing engine. No existing progression reset, no invented coordinates. Shared reference-card styling. Full per-guide redesign and actual road-routing remain future work.
+
+### v6.5.1
+
+Added category coverage totals, category sorting and wishlist completion on the dashboard. Cached the route lookup for smoother map rendering. Guide cards share the new visual styling; individual guide content remains intact.
