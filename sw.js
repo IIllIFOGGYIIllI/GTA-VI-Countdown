@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v6.5.1 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v35';
+/* Vice City Hub · PWA v6.5.2 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v36';
 const CORE=[
   "./",
   "./index.html",
@@ -113,8 +113,8 @@ const CORE=[
   "./assets/hub-home.css?v=4.4.0",
   "./assets/hub-home.js?v=4.2.0",
   "./assets/player-dashboard.js?v=6.5.0",
-  "./assets/acquisition-planner.js?v=6.5.1",
-  "./assets/acquisition-planner.css?v=6.5.0",
+  "./assets/acquisition-planner.js?v=6.5.2",
+  "./assets/acquisition-planner.css?v=6.5.2",
   "./assets/player-dashboard.css?v=6.4.0",
   "./assets/player-hub.js?v=4.0.0",
   "./assets/after-launch.css?v=1.0.1",

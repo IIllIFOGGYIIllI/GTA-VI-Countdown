@@ -394,3 +394,7 @@ The website now opens to **Vice City Hub**, a permanent post-launch destination 
 ### v6.5.1
 
 Added category coverage totals, category sorting and wishlist completion on the dashboard. Cached the route lookup for smoother map rendering. Guide cards share the new visual styling; individual guide content remains intact.
+
+### v6.5.2 — Vehicle acquisition reference
+
+Structured chapter milestones, mission names, missable deadlines, locations, trackers, registration fees and glass/tyre/body protection for all 16 suggested targets, with community reference links and explicit unknowns. Added chapter and armour filters. Corrected Stallion roof and Diablo Roofing prerequisite. Reference data is separate from player status and notes; only unedited legacy default notes are rendered with the revised defaults. Existing saved status and custom notes are not overwritten. No new storage keys or cloud rules.
