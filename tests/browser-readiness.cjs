@@ -140,6 +140,24 @@ async function main(){
     }finally{await ctx.close();}
    });
   }
+  await runCase('Source disclosures merge duplicate citations and remove reveal-only sources',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();await page.goto(BASE+'guide-completion.html');
+    const result=await page.evaluate(()=>{
+     const scope=document.getElementById('completion-master'),panel=document.getElementById('completion-master-reveal');
+     const original=scope.querySelector('.source-credit a').href;
+     const before=scope.querySelectorAll('.source-credit').length;
+     window.VCHGuideSources.add(panel,{label:'Same source',url:original.replace(/\/$/,'')});
+     const same=scope.querySelectorAll('.source-credit a').length;
+     window.VCHGuideSources.add(panel,{label:'Distinct reference',url:'https://example.com/other-source'});
+     const different=scope.querySelectorAll('.source-credit a').length;
+     const merged=scope.querySelectorAll('.source-credit').length;
+     window.VCHGuideSources.clear(panel);
+     return {before,same,different,merged,after:scope.querySelectorAll('.source-credit a').length};
+    });assert.deepEqual(result,{before:1,same:1,different:2,merged:1,after:1});
+   }finally{await ctx.close();}
+  });
   await runCase('Remaining public website pages at mobile and desktop widths',async()=>{
    const covered=new Set(routes.map(([file])=>file));covered.add('leonida-map.html');
    const remaining=fs.readdirSync(ROOT).filter(file=>file.endsWith('.html')&&!covered.has(file));
@@ -327,6 +345,7 @@ async function main(){
     assert.equal(await tracker.isVisible(),false);
     await page.locator('[data-guide-reveal="completion-master-tracker"]').click();
     await page.waitForFunction(()=>document.querySelectorAll('.guide-tracker-row').length===35);
+    const sourceSection=page.locator('#completion-master');assert.equal(await sourceSection.locator('.source-credit').count(),1);assert.equal(await sourceSection.locator('.source-credit a[href*="gta-6-100-completion-checklist-guide"]').count(),1);
     assert.equal(await tracker.isVisible(),true);
     await page.locator('[data-req="r01"]').fill('1');
     assert.match(await page.locator('.guide-tracker-summary').textContent(),/1\/35/);

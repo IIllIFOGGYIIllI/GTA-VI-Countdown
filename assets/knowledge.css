@@ -34,3 +34,5 @@
 .trophy-guide-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 4px}
 .knowledge-trophies .knowledge-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 @media(max-width:480px){.knowledge-trophies .knowledge-row{grid-template-columns:minmax(0,1fr)!important}.knowledge-trophies .knowledge-mark{justify-self:stretch}.trophy-guide-actions a{max-width:100%}}
+
+.source-credit-links{display:grid;gap:8px;margin-top:10px;min-width:0}.source-credit-links>a{display:block;margin:0!important;overflow-wrap:anywhere}.source-credit-links>p{margin:0}.source-credit[hidden]{display:none!important}

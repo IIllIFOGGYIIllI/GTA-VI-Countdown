@@ -30,13 +30,13 @@
  document.querySelectorAll('.mobile-tabbar').forEach(el=>{el.innerHTML=mobileMarkup;const account=el.querySelector('[data-section="news"]');if(account){account.href='./login.html';account.dataset.section='login';account.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span>'; }const map=el.querySelector('[data-section="guide-collectible-map"]');if(map)el.prepend(map);});
  document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin===location.origin&&u.pathname.endsWith('/leonida-map.html'))a.href='./guide-collectible-map.html'+u.search;}catch{}});
  const cta=document.querySelector('.nav-cta');if(companion&&cta){cta.href='./login.html';cta.textContent='Sign In';cta.setAttribute('data-account-link','');}
- if(companion){const brand=document.querySelector('.brand');if(brand){brand.innerHTML="<span class=\"vch-wordmark\" aria-hidden=\"true\"><span class=\"vch-script\">Vice City</span><span class=\"vch-hub\">HUB</span></span>";brand.setAttribute('aria-label','Vice City Hub home');}document.querySelectorAll('.footer-bottom span:first-child').forEach(el=>{if(el.textContent.includes('Vice City Hub'))el.innerHTML='© <span id="current-year">2026</span> Vice City Hub · v7.0.0 · Unofficial fan project.';});}
+ if(companion){const brand=document.querySelector('.brand');if(brand){brand.innerHTML="<span class=\"vch-wordmark\" aria-hidden=\"true\"><span class=\"vch-script\">Vice City</span><span class=\"vch-hub\">HUB</span></span>";brand.setAttribute('aria-label','Vice City Hub home');}document.querySelectorAll('.footer-bottom span:first-child').forEach(el=>{if(el.textContent.includes('Vice City Hub'))el.innerHTML='© <span id="current-year">2026</span> Vice City Hub · v7.0.1 · Unofficial fan project.';});}
  document.querySelectorAll('.desktop-nav a,.site-pages-menu a,.mobile-tabbar a').forEach(link=>{
   const active=new URL(link.getAttribute('href'),location.href).pathname===new URL(mainTarget,location.href).pathname;
   link.classList.toggle('is-active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
  });
- if(companion){const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/player-dashboard.css?v=6.4.0';document.head.append(style);const button=document.createElement('button');button.type='button';button.className='vch-global-search-button';button.setAttribute('data-global-search','');button.setAttribute('aria-label','Search Vice City Hub');button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';document.querySelector('.nav-wrap')?.insertBefore(button,document.querySelector('.nav-cta'));const script=document.createElement('script');script.src='./assets/player-dashboard.js?v=7.0.0';script.async=true;document.body.append(script);const pc=document.createElement('link');pc.rel='stylesheet';pc.href='./assets/acquisition-planner.css?v=6.5.2';document.head.append(pc);const ps=document.createElement('script');ps.src='./assets/acquisition-planner.js?v=6.5.2';ps.async=true;document.body.append(ps);if(document.querySelector('[data-garage-tracker],[data-playthrough]')){const cl=document.createElement('link');cl.rel='stylesheet';cl.href='./assets/playthrough-planner.css?v=6.6.0';document.head.append(cl);const pl=document.createElement('script');pl.src='./assets/playthrough-planner.js?v=6.6.0';document.body.append(pl);}}
- if(companion){document.body.classList.add('vch-polished');const polish=document.createElement('link');polish.rel='stylesheet';polish.href='./assets/interface-polish.css?v=7.0.0';document.head.append(polish);}
+ if(companion){const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/player-dashboard.css?v=6.4.0';document.head.append(style);const button=document.createElement('button');button.type='button';button.className='vch-global-search-button';button.setAttribute('data-global-search','');button.setAttribute('aria-label','Search Vice City Hub');button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';document.querySelector('.nav-wrap')?.insertBefore(button,document.querySelector('.nav-cta'));const script=document.createElement('script');script.src='./assets/player-dashboard.js?v=7.0.1';script.async=true;document.body.append(script);const pc=document.createElement('link');pc.rel='stylesheet';pc.href='./assets/acquisition-planner.css?v=6.5.2';document.head.append(pc);const ps=document.createElement('script');ps.src='./assets/acquisition-planner.js?v=6.5.2';ps.async=true;document.body.append(ps);if(document.querySelector('[data-garage-tracker],[data-playthrough]')){const cl=document.createElement('link');cl.rel='stylesheet';cl.href='./assets/playthrough-planner.css?v=6.6.0';document.head.append(cl);const pl=document.createElement('script');pl.src='./assets/playthrough-planner.js?v=6.6.0';document.body.append(pl);}}
+ if(companion){document.body.classList.add('vch-polished');const polish=document.createElement('link');polish.rel='stylesheet';polish.href='./assets/interface-polish.css?v=7.0.1';document.head.append(polish);}
  const menu=document.querySelector('.site-pages-menu');
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}});
  document.addEventListener('click',e=>{if(menu?.open&&!menu.contains(e.target))menu.open=false;});
@@ -117,11 +117,35 @@
   });
  }
 
+
+ /* One source disclosure per guide section. Keep independently relevant citations
+    and remove reveal-only references when their corresponding panel closes. */
  if(page.startsWith('guide')||page.startsWith('mission')){
  const seen=new Set();
+ const scopeOf=el=>el.closest('article,.guide-target-panel')||el.closest('section')||el.closest('main');
+ const canonical=value=>{try{const u=new URL(value,location.href);return u.hostname.toLowerCase().replace(/^www\./,'')+u.pathname.replace(/\/+$/,'')+u.search+u.hash;}catch{return String(value);}};
+ const credits=new WeakMap();
+ const createCredit=(scope)=>{const credit=document.createElement('details');credit.className='source-credit';const summary=document.createElement('summary');summary.textContent='Sources & Licence';const links=document.createElement('div');links.className='source-credit-links';credit.append(summary,links);scope.append(credit);return {credit,links,staticKeys:new Set(),dynamic:new Map()};};
+ function sectionCredit(scope){let record=credits.get(scope);if(!record){record=createCredit(scope);credits.set(scope,record);}return record;}
+ function updateCredit(record){
+  const unique=new Set(record.staticKeys);for(const node of record.links.querySelectorAll('[data-reveal-source]'))node.remove();
+  for(const sources of record.dynamic.values())for(const source of sources){const key=canonical(source.url);if(unique.has(key))continue;unique.add(key);const a=document.createElement('a');a.href=source.url;a.textContent=source.label+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.className='guide-source';a.dataset.revealSource='';record.links.append(a);}
+  record.credit.hidden=!record.links.children.length;
+ }
+ window.VCHGuideSources=Object.freeze({
+  add(panel,source){if(!source?.url||!source.label)return;const scope=scopeOf(panel);if(!scope)return;const record=sectionCredit(scope);record.dynamic.set(panel,[source]);updateCredit(record);},
+  clear(panel){const scope=scopeOf(panel);const record=scope&&credits.get(scope);if(record){record.dynamic.delete(panel);updateCredit(record);}}
+ });
  document.querySelectorAll('main a[href^="https://"]').forEach(a=>{
   if(a.closest('.source-credit'))return;
-  const u=new URL(a.href);if(!/(powerpyx\.com|gtabase\.com|gta\.guide|openleonida\.com|pcgamer\.com|fbritoferreira\.github\.io)/i.test(u.hostname))return;
+  const u=new URL(a.href);if(!/(?:^|\.)(powerpyx\.com|gtabase\.com|gta\.guide|openleonida\.com|pcgamer\.com|fbritoferreira\.github\.io)$/i.test(u.hostname))return;
+  const scope=scopeOf(a);if(!scope)return;
+  const record=sectionCredit(scope),key=canonical(a.href);
+  const parent=a.parentElement;
+  const inline=['P','SPAN','LI','STRONG','EM'].includes(parent.tagName);
+  if(inline){const anchor=document.createElement('span');anchor.textContent=a.textContent.replace(/\s*↗\s*$/,'');a.replaceWith(anchor);}
+  if(!record.staticKeys.has(key)){record.staticKeys.add(key);record.links.append(a);}else a.remove();
+  updateCredit(record);
   const s=u.pathname.toLowerCase();let dest='./guide-knowledge.html',label='Browse Knowledge Base';
   if(/troph|achievement|platinum/.test(s)){dest='./guide-all-trophies.html';label='Browse All Trophies';}
   else if(/vehicle|car-list/.test(s)){dest='./guide-vehicles.html';label='Browse Vehicle Catalogue';}
@@ -130,14 +154,9 @@
   else if(/collectib|map|stunt|flamingo|waink/.test(s)){dest='./guide-collectible-directory.html';label='Browse Collectible Locations';}
   else if(/endings|choices|consequences/.test(s)){dest='./guide-choices.html';label='Read Story Choices Guide';}
   else if(/mission|walkthrough/.test(s)){dest='./guide-mission-objectives.html';label='Browse Mission Objectives';}
-  const credit=document.createElement('details');credit.className='source-credit';const summary=document.createElement('summary');summary.textContent='Source Attribution (External)';
-  const parent=a.parentElement;
-  if(parent.tagName==='P'||parent.tagName==='SPAN'||parent.tagName==='LI'){const anchor=document.createElement('span');anchor.textContent='Source attribution below';a.replaceWith(anchor);parent.after(credit);}
-  else a.before(credit);
-  credit.append(summary,a);
-  if(!seen.has(dest)&&new URL(dest,location.href).pathname!==location.pathname){const local=document.createElement('a');local.href=dest;local.textContent=label+' ↗';local.className='local-reference-link';credit.before(local);seen.add(dest);}
+  if(!seen.has(dest)&&new URL(dest,location.href).pathname!==location.pathname){const local=document.createElement('a');local.href=dest;local.textContent=label+' ↗';local.className='local-reference-link';record.credit.before(local);seen.add(dest);}
  });
- document.querySelectorAll('main .guide-source-note').forEach(p=>{if(p.querySelector('a[href^="https://creativecommons.org"]')&&!p.closest('details')){const credit=document.createElement('details');credit.className='source-credit';const summary=document.createElement('summary');summary.textContent='Data Credits And Licence';p.before(credit);credit.append(summary,p);}});
+ document.querySelectorAll('main .guide-source-note').forEach(p=>{if(p.querySelector('a[href^="https://creativecommons.org"]')&&!p.closest('details')){const scope=scopeOf(p);if(!scope)return;const record=sectionCredit(scope);record.links.append(p);updateCredit(record);}});
  }
 
  document.querySelector('#current-year')?.replaceChildren(String(new Date().getFullYear()));

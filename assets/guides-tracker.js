@@ -47,14 +47,14 @@ window.ViceGuideTracker=Object.freeze({
    row.append(texts,right);groups.get(item.category).section.append(row);
    fields.set(item.id,{input,row,item});
   });
-  const note=make('p','Progress is stored only in this browser and does not read game saves.','guide-source-note');
+  const note=make('p','Progress is saved on this device and synchronised when you use a verified cloud account. The tracker does not read your game save.','guide-source-note');
   const actions=make('div',null,'guide-tracker-actions');
   const exportButton=make('button','Export Progress (CSV)','guide-btn');exportButton.type='button';
   const resetButton=make('button','Reset Detailed Tracker','guide-btn');resetButton.type='button';
   actions.append(exportButton,resetButton);
   const citation=make('a',entry.source.label+' ↗','guide-source');
   citation.href=entry.source.url;citation.target='_blank';citation.rel='noopener noreferrer';
-  const credit=make('details',undefined,'source-credit');credit.append(make('summary','Source Attribution (External)'),citation);panel.replaceChildren(title,warning,summary,progress,controls,list,actions,note,make('p',entry.note||'','guide-source-note'),credit);
+  panel.replaceChildren(title,warning,summary,progress,controls,list,actions,note,make('p',entry.note||'','guide-source-note'));if(window.VCHGuideSources)window.VCHGuideSources.add(panel,entry.source);else{const credit=make('details',null,'source-credit');credit.append(make('summary','Sources & Licence'),citation);panel.append(credit);}
   const refresh=(write=false)=>{
    let complete=0;
    const counts={story:0,explore:0,discovery:0};
