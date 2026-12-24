@@ -205,7 +205,7 @@ class SiteTests(unittest.TestCase):
         pre=sw.split('];',1)[0]
         self.assertNotIn("data/official-guide.json",pre)
         self.assertNotIn("data/screenshots.json",pre)
-        self.assertIn("vice-city-hub-v37",sw)
+        self.assertIn("vice-city-hub-v39",sw)
         self.assertIn('"./field-guide.html"',pre)
         self.assertIn('"./assets/field-guide.css?v=1.0.0"',pre)
     def test_pwa_and_multiroute_shortcuts(self):
@@ -246,7 +246,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('data/official-guide.json',sw.split('];',1)[0])
         self.assertIn('after-launch.html',sw)
         self.assertIn('id="vc-cinema"',self.pages['countdown-archive.html'])
-        self.assertIn('assets/cinematic-launch.js?v=3.7.0',self.pages['countdown-archive.html'])
+        self.assertIn('assets/cinematic-launch.js?v=3.7.1',self.pages['countdown-archive.html'])
 
     def test_permanent_home_and_standalone_player_hub(self):
         home=self.pages['index.html']
@@ -445,7 +445,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vh-gallery-full',script)
         self.assertIn("if(locked())return;",script)
         worker=(ROOT/'sw.js').read_text(encoding='utf-8')
-        self.assertIn('vice-city-hub-v37',worker)
+        self.assertIn('vice-city-hub-v39',worker)
         self.assertIn('"./field-guide.html"',worker)
         self.assertIn('"./assets/field-guide.css?v=1.0.0"',worker)
         self.assertIn('vice-city-history.css?v=3.4.2',worker)
@@ -523,7 +523,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('RECENT_LAUNCH_WINDOW_MS=90000',cinema)
         self.assertIn('View Welcome Screen',cinema)
         self.assertNotIn('GrandFireworks',cinema)
-        self.assertIn('assets/cinematic-launch.js?v=3.7.0',home)
+        self.assertIn('assets/cinematic-launch.js?v=3.7.1',home)
         for page in self.pages.values():
             self.assertIn('assets/site-pages.js?v=4.6.0',page)
 

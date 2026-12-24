@@ -1,4 +1,4 @@
-/* Vice City Countdown — Cinematic Midnight Mode v3.7
+/* Vice City Countdown — Cinematic Midnight Mode v3.7.1
  * Uses the authoritative window.ViceCountdown selected-region release.
  * No second release schedule, no spoilers, no automatically playing audio.
  * Runs only for the real regional launch instant, never a simulation.
@@ -37,6 +37,7 @@ function updateLaunchAction(state){
 const motionPref=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||
   document.documentElement.classList.contains('vc-low-motion');
 let mode=null; // null | 'real'
+let autoOpened=false;
 let realDismissedKey=null,realSeenKey=null;
 let lastRealRegion=null,visibleFocus=null,phaseName=null,lastDisplayedSecond=null;
 let interval=null;
@@ -80,8 +81,9 @@ function constrainFocus(event){
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
 }
-function open(){
+function open(automatic=false){
  if(mode)return;
+ autoOpened=automatic===true;
  mode='real';
  visibleFocus=document.activeElement;
  const state=countdown.getState();
@@ -105,6 +107,7 @@ function close(){
  if(!mode)return;
  realDismissedKey=releaseKey(countdown.getState());
  mode=null;
+ autoOpened=false;
  document.documentElement.classList.remove('vc-cinema-open');
  document.body.classList.remove('vc-cinema-open');
  overlay.hidden=true;
@@ -128,12 +131,13 @@ function update(){
  if(mode&&lastRealRegion!==releaseKey(state)){
   close();return;
  }
+ if(mode&&autoOpened&&state.launched&&Date.now()-state.release>300000){close();return;}
  if(!mode){
   const eligible=updateLaunchAction(state);
   const justLaunched=state.launched&&Date.now()-state.release<=RECENT_LAUNCH_WINDOW_MS;
   const key=releaseKey(state);
   if((eligible||justLaunched)&&realDismissedKey!==key&&realSeenKey!==key){
-   realSeenKey=key;open();
+   realSeenKey=key;open(true);
   }
   return;
  }
@@ -161,7 +165,7 @@ function update(){
  left.textContent=lastTen?'Ten Seconds Until Midnight':'The Last Minute Before Midnight';
  region.textContent=getRegion(state);
 }
-realButton.addEventListener('click',open);
+realButton.addEventListener('click',()=>open(false));
 closeButton.addEventListener('click',close);
 overlay.addEventListener('keydown',constrainFocus);
 fullButton.addEventListener('click',async()=>{

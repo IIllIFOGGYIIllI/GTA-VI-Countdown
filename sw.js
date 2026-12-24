@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v6.7.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v38';
+/* Vice City Hub · PWA v6.7.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v39';
 const CORE=[
   "./",
   "./index.html",
@@ -70,9 +70,9 @@ const CORE=[
   "./assets/leonida-atlas.js?v=6.5.1",
   "./assets/atlas-selectors.js?v=6.2.0",
   "./assets/player-progress.js?v=6.3.0",
-  "./assets/cloud-core.mjs?v=6.7.0",
-  "./assets/cloud-sync.mjs?v=6.7.0",
-  "./assets/cloud-account.css?v=6.7.0",
+  "./assets/cloud-core.mjs?v=6.7.1",
+  "./assets/cloud-sync.mjs?v=6.7.1",
+  "./assets/cloud-account.css?v=6.7.1",
   "./assets/cloud-config.json",
   "./assets/player-progress.css?v=5.8.0",
   "./assets/leonida-atlas.css?v=6.5.0",
@@ -126,7 +126,7 @@ const CORE=[
   "./assets/cinematic-launch.css?v=3.8.1",
   "./assets/site-pages.js?v=4.6.0",
   "./app.js?v=3.1.0",
-  "./assets/cinematic-launch.js?v=3.7.0",
+  "./assets/cinematic-launch.js?v=3.7.1",
   "./assets/region-clock.js?v=3.1.0",
   "./assets/launch-week.css?v=2.5.0",
   "./assets/launch-week-core.js?v=2.5.0",

@@ -450,6 +450,10 @@ async function main(){
     // Switching the selected region already closed the cinema; the guard
     // should be inactive well after launch without clicking a hidden Exit.
     assert.equal(await page.evaluate(()=>window.VicePageRouter.isLaunchProtected()),false);
+    assert.equal(await page.locator('#vc-cinema').isVisible(),false);
+    await page.locator('#vc-cinema-reopen').click();
+    assert.equal(await page.locator('#vc-cinema-welcome').isVisible(),true);
+    await page.locator('#vc-cinema-close').click();
    }finally{await ctx.close();}
   });
   await runCase('late arrival still sees midnight welcome and can reopen it',async()=>{
@@ -785,8 +789,8 @@ async function main(){
     await page.evaluate(async()=>await navigator.serviceWorker.ready);
     await page.waitForFunction(async()=>{
       const keys=await caches.keys();
-      if(!keys.includes('vice-city-hub-v37')||!navigator.serviceWorker.controller)return false;
-      const cache=await caches.open('vice-city-hub-v37');
+      if(!keys.includes('vice-city-hub-v39')||!navigator.serviceWorker.controller)return false;
+      const cache=await caches.open('vice-city-hub-v39');
       return !!(await cache.match('./news.html'))&&!!(await cache.match('./launch-kit.html'));
     });
     await ctx.setOffline(true);
