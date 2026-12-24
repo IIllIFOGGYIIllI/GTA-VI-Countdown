@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-24",
+  "sources": [
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-trophy-achievement-list/",
+    "https://gtaspotter.com/en/guides/gta-6-trophies-and-achievements/",
+    "https://press-start.com.au/news/2026/11/18/gta-6-trophy-list/"
+  ],
+  "names": {
+    "hidden-1": {
+      "description": "Complete Chapter 1.",
+      "name": "Paradise Lost"
+    },
+    "hidden-2": {
+      "description": "Complete Chapter 2.",
+      "name": "Tits Ass Drug Money"
+    },
+    "hidden-3": {
+      "description": "Complete Chapter 3.",
+      "name": "Vice City, Baby!"
+    },
+    "hidden-4": {
+      "description": "Complete Chapter 4.",
+      "name": "Top Of The World, Ma"
+    },
+    "hidden-5": {
+      "description": "Complete the final mission.",
+      "name": "You Gotta Know When to Get Off"
+    },
+    "hidden-6": {
+      "description": "Complete Breakfast Run.",
+      "name": "Trust"
+    },
+    "hidden-7": {
+      "description": "Complete The Cartel Heist.",
+      "name": "Break the Bank"
+    },
+    "hidden-8": {
+      "description": "Complete Child's Play.",
+      "name": "Family Matters"
+    },
+    "hidden-9": {
+      "description": "Complete Headliners.",
+      "name": "DWNFALL"
+    },
+    "hidden-10": {
+      "description": "Complete VCIA Takedown.",
+      "name": "Hi-Jacked"
+    },
+    "hidden-11": {
+      "description": "Complete Operation Savage Glory.",
+      "name": "Snow Storm"
+    },
+    "hidden-12": {
+      "description": "Complete the final mission for Andy.",
+      "name": "Road to Rehabilitation"
+    },
+    "hidden-13": {
+      "description": "Complete the final mission for Kenton.",
+      "name": "This Was No Boat Accident"
+    },
+    "hidden-14": {
+      "description": "Complete the final mission for Billy.",
+      "name": "The Lone Rider"
+    },
+    "hidden-15": {
+      "description": "Complete the final mission for Randy.",
+      "name": "Supply & Demand"
+    },
+    "hidden-16": {
+      "description": "Complete the final mission for Tyrone.",
+      "name": "Spin On This!"
+    },
+    "hidden-17": {
+      "description": "Hunt a unique animal for Bret.",
+      "name": "Fair Game"
+    },
+    "hidden-18": {
+      "description": "Make an unscheduled departure at VCIA.",
+      "name": "Catch Me If You Can"
+    },
+    "hidden-19": {
+      "description": "Kinda hot in these Rhinos.",
+      "name": "Challenging Tank"
+    },
+    "hidden-20": {
+      "description": "Rob 5 Bank Vaults and escape.",
+      "name": "Maximum Withdrawal"
+    },
+    "hidden-21": {
+      "description": "Enjoy a cocktail with a view on Ocean Beach.",
+      "name": "In The Beginning…"
+    },
+    "hidden-22": {
+      "description": "Smash your way out of a vehicle showroom in classic style.",
+      "name": "Capital Offense"
+    },
+    "hidden-23": {
+      "description": "Follow-through at the Kolt & Associates' bowling alley.",
+      "name": "Let's Go Bowling"
+    },
+    "hidden-24": {
+      "description": "A partnership with mass appeal.",
+      "name": "Personal Best"
+    },
+    "hidden-25": {
+      "description": "Choices made (for better or worse).",
+      "name": "Actions Speak Louder"
+    },
+    "hidden-26": {
+      "description": "Second time's the charm.",
+      "name": "Bad Luck, I Guess"
+    },
+    "hidden-27": {
+      "description": "What the hell just happened?",
+      "name": "The Truth Is Out There"
+    },
+    "hidden-28": {
+      "description": "Bowl 'em over with a melee drive-by.",
+      "name": "Ten Pin"
+    }
+  }
+}

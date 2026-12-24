@@ -15,6 +15,20 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(rows[1]['group'],'2')
         self.assertEqual(rows[0]['id'],kb.normalize(data,2)[0]['id'])
         with self.assertRaises(ValueError):kb.normalize(data,3)
+    def test_hidden_trophy_names_keep_saved_ids(self):
+        mapping=json.loads((ROOT/'data/trophy-names.json').read_text())['names']
+        self.assertEqual(len(mapping),28)
+        raw={'entries':[{'slug':slug,'name':'Hidden trophy '+slug.split('-')[1],'description':entry['description']} for slug,entry in mapping.items()]}
+        rows=kb.normalize(raw,28)
+        ids=[r['id'] for r in rows]
+        kb.restore_trophy_names(rows)
+        self.assertEqual([r['id'] for r in rows],ids)
+        self.assertEqual([r['name'] for r in rows],[entry['name'] for entry in mapping.values()])
+        self.assertEqual(len(set(r['name'] for r in rows)),28)
+        self.assertEqual(rows[0]['fields']['name'],'Hidden trophy 1')
+        kb.restore_trophy_names(rows)
+        with self.assertRaises(ValueError):
+            kb.restore_trophy_names([{'name':'Hidden trophy 1','fields':{'slug':'hidden-1','description':'Incorrect objective'}}])
     def test_all_catalogues_deploy_and_spoiler_safe(self):
         config=kb.CONFIG['catalogues']
         self.assertEqual(len(config),15)

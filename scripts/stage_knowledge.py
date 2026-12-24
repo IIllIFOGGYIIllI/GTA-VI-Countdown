@@ -66,6 +66,23 @@ def normalize(data,expected):
         source=field(row,('sourceurl','url','pageurl','page','link','href'))
         rows.append({'id':stable,'name':name,'group':group or 'Unclassified','source':source,'fields':row})
     return rows
+def restore_trophy_names(rows):
+    """Restore published names without changing stable progress IDs or source fields."""
+    mapping=json.loads((ROOT/'data/trophy-names.json').read_text(encoding='utf-8'))['names']
+    def canonical(value):
+        return ' '.join(re.sub(r'[^\w]+', ' ', str(value).casefold()).split())
+    for row in rows:
+        fields=row.get('fields',{})
+        slug=field(fields,('slug',))
+        entry=mapping.get(slug)
+        if entry and re.fullmatch(r'hidden\s+trophy\s+\d+',row['name'],re.I):
+            if canonical(field(fields,('description',))) != canonical(entry['description']):
+                raise ValueError(f'Trophy description mismatch for {slug}; review mapping')
+            row['name']=entry['name']
+            row['nameSources']=['https://www.gamesradar.com/games/grand-theft-auto/gta-6-trophy-achievement-list/','https://press-start.com.au/news/2026/11/18/gta-6-trophy-list/']
+        if re.fullmatch(r'hidden\s+trophy\s+\d+',row['name'],re.I):
+            raise ValueError('Unresolved trophy name: '+row['name'])
+    return rows
 def load(url):
     request=urllib.request.Request(url,headers={'User-Agent':'ViceCityHub/5.0 (licensed dataset import; GitHub Pages)','Accept':'application/json'})
     with urllib.request.urlopen(request,timeout=25) as response:
@@ -79,7 +96,9 @@ def stage(item,target):
     try:
         source=load(config['url'])
         rows=normalize(source,config['expected'])
-        if key=='trophies' and len(rows)!=55:raise ValueError('Expected 55 launch trophy records; review changed source')
+        if key=='trophies':
+            if len(rows)!=55:raise ValueError('Expected 55 launch trophy records; review changed source')
+            restore_trophy_names(rows)
         doc={'schema':1,'catalogue':key,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':config['url'],'attribution':provider['label'],'license':provider['license'],'licenseUrl':provider['licenseUrl'],'sourceRecordCount':len(rows),'rows':rows}
         if isinstance(source,dict):
             doc['sourceMetadata']={k:v for k,v in source.items() if not isinstance(v,list) and not (isinstance(v,dict) and len(v)>10)}
@@ -92,6 +111,11 @@ def stage(item,target):
         old=json.loads(path.read_text(encoding='utf-8'))
         if old.get('schema')!=1 or old.get('source')!=config['url'] or len(old.get('rows',[]))<config['expected']:
             raise RuntimeError(f'{key}: cached snapshot invalid: {exc}') from exc
+        if key=='trophies':
+            restore_trophy_names(old['rows'])
+            temp=path.with_suffix('.tmp')
+            temp.write_text(json.dumps(old,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+            os.replace(temp,path)
         print(f'::warning::{key}: keeping dated snapshot {old["importedAt"]}: {exc}')
 def main():
     dest=Path(sys.argv[1])/'data'/'knowledge'
