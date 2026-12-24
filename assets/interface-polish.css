@@ -1,0 +1,72 @@
+
+/* Vice City Hub v6.8.0 — shared interface system */
+:root{--vch-panel:#192237;--vch-raised:#222c43;--vch-border:#a6a1c64d;--vch-copy:#e6e1ef;--vch-muted:#c4bdd3;--vch-heading:#fff2e7;--vch-accent:#70f4e2;--vch-pink:#ff91c5}
+body.vch-polished{color:var(--vch-copy);color-scheme:dark}
+.vch-polished :is(.page-lead-inner,.guide-hero,.field-callout,.field-footer-panel,.guide-notice,.guide-warning,.guide-howto,.guide-directory-card,.guide-article,.patch-card,.news-card,.knowledge-record,.knowledge-directory-card,.progress-category,.progress-record,.vch-plan-card,.vch-check-card,.cloud-card,.vch-search-dialog){border-radius:12px;min-width:0}
+.vch-polished :is(.guide-article,.guide-directory-card,.knowledge-record,.knowledge-directory-card,.patch-card,.progress-category,.progress-record,.vch-plan-card,.vch-check-card){background:var(--vch-panel);border-color:var(--vch-border)}
+.vch-polished :is(.guide-article,.guide-directory-card,.knowledge-record,.patch-card,.progress-record,.vch-plan-card,.vch-check-card) :is(p,li){color:var(--vch-copy);line-height:1.55}
+.vch-polished :is(.guide-article,.knowledge-record,.patch-card) h3{font-size:clamp(17px,1.6vw,21px);line-height:1.3;color:var(--vch-heading);margin-block:16px 8px}
+.vch-polished :is(.guide-article,.guide-directory-card,.knowledge-record,.patch-card,.field-card,.cloud-card) :is(p,li,dd){overflow-wrap:anywhere}
+.vch-polished .guide-articles{gap:18px}
+.vch-polished .guide-hero:not(.atlas-page-title){padding:clamp(22px,3.5vw,40px);background:linear-gradient(120deg,#30243f,#193246);border-color:#a6a1c660}
+.vch-polished .guide-hero:not(.atlas-page-title) h1{font-size:clamp(32px,4.5vw,58px);margin:10px 0 12px;line-height:1.12}
+.vch-polished .guide-hero:not(.atlas-page-title) p{font-size:16px;line-height:1.55}
+.vch-polished .guide-hero:not(.atlas-page-title) .guide-hero-links{margin-top:17px;gap:8px;flex-direction:row}
+.vch-polished .guide-directory-card h3{font:700 23px/1.2 'VCH Barlow',system-ui,sans-serif}
+.vch-polished .guide-article:not(.atlas-article){padding:clamp(15px,2.5vw,28px)}
+.vch-polished :is(.guide-article,.field-card,.knowledge-directory-card,.cloud-card) p{font-size:15px}
+.vch-polished :is(.guide-btn,.guide-reveal-btn,.guide-hero-links a,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.field-hero-actions a,.map-first-links a,.update-check){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:10px 14px;border-radius:9px;font:600 14px/1.25 'VCH Barlow',system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
+.vch-polished :is(.guide-btn,.guide-reveal-btn,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.map-first-links a){background:#213449;border:1px solid #76d9cc65;color:#b6fff2}
+.vch-polished :is(.guide-btn,.guide-reveal-btn,.guide-footer-links a,.vch-dash-links>a,.vch-dash-links>button,.map-first-links a):hover{background:#2c4b56;border-color:var(--vch-accent)}
+.vch-polished button:disabled{opacity:.52;cursor:not-allowed}
+.vch-polished :is(.knowledge-controls,.progress-controls,.vch-plan-form,.vch-check-tools,.cloud-card) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){border-radius:9px;border:1px solid #a6a1c677;background:#10192b;color:#fff;font-size:15px;min-height:44px;min-width:0;max-width:100%;padding:10px 12px}
+.vch-polished :is(.knowledge-controls,.progress-controls,.vch-check-tools) label{font-size:14px;font-weight:600;color:var(--vch-copy)}
+.vch-polished :is(.knowledge-controls,.progress-controls) input[type=file]{font-size:13px;max-width:100%}
+.vch-polished :is(.knowledge-controls,.progress-controls) input[type=file]::file-selector-button{background:#213449;color:#b6fff2;border:1px solid #76d9cc65;border-radius:8px;padding:9px;margin-right:8px;font:inherit;cursor:pointer}
+.vch-polished :is(.vch-dash-stats,.progress-stat-grid,.vch-check-stats){gap:12px}
+.vch-polished .vch-dash-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vch-polished :is(.vch-dash-stats>a,.progress-stat-grid>div,.vch-check-stats>div){padding:16px;min-width:0;background:var(--vch-panel);border:1px solid var(--vch-border);border-radius:12px}
+.vch-polished .vch-dash-stats>a:hover{border-color:var(--vch-accent)}
+.vch-polished .vch-dash-stats span{font-size:14px;font-weight:600}.vch-polished .vch-dash-stats small{font-size:12px;line-height:1.35}.vch-polished .vch-dash-columns{gap:12px}.vch-polished .vch-dash-columns>div{padding:15px;border-radius:12px}
+.vch-polished .vch-dash-links{gap:8px}.vch-polished .vch-dash-note{font-size:13px;line-height:1.5}
+.vch-polished .vch-dash-list .vch-dash-item,.vch-polished .vch-dash-list .vch-dash-activity{padding:11px;font-size:14px}
+.vch-polished .vch-search-dialog{border-color:#a6a1c699}.vch-polished .vch-search-form input,.vch-polished .vch-search-form select{min-height:44px}
+.vch-polished .field-card{min-height:168px;gap:5px;padding:20px;border-color:var(--vch-border);background:var(--vch-panel)}
+.vch-polished .field-card strong{margin:8px 0 4px;font-size:21px}.vch-polished .field-card p{line-height:1.5}
+.vch-polished .field-card-icon{background:#26374a;border-color:var(--vch-border);width:38px;height:34px}
+.vch-polished .field-section{margin:32px 0}.vch-polished .field-section-head{margin-bottom:14px}
+.vch-polished .page-lead-inner{padding:clamp(20px,3vw,36px);min-height:0}
+.vch-polished .page-lead h1{font-size:clamp(32px,4.3vw,55px)}.vch-polished .page-lead p{font-size:16px}
+.vch-polished .page-lead-kicker{flex-wrap:wrap;gap:6px}
+.vch-polished .news-card{overflow:hidden;background:var(--vch-panel)}.vch-polished .news-content{padding:18px}.vch-polished .news-content p{line-height:1.55;font-size:15px}
+.vch-polished .patch-card{padding:clamp(17px,3vw,28px)}.vch-polished .patch-card h2{line-height:1.2}
+.vch-polished .cloud-card{max-width:820px;padding:clamp(18px,3vw,30px);border:1px solid var(--vch-border);background:var(--vch-panel)}
+.vch-polished .cloud-card h1{font-size:clamp(28px,4vw,40px);line-height:1.15}
+.vch-polished .cloud-photo-panel,.vch-polished .vch-profile-summary>div{background:var(--vch-raised);border:1px solid var(--vch-border)}
+.vch-polished .cloud-card .cloud-danger button{background:#3c2337;border-color:#e88fa4;color:#ffc4d2}
+.vch-polished .cloud-card .cloud-guest-links a{font-size:14px;min-height:46px}
+.vch-polished .cloud-actions button#cloud-save-name{background:#70f4e2;color:#102531;border-color:#70f4e2;font-weight:800}
+.vch-polished .atlas-workspace .atlas-article{padding:8px!important}
+.vch-polished .atlas-workspace :is(.atlas-control-panel,.atlas-pinned,.atlas-filter-settings,.atlas-category-panel){border-color:var(--vch-border);border-radius:10px;background:#192237}
+.vch-polished .atlas-workspace .atlas-panel-body .atlas-chips button[aria-pressed=true]{border-color:var(--vch-accent);background:#23434b;color:#c3fff5}
+.vch-polished .atlas-workspace .atlas-toolbar .guide-btn{padding:6px 10px;font-size:13px}
+.vch-polished .atlas-workspace .atlas-result button{text-align:left}
+.vch-polished .atlas-workspace .atlas-result small{line-height:1.4}
+.vch-polished .knowledge-list{gap:9px}
+.vch-polished .knowledge-record{padding:13px 15px}
+.vch-polished .knowledge-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.vch-polished .knowledge-name{display:flex;flex-direction:column;gap:4px;min-width:0}.vch-polished .knowledge-name strong{font-size:18px;color:var(--vch-heading);line-height:1.25;overflow-wrap:anywhere}.vch-polished .knowledge-name small{margin:0;color:var(--vch-muted);font-size:13px}
+.vch-polished .knowledge-mark{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:132px;padding:8px 12px;margin:0!important;border:1px solid #76d9cc65;border-radius:9px;background:#213449;color:#b6fff2;cursor:pointer;font-weight:700;font-size:14px;white-space:normal}
+.vch-polished .knowledge-mark input{margin:0;flex:none;accent-color:var(--vch-accent);width:20px;height:20px}
+.vch-polished .knowledge-record.is-done{border-color:#70f4e288}.vch-polished .knowledge-record.is-done .knowledge-mark{background:#254841;border-color:#70f4e288}
+.vch-polished .knowledge-details{border-top:1px solid var(--vch-border);margin-top:10px;padding-top:8px}
+.vch-polished .knowledge-details>summary{font-size:14px;color:var(--vch-accent);font-weight:600;cursor:pointer;padding:5px 0}
+.vch-polished .knowledge-details[open]>summary{margin-bottom:8px}
+.vch-polished .knowledge-progress-panel{background:#172a38;border:1px solid #70f4e255;border-radius:12px;padding:16px;margin:12px 0;display:grid;gap:8px}
+.vch-polished .knowledge-progress-panel strong{font-size:23px;color:var(--vch-accent)}.vch-polished .knowledge-progress-panel progress{width:100%;height:10px;accent-color:var(--vch-accent)}.vch-polished .knowledge-progress-panel p{margin:0;color:var(--vch-muted);font-size:13px}
+.vch-polished .knowledge-controls{gap:10px}.vch-polished .knowledge-controls label{min-width:0}
+.vch-polished .vch-jump-links{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.vch-polished .vch-jump-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;background:#213449;color:#b6fff2;border:1px solid #76d9cc65;border-radius:8px;font-weight:600;font-size:14px}
+.vch-polished .vch-settings-preview{display:grid;gap:8px;background:#172236;border:1px solid var(--vch-border);border-radius:12px;padding:22px;align-self:center;min-width:0}.vch-polished .vch-settings-preview strong{font-size:23px;color:var(--vch-heading)}.vch-polished .vch-settings-preview span{padding:12px;border-radius:8px;background:var(--vch-raised);color:var(--vch-copy);font-size:15px}
+@media(max-width:1000px){.vch-polished .vch-dash-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.vch-polished .vch-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vch-polished .vch-dash-stats>a{padding:12px}.vch-polished .vch-dash-stats>a:last-child:nth-child(odd){grid-column:1/-1}.vch-polished .guide-hero:not(.atlas-page-title) .guide-hero-links a{flex:1 1 120px}.vch-polished .vch-dash-links>a,.vch-polished .vch-dash-links>button{flex:1 1 130px}.vch-polished .knowledge-row{gap:9px}.vch-polished .knowledge-name strong{font-size:16px}.vch-polished .knowledge-mark{min-width:0;padding:8px;font-size:13px}.vch-polished .knowledge-controls{grid-template-columns:1fr}.vch-polished :is(.knowledge-controls,.progress-controls,.vch-plan-form,.cloud-card) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){font-size:16px}.vch-polished .atlas-workspace .atlas-toolbar .guide-btn{font-size:11px;padding:6px 8px}.vch-polished .field-card{min-height:0}.vch-polished .vch-settings-preview{width:100%;padding:15px}}

@@ -416,6 +416,24 @@ async function main(){
     assert.equal(await page.locator('#hub-intro').count(),0);
    }finally{await ctx.close();}
   });
+  await runCase('Visible trophy completion, persistence and remaining filter',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();
+    await page.route('**/assets/cloud-config.json',r=>r.fulfill({json:{enabled:false,firebase:null}}));
+    await page.route('**/data/knowledge/trophies.json',r=>r.fulfill({json:{schema:1,importedAt:'test',license:'test',rows:[{id:'t1',name:'Example Trophy',group:'Bronze',fields:{description:'Example requirement'}},{id:'t2',name:'Another Trophy',group:'Silver',fields:{description:'Another requirement'}}]}}));
+    await page.goto(BASE+'guide-all-trophies.html');
+    const check=page.getByRole('checkbox',{name:'Earned Example Trophy',exact:true});
+    await check.waitFor({state:'visible'});
+    assert.equal(await page.locator('#record-t1 details').evaluate(e=>e.open),false);
+    await check.check();
+    assert.ok((await page.locator('#knowledge-progress-panel').textContent()).includes('1 / 2 Earned'));
+    await page.reload();await check.waitFor({state:'visible'});assert.equal(await check.isChecked(),true);
+    await page.locator('#knowledge-outstanding').check();assert.equal(await check.count(),0);
+    await page.locator('#knowledge-outstanding').uncheck();await check.uncheck();
+    assert.ok((await page.locator('#knowledge-progress-panel').textContent()).includes('0 / 2 Earned'));
+   }finally{await ctx.close();}
+  });
   await runCase('regional midnight and background clock recovery',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},
     timezoneId:'Australia/Sydney',serviceWorkers:'block',reducedMotion:'reduce'});
