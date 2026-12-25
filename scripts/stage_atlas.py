@@ -34,45 +34,6 @@ def normalize(data):
                 raise ValueError('Missing field '+f+' for '+k)
         result.append(row)
     return result
-def enrich_audit(items):
-    """Preserve stable IDs and original coordinates; supplement only as community reports."""
-    audit_path=Path(__file__).resolve().parents[1]/'data'/'atlas'/'location-audit.json'
-    if not audit_path.exists():
-        return 0,0
-    audit=json.loads(audit_path.read_text(encoding='utf-8'))
-    matched=0
-    by_category={}
-    for r in items:
-        by_category.setdefault(r['category'],[]).append(r)
-        a=audit['items'].get(r['key'])
-        if not a or r['name']!=a['name'] or r['category']!=a['category']:
-            continue
-        x,y=a['alternate']
-        if not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and -16384<=v<=16384 for v in (x,y)):
-            continue
-        distance=round(math.hypot(x-r['x'],y-r['y']))
-        if distance>1000:
-            continue
-        r['comparison']={'x':x,'y':y,'distance':distance,'id':a['sourceId'],'description':a['description'],'source':'Open GTA 6 Map','sourceRevision':audit['secondary']}
-        matched+=1
-    added=0
-    keys={r['key'] for r in items}
-    for c in audit['candidates']:
-        category=c['category']
-        x,y=c['x'],c['y']
-        if not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and -16384<=v<=16384 for v in (x,y)):
-            continue
-        existing=by_category.get(category,[])
-        if not existing or any(math.hypot(x-r['x'],y-r['y'])<150 for r in existing):
-            continue
-        k='community-report:'+c['id']
-        if k in keys:
-            continue
-        items.append({'key':k,'name':c['name'],'category':'community-'+category,'categoryName':c['categoryName']+' (Community Reports)','group':'Community Location Reports','x':x,'y':y,'area':c['area'],'near':'','note':c['description'],'source':'openmap','verification':'community_report','lastChecked':None,'communityCandidate':True,'comparisonCategory':category,'sourceId':c['id'],'sourceRevision':audit['secondary']})
-        keys.add(k)
-        added+=1
-    return matched,added
-
 def main():
     path=Path(sys.argv[1])/'data'/'atlas'/'places.json'
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -100,6 +61,8 @@ def main():
         if secondary.get('schema')!=1 or not secondary.get('items'):
             raise ValueError('Missing complete secondary map')
         primary_count=len(items)
+        if secondary.get('input')!=len(secondary['items'])+secondary.get('invalid',0):
+            raise ValueError('Secondary record count mismatch')
         items,audit=reconcile(items,secondary['items'],secondary['source'])
         audit['primaryRecords']=primary_count
         audit['secondaryInput']=secondary['input']

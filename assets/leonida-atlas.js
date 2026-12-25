@@ -158,7 +158,7 @@ function comparison(r){const c=r?.comparison;if(!c||!Number.isFinite(c.x)||!Numb
 function showAccuracy(r){
  compareVisible=false;const info=$('atlas-accuracy-panel');if(!info)return;info.hidden=!r;
  if(!r)return;
- const a=accuracy(r);$('atlas-confidence').textContent=a.name;$('atlas-confidence-note').textContent=a.hint;
+ const a=accuracy(r);$('atlas-confidence').textContent=a.name;$('atlas-confidence-note').textContent=a.hint+(r.edition?' · Reported edition: '+r.edition:'')+(r.hasReferenceScreenshot?' · Reference screenshot available on source page.':'')+(Number.isFinite(r.possibleMatchDistance)?' · Possible related primary pin: '+r.possibleMatchDistance+' m away.':'');
  $('atlas-confidence').dataset.level=r.verification||'unknown';
  const review=window.VCHAtlasVerification,reviewStatus=review?.status(r)||'needs_verification';$('atlas-review-status').dataset.status=reviewStatus;$('atlas-review-status').textContent=review?.labels[reviewStatus]||'Needs Verification';$('atlas-review-link').href='./guide-verification.html?pin='+encodeURIComponent(r.key);
  const source=$('atlas-source-pin');source.hidden=!['gtavimap','gtadb','openmap','gta6help'].includes(r.source);
@@ -166,7 +166,7 @@ function showAccuracy(r){
  const photo=$('atlas-source-photo');let url=null;try{const u=new URL(r.photoUrl||'');if(u.protocol==='https:'&&u.hostname==='gta6help.com'&&u.pathname.startsWith('/images/map/places/'))url=u.href;}catch{}
  photo.hidden=!url;if(url)photo.href=url;
  const c=comparison(r);$('atlas-comparison').hidden=!c;
- if(c){$('atlas-comparison-distance').textContent='Second map position: '+c.distance+' m from this pin. This is a comparison, not a confirmed correction.';$('atlas-comparison-hint').textContent=c.description||'No access directions provided.';$('atlas-comparison-source').href='https://gta6.fbritoferreira.com/l/'+encodeURIComponent(c.id)+'/';$('atlas-comparison-toggle').textContent='Compare Both Positions';$('atlas-comparison-toggle').setAttribute('aria-pressed','false');}
+ if(c){$('atlas-comparison-distance').textContent='Second map position: '+c.distance+' m from this pin. This is a comparison, not a confirmed correction.';$('atlas-comparison-hint').textContent=(c.description||'No access directions provided.')+(c.edition?' · Reported edition: '+c.edition:'')+(c.hasReferenceScreenshot?' · Reference screenshot available on source page.':'');$('atlas-comparison-source').href='https://gta6.fbritoferreira.com/l/'+encodeURIComponent(c.id)+'/';$('atlas-comparison-toggle').textContent='Compare Both Positions';$('atlas-comparison-toggle').setAttribute('aria-pressed','false');}
  $('atlas-location-report').textContent='';$('atlas-report-copy').disabled=false;
 }
 function select(r,center=true){window.VCHMapActivity?.(r,'view');lastMark=null;markError='';closeCluster();selected=r;showAccuracy(r);if(center){const p=point(r);cx=p.x;cy=p.y;scale=Math.max(scale,12);} $('collect-map-selected').textContent=titleCase(r.name)+' · '+titleCase(r.categoryName)+' · '+titleCase(r.area||r.near||'Area Not Specified');$('atlas-focus-pin').hidden=false;$('atlas-details').textContent='Game Coordinates: '+r.x+', '+r.y+' · '+accuracy(r).name+' · Source: '+r.source+(r.questNote?' · '+r.questNote:r.note?' · '+r.note:'');$('atlas-found').hidden=false;$('atlas-share').hidden=false;$('atlas-found').textContent=markLabel(r,found[r.key]===true);paintPins();paintRoute();paintQuickMark();viewChanged();}

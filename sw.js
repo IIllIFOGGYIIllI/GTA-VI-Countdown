@@ -1,5 +1,5 @@
-/* Vice City Hub · PWA v7.6.0 · Multi-page archive, approved material and offline fallback */
-const CACHE='vice-city-hub-v56';
+/* Vice City Hub · PWA v7.6.1 · Multi-page archive, approved material and offline fallback */
+const CACHE='vice-city-hub-v57';
 const CORE=[
   "./",
   "./index.html",
@@ -57,8 +57,8 @@ const CORE=[
   "./guide-map-progress.html",
   "./guide-map-coverage.html",
   "./guide-verification.html",
-  "./assets/atlas-verification.js?v=7.6.0",
-  "./assets/atlas-verification.css?v=7.6.0",
+  "./assets/atlas-verification.js?v=7.6.1",
+  "./assets/atlas-verification.css?v=7.6.1",
   "./guide-collection-targets.html",
   "./guide-backups.html",
   "./guide-knowledge.html",
@@ -78,7 +78,7 @@ const CORE=[
   "./assets/knowledge.js?v=5.0.0",
   "./assets/native-collectibles.js?v=5.0.1",
   "./assets/atlas-icons.js?v=5.7.0",
-  "./assets/leonida-atlas.js?v=7.6.0",
+  "./assets/leonida-atlas.js?v=7.6.1",
   "./assets/atlas-selectors.js?v=6.2.0",
   "./assets/player-progress.js?v=6.3.0",
   "./assets/cloud-core.mjs?v=6.7.1",
@@ -86,7 +86,7 @@ const CORE=[
   "./assets/cloud-account.css?v=6.7.1",
   "./assets/cloud-config.json",
   "./assets/player-progress.css?v=5.8.0",
-  "./assets/leonida-atlas.css?v=7.6.0",
+  "./assets/leonida-atlas.css?v=7.6.1",
   "./assets/knowledge.css?v=5.0.0",
   "./assets/field-guide.css?v=1.0.0",
   "./assets/companion-theme.css?v=5.3.0",

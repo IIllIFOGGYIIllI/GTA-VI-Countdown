@@ -31,6 +31,9 @@ def reconcile(items,secondary,revision):
     keys={p['key'] for p in items}
     report=collections.defaultdict(collections.Counter)
     added=[]
+    claimed=set()
+    # Preserve stable IDs for previously published secondary reports where possible.
+    # A primary record may receive at most one second-source identity match.
     for s in secondary:
         cats=s['categories']
         cat=cats[0]
@@ -53,15 +56,19 @@ def reconcile(items,secondary,revision):
         target=None
         # Ambiguous same-name records must be near the candidate.
         # Distinct named records can be compared over greater distances.
-        if matches and distance(s,matches[0])<=35:
-            target=matches[0]
-        elif len(matches)==1 and distance(s,matches[0])<=1000 and s['kind'] not in ('loot','package','event','safe','meteorite','flamingo','scoop','doubloon','card'):
-            target=matches[0]
-        elif near and distance(s,near[0])<=8 and s['kind'] not in ('card','vehicle','weapon','gang','race','drone'):
-            target=near[0]
-        if target and not s.get('legacy'):
+        # Never merge differently named locations solely because they are near.
+        # Repeated names require a clear nearest match; no many-to-one merging.
+        if matches:
+            d=distance(s,matches[0])
+            gap=distance(s,matches[1])-d if len(matches)>1 else float('inf')
+            if d<=35 and gap>=8:
+                target=matches[0]
+            elif len(matches)==1 and d<=300 and s['kind'] not in ('loot','package','event','safe','meteorite','flamingo','scoop','doubloon','card'):
+                target=matches[0]
+        if target and target['key'] not in claimed and not s.get('legacy'):
+            claimed.add(target['key'])
             d=round(distance(s,target))
-            ref={'x':s['x'],'y':s['y'],'distance':d,'id':s['id'],'description':s['note'],'source':'Open GTA 6 Map','sourceRevision':revision,'matchMethod':'Name' if target['key'] in exact else 'Proximity'}
+            ref={'x':s['x'],'y':s['y'],'distance':d,'id':s['id'],'description':s['note'],'edition':s['edition'],'hasReferenceScreenshot':s['screenshot'],'source':'Open GTA 6 Map','sourceRevision':revision,'matchMethod':'Name'}
             references=target.setdefault('sourceComparisons',[])
             references.append(ref)
             if not target.get('comparison') or (ref['matchMethod']=='Name' and d<target['comparison']['distance']):
@@ -85,6 +92,9 @@ def reconcile(items,secondary,revision):
         rec={'key':key,'name':name,'category':'community-'+cat,'categoryName':label+' (Community Reports)','group':group,'x':s['x'],'y':s['y'],'area':s['area'],'near':'','note':s['note'],'source':'openmap','verification':'community_report','communityCandidate':True,'comparisonCategory':cat,'comparisonCategories':cats,'sourceId':s['id'],'sourceRevision':revision,'edition':s['edition'],'possibleDuplicate':bool(matches or near),'hasReferenceScreenshot':s['screenshot']}
         if target:
             rec['possibleDuplicate']=True
+        if matches:
+            rec['possibleMatchKey']=matches[0]['key']
+            rec['possibleMatchDistance']=round(distance(s,matches[0]))
         added.append(rec)
         stat['additionalReports']+=1
         stat['possibleDuplicates']+=int(rec['possibleDuplicate'])
