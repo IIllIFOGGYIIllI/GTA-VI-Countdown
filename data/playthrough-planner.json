@@ -1,11 +1,13 @@
 {
-  "reviewed": "2026-12-24",
+  "reviewed": "2026-12-25",
   "sources": [
     "https://gtanswers.com/guides/free-and-secret-garages/",
     "https://gtanswers.com/guides/safehouses-and-garages/",
     "https://www.powerpyx.com/gta-6-all-garage-locations/",
     "https://gtanswers.com/guides/missables/",
-    "https://glorydays.gg/guides/missables"
+    "https://glorydays.gg/guides/missables",
+    "https://www.gtafinder.com/gta-6/guides/garages",
+    "https://gtanswers.com/guides/fishing-guide/"
   ],
   "garages": [
     [
@@ -40,7 +42,7 @@
       "Store n' Bolt",
       "Buy",
       "3",
-      "Dubious Provenance",
+      "Available in Chapter 3 after completing or failing Dubious Provenance; a skipped mission can expire. Check the property app.",
       1,
       21000
     ],
@@ -148,7 +150,7 @@
       "Scuttlebutt Drive Garage",
       "Reward",
       "1",
-      "Start Cal's fishing challenges after Feng Shui; complete all five records, then check garage and Phoenix rewards separately.",
+      "As Jason, finish Cal's five fishing records. Speak to Joey at Coastal Auto Care for the Blazin’ Phoenix; check Cal’s separate garage card.",
       1,
       0
     ],
@@ -166,7 +168,7 @@
       "McClane Garage",
       "Reward",
       "Post",
-      "Return to East Hamlet after the story. Original Ganado recovery may depend on choices.",
+      "Return after the final chapter and interact with the garage door. The guide also reports Brian’s 1922 Pistol; confirm vehicle recovery separately.",
       1,
       0
     ],
@@ -184,7 +186,7 @@
       "Shore Court Garage",
       "Bonus",
       "3",
-      "Vintage Vice City Pack reward; verify entitlement.",
+      "Vintage Vice City / Retro pack entitlement. Check your edition or pre-order entitlement; sources differ on packaging.",
       1,
       null
     ],
@@ -403,5 +405,6 @@
       "Outstanding collection goals",
       "Review vehicle wishlist, garage tracker, map collections and completion checklist."
     ]
-  ]
+  ],
+  "priceNote": "List prices total $200,000. BuckMe Gold is reported to reduce them by 20% ($160,000); confirm the actual app quote. 20 garages are listed by PowerPyx, with Scuttlebutt independently documented as a separate fishing reward; total 21 is a guide-derived catalogue, not a verified ownership total."
 }

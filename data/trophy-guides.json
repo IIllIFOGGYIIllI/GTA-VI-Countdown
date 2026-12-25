@@ -170,9 +170,9 @@
         "Open Progress > Stats > 100% Completion after the finale.",
         "Use the Hub's requirement tracker to work through unfinished categories."
       ],
-      "tip": "Prioritise required totals over clearing every map marker.",
+      "tip": "Follow the 35 in-game requirements, not raw map pin counts.",
       "link": "guide-completion.html#completion-master",
-      "source": "https://gtanswers.com/guides/trophies/",
+      "source": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
       "note": ""
     },
     {
@@ -548,9 +548,9 @@
         "Complete an eligible gang operation for each of the nine gangs.",
         "Check Progress > Gangs for missing groups."
       ],
-      "tip": "All 39 operations are relevant to 100%, but one per gang is enough here.",
-      "link": "guide-collectible-map.html",
-      "source": "https://gtanswers.com/guides/trophies/",
+      "tip": "The 39 standard operations count toward 100%; the Ultimate Edition bonus does not. Clear one eligible operation for each of nine gangs for the trophy.",
+      "link": "guide-collectible-map.html?category=illegal-operations",
+      "source": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
       "note": ""
     },
     {
@@ -688,12 +688,12 @@
       "category": "Collection",
       "when": "Chapter 2 · after Daily Driver",
       "steps": [
-        "Open Vice City Real Estate on the in-game phone.",
-        "Purchase its eight garage listings."
+        "Open Vice City Real Estate after Daily Driver.",
+        "Buy all eight app garages; Store n’ Bolt becomes available in Chapter 3."
       ],
-      "tip": "The trophy does not require the other unlockable or entitlement garages.",
-      "link": "guide-properties.html#garage-tracker",
-      "source": "https://gtanswers.com/guides/safehouses-and-garages/",
+      "tip": "The normal combined asking price is $200,000; the reported BuckMe Gold total is $160,000. Reward and edition garages are excluded.",
+      "link": "guide-garages.html",
+      "source": "https://www.powerpyx.com/gta-6-all-garage-locations/",
       "note": ""
     },
     {

@@ -78,7 +78,7 @@
     "completion-master-tracker": {
       "title": "35-Requirement Completion Tracker",
       "warning": "This section reveals named late-game requirements, activities and quantities. It is a manually maintained companion, not a live game-save synchronisation.",
-      "note": "Based on PowerPyx's post-launch 35-requirement checklist. Requirements and amounts may change with patches; confirm against Progress > Stats > 100% Completion.",
+      "note": "The 35 target values were cross-checked against the published PowerPyx completion checklist on 25 December 2026. Use the in-game Progress > Stats > 100% Completion values as authoritative. Map pins are not interchangeable with game identities, gold medals, rewards or completed objectives.",
       "source": {
         "label": "PowerPyx — Complete 100% checklist",
         "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
@@ -105,7 +105,7 @@
           "category": "story",
           "label": "Gang operations cleared",
           "target": 39,
-          "hint": "Loot each operation's key valuables to record a clear.",
+          "hint": "Complete the 39 base-game operations by collecting their required valuables. The Ultimate Edition Illegal Goods Store is a bonus, not a requirement.",
           "unit": "count"
         },
         {
@@ -113,7 +113,7 @@
           "category": "story",
           "label": "Bank robberies completed",
           "target": 22,
-          "hint": "Complete the full bank-job objectives.",
+          "hint": "Finish all 22 bank jobs; large banks also require their vault objective, unlocked via the Chapter 4 optional bank-vault mission.",
           "unit": "count"
         },
         {
@@ -121,7 +121,7 @@
           "category": "story",
           "label": "Payday-loan jobs completed",
           "target": 7,
-          "hint": "Finish all of the tracked payday-loan jobs.",
+          "hint": "Finish all seven jobs after Credit Check in Chapter 3.",
           "unit": "count"
         },
         {
@@ -129,7 +129,7 @@
           "category": "story",
           "label": "Smash-and-grab jobs",
           "target": 34,
-          "hint": "Complete any 34 of the available 35.",
+          "hint": "Complete 34 of 35 qualifying pawn and jewellery robberies; check the backroom objective too.",
           "unit": "count"
         },
         {
@@ -137,7 +137,7 @@
           "category": "story",
           "label": "Store stick-ups",
           "target": 50,
-          "hint": "Record 50 distinct completed stick-ups.",
+          "hint": "Complete 50 distinct eligible locations out of 91.",
           "unit": "count"
         },
         {
@@ -193,7 +193,7 @@
           "category": "explore",
           "label": "Collectible card sets",
           "target": 15,
-          "hint": "Choose any 15 of the 18 full sets.",
+          "hint": "Complete 15 of 18 card sets; duplicate pickups do not add another card identity.",
           "unit": "count"
         },
         {
@@ -201,7 +201,7 @@
           "category": "explore",
           "label": "WAiNK landmarks and locations",
           "target": 100,
-          "hint": "Look for a scan prompt while exploring on foot.",
+          "hint": "Scan 100 of 108 qualifying locations: landmarks, curiosities, sculptures, Peewees billboards and No Flusher tags.",
           "unit": "count"
         },
         {
@@ -217,7 +217,7 @@
           "category": "explore",
           "label": "Magazines, books and comics",
           "target": 30,
-          "hint": "Collect any 30 from the available 34.",
+          "hint": "Count 27 unique reading items and seven book swaps, rather than duplicate pickups.",
           "unit": "count"
         },
         {
@@ -225,7 +225,7 @@
           "category": "explore",
           "label": "Meditation sessions",
           "target": 15,
-          "hint": "Both protagonists can sometimes contribute separately.",
+          "hint": "Complete 15 of 18 protagonist-specific sessions across ten venues. Check the Jason and Lucia entries separately.",
           "unit": "count"
         },
         {
@@ -233,7 +233,7 @@
           "category": "explore",
           "label": "Cocaine flamingos",
           "target": 100,
-          "hint": "Find the qualifying figures; a guide can help distinguish them from decoration.",
+          "hint": "Destroy 100 of the 125 qualifying cocaine flamingos; decorative birds do not count.",
           "unit": "count"
         },
         {
@@ -241,7 +241,7 @@
           "category": "explore",
           "label": "Unique playlists",
           "target": 2,
-          "hint": "Scan the relevant music posters.",
+          "hint": "Complete two unique playlists, not every poster.",
           "unit": "count"
         },
         {
@@ -249,7 +249,7 @@
           "category": "explore",
           "label": "Personal styles discovered",
           "target": 70,
-          "hint": "Styles span different items, including watches and tattoos.",
+          "hint": "Discover 70 of 79 qualifying styles across magazine outfits, tattoos and luxury watches.",
           "unit": "count"
         },
         {
@@ -257,7 +257,7 @@
           "category": "explore",
           "label": "Unique race victories",
           "target": 30,
-          "hint": "You can choose 30 from the available race pool.",
+          "hint": "Win 30 of 40 distinct races.",
           "unit": "count"
         },
         {
@@ -273,7 +273,7 @@
           "category": "explore",
           "label": "Shooting-range gold medals",
           "target": 42,
-          "hint": "All target gold medals in the shooting-range requirements.",
+          "hint": "Record 42 gold medals, not 42 separate venues.",
           "unit": "count"
         },
         {
@@ -313,7 +313,7 @@
           "category": "explore",
           "label": "Drone time trials",
           "target": 42,
-          "hint": "Finish the required trials across their venues.",
+          "hint": "Complete all 42 trials across 14 venues. At each venue beat par in the first two to unlock the third.",
           "unit": "count"
         },
         {
@@ -345,7 +345,7 @@
           "category": "discovery",
           "label": "Vehicle models scanned",
           "target": 200,
-          "hint": "Scan different base models with WAiNK; revisit boats and aircraft.",
+          "hint": "Scan 200 of 277 qualifying base vehicle models; variants and repeat scans are not separate base models.",
           "unit": "count"
         },
         {
@@ -353,7 +353,7 @@
           "category": "discovery",
           "label": "Standard-issue weapons found",
           "target": 50,
-          "hint": "Discover 50 different qualifying weapons.",
+          "hint": "Find 50 of 66 standard-issue weapons, not every unique weapon variant.",
           "unit": "count"
         },
         {
@@ -361,7 +361,7 @@
           "category": "discovery",
           "label": "Animal species studied",
           "target": 100,
-          "hint": "Study with binoculars or other permitted methods; hunting usually isn't needed.",
+          "hint": "Study 100 of 255 qualifying animal entries; separate breeds can count.",
           "unit": "count"
         }
       ]

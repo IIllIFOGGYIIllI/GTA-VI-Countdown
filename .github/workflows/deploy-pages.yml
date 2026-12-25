@@ -113,12 +113,13 @@ jobs:
       - name: Restore last licensed atlas snapshot
         uses: actions/cache@v5
         with:
-          path: dist/data/atlas
-          key: atlas-v1-${{ github.run_id }}
-          restore-keys: atlas-v1-
+          path: dist/data/atlas/places.json
+          key: atlas-v2-${{ github.run_id }}
+          restore-keys: atlas-v2-
       - name: Import native interactive map records
         run: python3 scripts/stage_atlas.py dist
-        continue-on-error: true
+      - name: Validate staged atlas, catalogues and completion targets
+        run: python3 scripts/validate_published_content.py dist
       - name: Download and verify original Vice City archive images
         run: |
           python3 scripts/mirror_history_images.py dist

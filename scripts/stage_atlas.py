@@ -10,6 +10,7 @@ import urllib.request
 from pathlib import Path
 from atlas_reconcile import reconcile
 from atlas_verification import apply_reviews
+from atlas_content import apply_operations
 URL='https://gta6help.com/map/data/places.json'
 MIN=10000
 FALLBACK='https://raw.githubusercontent.com/clientswebynite-blip/gta6-leonida-data/main/data/map/places.csv'
@@ -69,6 +70,8 @@ def main():
         audit['invalidSecondaryRecords']=secondary['invalid']
         audit['sourceRevision']=secondary['source']
         print('Full atlas reconciliation: '+json.dumps(audit['totals'],sort_keys=True))
+        operation_reference=json.loads((Path(__file__).resolve().parents[1]/'data'/'atlas'/'operation-identities.json').read_text(encoding='utf-8'))
+        audit['operationCoverage']=apply_operations(items,operation_reference,secondary['items'])
         ledger=json.loads((Path(__file__).resolve().parents[1]/'data'/'atlas'/'verification-ledger.json').read_text(encoding='utf-8'))
         verification_counts=apply_reviews(items,ledger)
         print('Atlas evidence classification: '+json.dumps(verification_counts,sort_keys=True))
@@ -80,7 +83,7 @@ def main():
     except Exception as exc:
         if path.exists():
             old=json.loads(path.read_text(encoding='utf-8'))
-            if old.get('schema')==1 and old.get('source')==URL and old.get('coverageAudit') and old.get('verificationSummary') and len(old.get('items',[]))>=MIN:
+            if old.get('schema')==1 and old.get('source')==URL and old.get('coverageAudit') and old.get('verificationSummary') and old.get('coverageAudit',{}).get('operationCoverage') and len(old.get('items',[]))>=MIN:
                 print(f'::warning::Using validated map snapshot {old["importedAt"]}: {exc}')
                 return
         raise RuntimeError('No complete map snapshot available') from exc
