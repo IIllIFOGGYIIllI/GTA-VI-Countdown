@@ -246,6 +246,21 @@ async function main(){
     assert.equal(await row.getAttribute('data-effective'),'25');
    }finally{await ctx.close();}
   });
+  await runCase('Required gang operations share progress with reviewed aliases and exclude bonus and uncertain reports',async()=>{
+   const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   try{
+    const page=await ctx.newPage();
+    const row=(key,fields)=>({key,name:key,category:'illegal-operations',categoryName:'Illegal Operations',group:'Crime',x:10,y:20,source:'fixture',verification:'game_files',...fields});
+    const items=[row('op1',{operationRequired:true,operationNumber:1}),row('op2',{operationRequired:true,operationNumber:2}),row('bonus',{operationRequired:false,operationNumber:null}),row('bonus-alias',{communityCandidate:true,category:'community-illegal-operations',operationAliasFor:'bonus'}),row('alias',{communityCandidate:true,category:'community-illegal-operations',operationAliasFor:'op1'}),row('uncertain',{communityCandidate:true,category:'community-illegal-operations'})];
+    await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'test',items}}));
+    await page.addInitScript(()=>localStorage.setItem('vc-leonida-atlas-found-v1',JSON.stringify({alias:true,unrelated:true})));
+    await page.goto(BASE+'guide-completion.html');await page.locator('[data-guide-reveal="completion-master-tracker"]').click();
+    await page.waitForFunction(()=>document.querySelector('[data-req="r03"]')?.closest('.guide-tracker-row').dataset.effective==='1');
+    const result=await page.evaluate(()=>{const a=window.VCHMapProgress;a.mark('bonus-alias',true);a.mark('uncertain',true);const initial=a.count('operations');a.mark('op2',true);const two=a.count('operations');a.mark('op1',false);return {initial,two,final:a.count('operations'),alias:a.read().alias,original:a.read().op1,unrelated:a.read().unrelated,bonus:a.read().bonus};});
+    assert.deepEqual(result,{initial:1,two:2,final:1,alias:false,original:false,unrelated:true,bonus:true});
+    const input=page.locator('[data-req="r03"]');assert.equal(await input.inputValue(),'0');await input.fill('5');assert.equal(await input.locator('..').locator('..').getAttribute('data-effective'),'5');
+   }finally{await ctx.close();}
+  });
   await runCase('Legacy map redirects to the only interactive map',async()=>{
    const ctx=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    try{const page=await ctx.newPage();await page.route('**/data/atlas/places.json',r=>r.fulfill({json:{schema:1,importedAt:'2026-12-19',items:[{key:'card-1',name:'Card 1',group:'Collectibles',category:'card',categoryName:'Cards',x:10,y:20,source:'gtavimap',verification:'game_files'}]}}));await page.goto(BASE+'leonida-map.html');await page.waitForURL('**/guide-collectible-map.html');await page.locator('#collect-map-frame').waitFor({state:'visible'});await page.locator('#atlas-control-panel').evaluate(e=>e.open=true);assert.equal(await page.locator('#collect-map-canvas').isVisible(),true);await page.locator('[data-atlas-layer="collectibles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/1 [Rr]esults/);await page.locator('[data-atlas-layer="vehicles"]').click();assert.match(await page.locator('#collect-map-page').textContent(),/0 [Rr]esults/);await page.locator('[data-atlas-layer="all"]').click();assert.equal(await page.locator('#leonida-map-viewport').count(),0);await page.locator('#atlas-plus').click();await page.locator('#atlas-reset').click();}finally{await ctx.close();}

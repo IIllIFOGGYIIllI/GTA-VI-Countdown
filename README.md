@@ -5,7 +5,7 @@
 [Open Vice City Hub](https://iillifoggyiilli.github.io/Vice-City-Hub/) · [Interactive Map](https://iillifoggyiilli.github.io/Vice-City-Hub/guide-collectible-map.html) · [Report an Issue](https://github.com/IIllIFOGGYIIllI/Vice-City-Hub/issues/new)
 
 ![Development Preview](https://img.shields.io/badge/status-development%20preview-ff1493)
-![Version](https://img.shields.io/badge/version-0.1.0-00ced1)
+![Version](https://img.shields.io/badge/version-0.1.1-00ced1)
 ![License](https://img.shields.io/badge/license-MIT-informational)
 [![Verify Vice City Hub](https://github.com/IIllIFOGGYIIllI/Vice-City-Hub/actions/workflows/quality-check.yml/badge.svg)](https://github.com/IIllIFOGGYIIllI/Vice-City-Hub/actions/workflows/quality-check.yml)
 
@@ -52,7 +52,7 @@ Install from the App Settings page in a supported browser. On iPhone or iPad, us
 
 ## Development status
 
-Current public version: **v0.1.0 — Development Preview**
+Current public version: **v0.1.1 — Development Preview**
 
 - v0.1.x — core reliability, accuracy and bug fixes.
 - v0.2.x onward — incremental functionality and refinement.
@@ -60,6 +60,12 @@ Current public version: **v0.1.0 — Development Preview**
 - v1.0.0 — first stable release, after the core map, progression, content and device compatibility meet release criteria.
 
 Historical version numbers predate the development reset; they are not stable-release milestones. [Archived development history](docs/legacy-development-history.md) is retained for reference.
+
+### Latest development changes — v0.1.1
+
+- Linked marked, reviewed required gang-operation identities to the 100% tracker; bonus and uncertain reports are excluded from its derived total.
+- Linked explicitly reviewed aliases without replacing existing pin keys or coordinates.
+- Strengthened published atlas accounting and coordinate-evidence validation. Source-derived evidence is not independent gameplay confirmation.
 
 ### Release priorities
 

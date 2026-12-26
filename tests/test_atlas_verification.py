@@ -23,3 +23,10 @@ class VerificationTests(unittest.TestCase):
         counts=apply_reviews([p,{'key':'two','x':40,'y':50}],{'schema':1,'records':{'one':ev}})
         self.assertEqual(sum(counts.values()),2)
         self.assertEqual(counts['confirmed'],1)
+
+    def test_invalid_review_coordinates_and_alias_evidence(self):
+        p={'key':'one','x':10,'y':20,'sourceComparisons':[{'distance':8,'matchMethod':'Reviewed Alias'}]}
+        self.assertEqual(review(p)['status'],'cross_referenced')
+        ev={'status':'confirmed','method':'gameplay_evidence','note':'Fixture','evidenceUrl':'https://example.com/evidence','reviewedAt':'2026-12-25','coordinates':[10,20]}
+        for coords in ([float('nan'),20],[True,20],[20000,20]):
+            with self.assertRaises(ValueError): review(p,{**ev,'coordinates':coords})
