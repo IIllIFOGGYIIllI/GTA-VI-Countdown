@@ -1,3 +1,11 @@
+# Development Preview — v0.1.0
+
+The public version has been reset to a pre-1.0 development baseline following the repository rename to `Vice-City-Hub`. Prior release numbers below are historical; no functionality, progress keys or Git history have been reset. The first stable release will be v1.0.0 after core map, data, progression and cross-device reliability have been verified.
+
+New address: https://iillifoggyiilli.github.io/Vice-City-Hub/ . Existing installed apps may need reinstalling at the new address; export or sync progress first. Browser storage keys and Firebase project remain unchanged.
+
+---
+
 
 # Vice City Hub — GTA VI
 
@@ -17,7 +25,7 @@ An independent, spoiler-conscious Grand Theft Auto VI information hub and instal
 
 GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save**.
 
-Website (once GitHub Pages is enabled): https://iillifoggyiilli.github.io/GTA-VI-Countdown/
+Website (once GitHub Pages is enabled): https://iillifoggyiilli.github.io/Vice-City-Hub/
 
 For installation, open the site in a supported browser. Android/desktop may show an Install action; on iPhone/iPad, use Safari **Share → Add to Home Screen**. The first visit requires internet; a successful service-worker installation enables an offline countdown.
 

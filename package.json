@@ -2,7 +2,7 @@
   "name": "vice-city-countdown-qa",
   "private": true,
   "version": "3.1.0",
-  "description": "Chromium readiness smoke tests for the static GTA VI countdown",
+  "description": "Chromium readiness smoke tests for Vice City Hub",
   "scripts": {
     "test:browser": "node tests/browser-readiness.cjs"
   },
