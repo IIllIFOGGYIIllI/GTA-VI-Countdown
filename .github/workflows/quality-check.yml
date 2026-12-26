@@ -16,11 +16,11 @@ jobs:
     steps:
       - name: Check out website
         uses: actions/checkout@v5
-      - name: Validate newsroom and mobile site
+      - name: Validate companion pages, content and regression tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Verify regional launch-day transitions
+      - name: Verify archived regional launch-day transitions
         run: node tests/test_launch.cjs
-      - name: Verify launch-week stage logic and local tools
+      - name: Verify archived launch-week logic and local tools
         run: node tests/test_launch_week.cjs
       - name: Validate JavaScript
         run: |

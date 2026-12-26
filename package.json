@@ -1,7 +1,7 @@
 {
-  "name": "vice-city-countdown-qa",
+  "name": "vice-city-hub-qa",
   "private": true,
-  "version": "3.1.0",
+  "version": "0.1.0",
   "description": "Chromium readiness smoke tests for Vice City Hub",
   "scripts": {
     "test:browser": "node tests/browser-readiness.cjs"
