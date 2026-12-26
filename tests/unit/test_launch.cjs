@@ -1,13 +1,13 @@
 /* Deterministic integration smoke test for the region-aware launch transition.
    No browser, external packages, Rockstar calls or account access required.
-   Run: node tests/test_launch.cjs
+   Run: node tests/unit/test_launch.cjs
 */
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const appSource = fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+const appSource = fs.readFileSync(path.join(__dirname,'../../assets/archive/app.js'),'utf8');
 
 function mount(startEpoch){
   const clock={now:startEpoch};

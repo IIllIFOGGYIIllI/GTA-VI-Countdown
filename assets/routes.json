@@ -66,5 +66,7 @@
   "assets/vice-city-history.css": "assets/archive/vice-city-history.css",
   "assets/vice-city-history.js": "assets/archive/vice-city-history.js",
   "assets/vice-city-skyline.svg": "assets/branding/vice-city-skyline.svg",
-  "assets/vice-city-theme.css": "assets/shared/vice-city-theme.css"
+  "assets/vice-city-theme.css": "assets/shared/vice-city-theme.css",
+  "app.js": "assets/archive/app.js",
+  "styles.css": "assets/shared/styles.css"
 }

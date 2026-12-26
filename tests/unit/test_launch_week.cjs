@@ -1,11 +1,11 @@
 'use strict';
-// v2.5 unit tests — run offline with: node tests/test_launch_week.cjs
+// v2.5 unit tests — run offline with: node tests/unit/test_launch_week.cjs
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const core=require('../assets/archive/launch-week-core.js');
-const routes=require('../pages/routes.json');
-const pagePath=name=>path.join(__dirname,'..',routes[name]);
+const core=require('../../assets/archive/launch-week-core.js');
+const routes=require('../../pages/routes.json');
+const pagePath=name=>path.join(__dirname,'../..',routes[name]);
 
 const minute=60000, hour=60*minute,day=24*hour;
 assert.equal(core.phase(3*day),'normal');
@@ -49,8 +49,8 @@ const kit=fs.readFileSync(pagePath('launch-kit.html'),'utf8');
 const home=fs.readFileSync(pagePath('index.html'),'utf8');
 const guide=fs.readFileSync(pagePath('leonida-files.html'),'utf8');
 const media=fs.readFileSync(pagePath('media.html'),'utf8');
-const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
-const js=fs.readFileSync(path.join(__dirname,'../assets/archive/launch-week.js'),'utf8');
+const sw=fs.readFileSync(path.join(__dirname,'../../sw.js'),'utf8');
+const js=fs.readFileSync(path.join(__dirname,'../../assets/archive/launch-week.js'),'utf8');
 for(const id of [
  'launch-kit','kit-check-items','kit-check-count','kit-check-progress','kit-clear-checklist',
  'kit-preview-count','kit-download-card','kit-copy-share','kit-calendar',

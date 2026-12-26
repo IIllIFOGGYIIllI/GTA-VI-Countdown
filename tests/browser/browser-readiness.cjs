@@ -5,7 +5,7 @@ const {spawn,execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const ROOT=path.resolve(__dirname,'..');
+const ROOT=path.resolve(__dirname,'../..');
 const BASE='http://127.0.0.1:4173/';
 const SITE=path.join(ROOT,'.build','browser-readiness');
 const SHOTS=path.join(ROOT,'browser-screenshots');
@@ -46,7 +46,7 @@ async function runCase(name,fn){
  catch(e){failures.push(name);console.error('FAIL '+name+'\n'+(e.stack||e));}
 }
 async function main(){
- execFileSync('python3',['scripts/build_site.py',SITE],{cwd:ROOT,stdio:'inherit'});
+ execFileSync('python3',['scripts/build/build_site.py',SITE],{cwd:ROOT,stdio:'inherit'});
  const server=spawn('python3',['-m','http.server','4173','--bind','127.0.0.1'],{
   cwd:SITE,stdio:['ignore','ignore','pipe']});
  let browser,serverLog='';

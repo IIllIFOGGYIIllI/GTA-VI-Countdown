@@ -8,7 +8,7 @@ on:
       - main
     paths:
       - '.github/workflows/news-check.yml'
-      - 'scripts/check_news.py'
+      - 'scripts/editorial/check_news.py'
   workflow_dispatch:
 
 permissions:
@@ -27,8 +27,8 @@ jobs:
       - name: Check out the website
         uses: actions/checkout@v5
       - name: Verify spoiler-safe news filters offline
-        run: python3 -m unittest discover -s tests -p 'test_news.py' -v
+        run: python3 -m unittest discover -s tests/unit -p 'test_news.py' -v
       - name: Check Rockstar Newswire without publishing
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/check_news.py
+        run: python3 scripts/editorial/check_news.py

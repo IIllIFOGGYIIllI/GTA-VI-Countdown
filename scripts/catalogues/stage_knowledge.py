@@ -9,8 +9,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
-CONFIG=json.loads((ROOT/'data/knowledge-sources.json').read_text())
+ROOT=Path(__file__).resolve().parents[2]
+CONFIG=json.loads((ROOT/'data/catalogues/knowledge-sources.json').read_text())
 MAX_BYTES=35*1024*1024
 def rows_from(data, expected):
     """Support common list, named-object and envelope shapes without truncation."""
@@ -68,7 +68,7 @@ def normalize(data,expected):
     return rows
 def restore_trophy_names(rows):
     """Restore published names without changing stable progress IDs or source fields."""
-    mapping=json.loads((ROOT/'data/trophy-names.json').read_text(encoding='utf-8'))['names']
+    mapping=json.loads((ROOT/'data/catalogues/trophy-names.json').read_text(encoding='utf-8'))['names']
     def canonical(value):
         return ' '.join(re.sub(r'[^\w]+', ' ', str(value).casefold()).split())
     for row in rows:

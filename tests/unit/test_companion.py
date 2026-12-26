@@ -3,13 +3,13 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts.site_layout import page_routes, source_path
-ROOT = Path(__file__).resolve().parents[1]
+from scripts.build.site_layout import page_routes, source_path
+ROOT = Path(__file__).resolve().parents[2]
 ROUTES = page_routes(ROOT)
 
 class CompanionTests(unittest.TestCase):
     def test_mission_shells_and_spoiler_links(self):
-        entries = json.loads((ROOT/'data/guides-spoilers.json').read_text())['entries']
+        entries = json.loads((ROOT/'data/guides/guides-spoilers.json').read_text())['entries']
         seen = set()
         for chapter in range(2, 6):
             for link in entries[f'chapter-{chapter}-milestones']['links']:

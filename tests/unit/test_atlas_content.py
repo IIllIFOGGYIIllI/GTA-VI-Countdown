@@ -2,8 +2,8 @@ import json
 import sys
 import unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'))
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'scripts'/'atlas'))
 from atlas_content import apply_operations
 class ContentTests(unittest.TestCase):
     def test_reference_has_required_and_bonus_identities(self):

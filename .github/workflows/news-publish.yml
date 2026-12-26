@@ -59,4 +59,4 @@ jobs:
           EDITOR_CATEGORY: ${{ inputs.category }}
           EDITOR_TAG: ${{ inputs.tag }}
           EDITOR_DATE: ${{ inputs.date }}
-        run: python3 scripts/publish_news.py
+        run: python3 scripts/editorial/publish_news.py

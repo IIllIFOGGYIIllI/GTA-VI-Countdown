@@ -17,19 +17,19 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v5
       - name: Validate companion pages, content and regression tests
-        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+        run: python3 -m unittest discover -s tests/unit -p 'test_*.py' -v
       - name: Verify archived regional launch-day transitions
-        run: node tests/test_launch.cjs
+        run: node tests/unit/test_launch.cjs
       - name: Verify archived launch-week logic and local tools
-        run: node tests/test_launch_week.cjs
+        run: node tests/unit/test_launch_week.cjs
       - name: Validate JavaScript
         run: |
-          node --check app.js
+          node --check assets/archive/app.js
           node --check sw.js
           node --check assets/archive/launch-week-core.js
           node --check assets/archive/launch-week.js
       - name: Validate JSON
         run: |
-          python3 -m json.tool data/news.json > /dev/null
-          python3 -m json.tool data/screenshots.json > /dev/null
+          python3 -m json.tool data/editorial/news.json > /dev/null
+          python3 -m json.tool data/editorial/screenshots.json > /dev/null
           python3 -m json.tool manifest.webmanifest > /dev/null

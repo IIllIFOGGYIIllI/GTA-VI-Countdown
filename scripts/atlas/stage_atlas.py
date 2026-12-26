@@ -57,7 +57,7 @@ def main():
                 r['x']=float(r['x'])
                 r['y']=float(r['y'])
             items=normalize({'items':parsed})
-        secondary_path=Path(__file__).resolve().parents[1]/'data'/'atlas'/'secondary-locations.json'
+        secondary_path=Path(__file__).resolve().parents[2]/'data'/'atlas'/'secondary-locations.json'
         secondary=json.loads(secondary_path.read_text(encoding='utf-8'))
         if secondary.get('schema')!=1 or not secondary.get('items'):
             raise ValueError('Missing complete secondary map')
@@ -70,9 +70,9 @@ def main():
         audit['invalidSecondaryRecords']=secondary['invalid']
         audit['sourceRevision']=secondary['source']
         print('Full atlas reconciliation: '+json.dumps(audit['totals'],sort_keys=True))
-        operation_reference=json.loads((Path(__file__).resolve().parents[1]/'data'/'atlas'/'operation-identities.json').read_text(encoding='utf-8'))
+        operation_reference=json.loads((Path(__file__).resolve().parents[2]/'data'/'atlas'/'operation-identities.json').read_text(encoding='utf-8'))
         audit['operationCoverage']=apply_operations(items,operation_reference,secondary['items'])
-        ledger=json.loads((Path(__file__).resolve().parents[1]/'data'/'atlas'/'verification-ledger.json').read_text(encoding='utf-8'))
+        ledger=json.loads((Path(__file__).resolve().parents[2]/'data'/'atlas'/'verification-ledger.json').read_text(encoding='utf-8'))
         verification_counts=apply_reviews(items,ledger)
         print('Atlas evidence classification: '+json.dumps(verification_counts,sort_keys=True))
         doc={'schema':1,'verificationSummary':verification_counts,'importedAt':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'source':URL,'snapshotSource':actual,'coverageAudit':audit,'attribution':'GTA6Help CC BY 4.0; GTAVIMap by jeanropke, Open GTA 6 Map by fbritoferreira CC BY 4.0; GTA VI Landmarks Data CC BY 4.0. Game artwork belongs to its owners.','items':items}

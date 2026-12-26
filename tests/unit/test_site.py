@@ -6,8 +6,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse,unquote
 
-from scripts.site_layout import page_routes, source_path
-ROOT=Path(__file__).resolve().parents[1]
+from scripts.build.site_layout import page_routes, source_path
+ROOT=Path(__file__).resolve().parents[2]
 ROUTES = page_routes(ROOT)
 PAGE_SECTIONS={
     'index.html':{'hub-intro','hub-news','hub-explore'},
@@ -174,9 +174,9 @@ class SiteTests(unittest.TestCase):
             # Each page has one primary h1 outside the optional cinema mode.
             self.assertIn('<h1',self.pages[f])
     def test_news_and_images_are_official_and_unique(self):
-        news=json.loads((ROOT/'data/news.json').read_text(encoding='utf-8'))
-        shots=json.loads((ROOT/'data/screenshots.json').read_text(encoding='utf-8'))
-        guide=json.loads((ROOT/'data/official-guide.json').read_text(encoding='utf-8'))
+        news=json.loads((ROOT/'data/editorial/news.json').read_text(encoding='utf-8'))
+        shots=json.loads((ROOT/'data/editorial/screenshots.json').read_text(encoding='utf-8'))
+        guide=json.loads((ROOT/'data/guides/official-guide.json').read_text(encoding='utf-8'))
         self.assertEqual(len(news['articles']),27)
         self.assertEqual(len(guide['items']),19)
         self.assertEqual(len(shots['items']),138)
@@ -311,7 +311,7 @@ class SiteTests(unittest.TestCase):
     def test_guides_standalone_and_spoiler_data_not_precached(self):
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         source=source_path(ROOT,'assets/guides.js',ROUTES).read_text(encoding='utf-8')
-        data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
+        data=json.loads((ROOT/'data/guides/guides-spoilers.json').read_text(encoding='utf-8'))
         self.assertEqual(data['schema'],2)
         self.assertGreaterEqual(len(data['entries']),11)
         self.assertEqual(len(data['entries']['completion-master-tracker']['requirements']),35)
@@ -363,7 +363,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="./field-guide.html"',self.pages['index.html'])
 
     def test_extended_guides_are_separate_and_spoiler_gated(self):
-        data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
+        data=json.loads((ROOT/'data/guides/guides-spoilers.json').read_text(encoding='utf-8'))
         self.assertEqual(data['schema'],2)
         self.assertGreaterEqual(len(data['entries']),24)
         self.assertEqual(self.pages['guides.html'].count('class="guide-directory-card"'),29)
@@ -389,7 +389,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('vice-city-hub-collectible-plan-v1',source_path(ROOT,'assets/guide-personal.js',ROUTES).read_text(encoding='utf-8'))
 
     def test_individual_missions_and_community_map(self):
-        data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
+        data=json.loads((ROOT/'data/guides/guides-spoilers.json').read_text(encoding='utf-8'))
         for file in PAGE_SECTIONS:
             if not file.startswith('mission-'):continue
             slug=file[len('mission-'):-5]
@@ -479,9 +479,9 @@ class SiteTests(unittest.TestCase):
         self.assertIn('radioImages',script)
 
     def test_history_image_mirroring_is_required_for_publication(self):
-        script=(ROOT/'scripts/mirror_history_images.py').read_text(encoding='utf-8')
+        script=(ROOT/'scripts/media/mirror_history_images.py').read_text(encoding='utf-8')
         flow=(ROOT/'.github/workflows/deploy-pages.yml').read_text(encoding='utf-8')
-        self.assertIn('python3 scripts/mirror_history_images.py dist',flow)
+        self.assertIn('python3 scripts/media/mirror_history_images.py dist',flow)
         self.assertIn('content_kind(data)',script)
         self.assertIn('unresolved = collect(html) + collect(script)',script)
         self.assertIn('image-sources.json',script)
@@ -553,7 +553,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('1920px;height:1080px',css)
         self.assertIn('.is-overlay .scene{background:transparent}',css)
         self.assertIn('prefers-reduced-motion:reduce',css)
-        self.assertIn('python3 scripts/build_site.py dist',workflow)
+        self.assertIn('python3 scripts/build/build_site.py dist',workflow)
         self.assertIn('test -s dist/broadcast/index.html',workflow)
         self.assertTrue((ROOT/'broadcast/index.html').is_file())
         self.assertIn('node --check obs/obs.js',workflow)
@@ -609,9 +609,9 @@ class SiteTests(unittest.TestCase):
     def test_qa_and_deployment_preserved(self):
         w=(ROOT/'.github/workflows/deploy-pages.yml').read_text(encoding='utf-8')
         for file in PAGE_SECTIONS:self.assertIn(file,ROUTES)
-        self.assertIn('python3 scripts/build_site.py dist',w)
+        self.assertIn('python3 scripts/build/build_site.py dist',w)
         self.assertIn('node --check',w)
-        self.assertTrue((ROOT/'tests/browser-readiness.cjs').exists())
+        self.assertTrue((ROOT/'tests/browser/browser-readiness.cjs').exists())
         self.assertTrue(source_path(ROOT,'assets/launch-week.js',ROUTES).read_text(encoding='utf-8').find("if(banner)")>=0)
 
 if __name__=='__main__':

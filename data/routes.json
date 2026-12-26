@@ -1,0 +1,14 @@
+{
+  "data/atlas/location-audit.json": "data/atlas/location-audit.json",
+  "data/atlas/operation-identities.json": "data/atlas/operation-identities.json",
+  "data/atlas/secondary-locations.json": "data/atlas/secondary-locations.json",
+  "data/atlas/verification-ledger.json": "data/atlas/verification-ledger.json",
+  "data/guides-spoilers.json": "data/guides/guides-spoilers.json",
+  "data/knowledge-sources.json": "data/catalogues/knowledge-sources.json",
+  "data/news.json": "data/editorial/news.json",
+  "data/official-guide.json": "data/guides/official-guide.json",
+  "data/playthrough-planner.json": "data/progress/playthrough-planner.json",
+  "data/screenshots.json": "data/editorial/screenshots.json",
+  "data/trophy-guides.json": "data/guides/trophy-guides.json",
+  "data/trophy-names.json": "data/catalogues/trophy-names.json"
+}

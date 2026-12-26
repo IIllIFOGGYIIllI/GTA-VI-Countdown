@@ -153,7 +153,7 @@ def run():
     if not TOKEN or not REPO:
         raise RuntimeError("Requires GITHUB_TOKEN and GITHUB_REPOSITORY")
     feed = fetch_newswire()
-    approved = json.loads(Path("data/news.json").read_text(encoding="utf-8"))
+    approved = json.loads(Path("data/editorial/news.json").read_text(encoding="utf-8"))
     known_urls = {str(x.get("url", "")).rstrip("/") for x in approved.get("articles", [])}
     known_ids = issue_inventory()
     candidates = []

@@ -1,6 +1,6 @@
 # Legacy development history (archived)
 
-This is a historical snapshot of the pre-v0.1.0 README. Earlier version labels, feature descriptions, and configuration instructions are retained for reference and may no longer be current. See the [current README](../README.md) for the active project.
+This is a historical snapshot of the pre-v0.1.0 README. Earlier version labels, feature descriptions, and configuration instructions are retained for reference and may no longer be current. See the [current README](../../README.md) for the active project.
 
 ---
 

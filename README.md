@@ -59,7 +59,7 @@ Current public version: **v0.1.1 — Development Preview**
 - v0.9.x — feature-complete beta and release preparation.
 - v1.0.0 — first stable release, after the core map, progression, content and device compatibility meet release criteria.
 
-Historical version numbers predate the development reset; they are not stable-release milestones. [Archived development history](docs/legacy-development-history.md) is retained for reference.
+Historical version numbers predate the development reset; they are not stable-release milestones. [Archived development history](docs/archive/legacy-development-history.md) is retained for reference.
 
 ### Latest development changes — v0.1.1
 
@@ -77,6 +77,8 @@ Historical version numbers predate the development reset; they are not stable-re
 
 ## Technical overview
 
+See [Repository architecture](docs/development/architecture.md) for the source layout, build contract and test entry points.
+
 The frontend is a static multi-page HTML/CSS/JavaScript application hosted on GitHub Pages. Python scripts stage and validate licensed datasets during publication. Optional Firebase Authentication and Firestore provide account and cloud-sync functionality. No game-save integration is used.
 
 | Path | Purpose |
@@ -86,9 +88,10 @@ The frontend is a static multi-page HTML/CSS/JavaScript application hosted on Gi
 | `pages/routes.json` | Stable public URL to source-file mapping |
 | `assets/` | Feature-grouped JavaScript, CSS, account configuration and branding |
 | `assets/routes.json` | Stable public asset URL to organised source-file mapping |
-| `data/` | Reviewed editorial and reference data; source configuration |
-| `scripts/` | Dataset staging, reconciliation and validation |
-| `tests/` | Python and Node/Playwright regression tests |
+| `data/` | Atlas, catalogues, editorial, guides and progression source datasets |
+| `data/routes.json` | Stable public data URL to source-file mapping |
+| `scripts/` | Feature folders: atlas, build, catalogues, editorial, media and validation |
+| `tests/unit/`, `tests/browser/` | Python/Node regression tests and Playwright browser QA |
 | `manifest.webmanifest`, `sw.js` | App installation and offline caching |
 | `.github/workflows/` | Automated QA, deployment and reviewed news workflows |
 | `firestore.rules` | Account data access rules |
@@ -98,18 +101,18 @@ The frontend is a static multi-page HTML/CSS/JavaScript application hosted on Gi
 Requires Python 3; Node.js is required for browser QA.
 
 ```sh
-python scripts/build_site.py dist
+python scripts/build/build_site.py dist
 python -m http.server 8000 --directory dist
 ```
 
-Edit the HTML source under `pages/`, not the generated `dist/` directory. The build flattens the source pages to their original public filenames; add new source pages to `pages/routes.json`. Asset sources are grouped under `assets/`; their public filenames are unchanged through `assets/routes.json`. Register newly added asset files there. The OBS and broadcast directories remain unchanged. Rebuild after editing.
+Edit the HTML source under `pages/`, not the generated `dist/` directory. The build flattens the source pages to their original public filenames; add new source pages to `pages/routes.json`. Asset sources are grouped under `assets/`; their public filenames are unchanged through `assets/routes.json`. Register newly added asset files there. Data sources are grouped under `data/` and published at their original paths using `data/routes.json`. The OBS and broadcast directories remain unchanged. Rebuild after editing.
 
 Open http://localhost:8000/. Generated map and knowledge snapshots are staged during publication and may be unavailable in a plain checkout. See the [deployment workflow](.github/workflows/deploy-pages.yml) for staging steps and upstream dependencies.
 
 ### Test and publish
 
 ```sh
-python -m unittest discover -s tests -p 'test_*.py' -v
+python -m unittest discover -s tests/unit -p 'test_*.py' -v
 npm install
 npx playwright install chromium
 npm run test:browser
@@ -117,13 +120,13 @@ npm run test:browser
 
 GitHub Pages uses **GitHub Actions**, not direct branch publication. The deployment pipeline verifies the site, runs browser QA, stages source datasets, validates published content and publishes the generated static site. Do not bypass validation to publish incomplete content.
 
-See [Cloud Setup](CLOUD-SETUP.md) for Firebase configuration. Do not change storage keys or cloud project identity as part of cosmetic/version changes. Keep the service-worker cache namespace increasing independently of the public version.
+See [Cloud Setup](docs/accounts/cloud-setup.md) for Firebase configuration. Do not change storage keys or cloud project identity as part of cosmetic/version changes. Keep the service-worker cache namespace increasing independently of the public version.
 
 ## Editorial and data policy
 
-Official news monitoring creates review issues only. Publication requires a human-reviewed headline and summary; the public feed is read from `data/news.json`. Story content is opt-in where supported. See [Spoiler Policy](https://iillifoggyiilli.github.io/Vice-City-Hub/spoilers.html).
+Official news monitoring creates review issues only. Publication requires a human-reviewed headline and summary; the public feed is read from `data/editorial/news.json`. Story content is opt-in where supported. See [Spoiler Policy](https://iillifoggyiilli.github.io/Vice-City-Hub/spoilers.html).
 
-Community map and catalogue sources include GTA6Help, Open GTA 6 Map, GTADB, GTA Town, GTA Atlas and GTA6Gang. See the in-app source credits and [catalogue source configuration](data/knowledge-sources.json) for specific licences and attribution. Source coverage and structural validation do not establish that every record is independently verified in-game.
+Community map and catalogue sources include GTA6Help, Open GTA 6 Map, GTADB, GTA Town, GTA Atlas and GTA6Gang. See the in-app source credits and [catalogue source configuration](data/catalogues/knowledge-sources.json) for specific licences and attribution. Source coverage and structural validation do not establish that every record is independently verified in-game.
 
 ## Feedback
 

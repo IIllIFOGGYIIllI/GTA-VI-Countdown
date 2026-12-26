@@ -1,6 +1,6 @@
 """Offline tests for the spoiler-safe Newswire intake.
 
-Run: python3 -m unittest discover -s tests -p 'test_news.py' -v
+Run: python3 -m unittest discover -s tests/unit -p 'test_news.py' -v
 No Rockstar or GitHub network calls are made.
 """
 import importlib.util
@@ -12,8 +12,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("vice_news_check", ROOT / "scripts" / "check_news.py")
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("vice_news_check", ROOT / "scripts" / "editorial" / "check_news.py")
 news = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(news)
 
@@ -74,9 +74,9 @@ class NewsIntakeTests(unittest.TestCase):
             before = os.getcwd()
             try:
                 os.chdir(directory)
-                Path("data").mkdir()
+                Path("data/editorial").mkdir(parents=True)
                 original = json.dumps({"articles": []})
-                Path("data/news.json").write_text(original, encoding="utf-8")
+                Path("data/editorial/news.json").write_text(original, encoding="utf-8")
                 calls = []
                 def fake_request(url, **kwargs):
                     calls.append((url, kwargs))
@@ -93,7 +93,7 @@ class NewsIntakeTests(unittest.TestCase):
                 self.assertTrue(calls[0][0].endswith("/issues"))
                 self.assertIn("news-review", calls[0][1]["payload"]["labels"])
                 self.assertNotIn("Grand Theft Auto VI Pre-Load Begins", calls[0][1]["payload"]["title"])
-                self.assertEqual(Path("data/news.json").read_text(encoding="utf-8"), original)
+                self.assertEqual(Path("data/editorial/news.json").read_text(encoding="utf-8"), original)
             finally:
                 os.chdir(before)
 

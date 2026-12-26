@@ -2,7 +2,7 @@
 """Manually approved, spoiler-safe news publisher.
 
 This script runs ONLY via workflow_dispatch by an authorized GitHub maintainer.
-It validates an auto-discovered issue before modifying data/news.json.
+It validates an auto-discovered issue before modifying data/editorial/news.json.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from pathlib import Path
 API = "https://api.github.com"
 REPO = os.getenv("GITHUB_REPOSITORY", "")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
-PATH = Path("data/news.json")
+PATH = Path("data/editorial/news.json")
 BANNED = re.compile(r"\b(spoiler|leak|ending|story|plot|mission|character|"
                     r"twist|gameplay|trailer|datamine|footage|secret|"
                     r"character name|easter egg)\b", re.I)

@@ -2,8 +2,8 @@
 import unittest
 from pathlib import Path
 
-from scripts.site_layout import page_routes, source_path
-ROOT = Path(__file__).resolve().parents[1]
+from scripts.build.site_layout import page_routes, source_path
+ROOT = Path(__file__).resolve().parents[2]
 ROUTES = page_routes(ROOT)
 
 class MigrationTests(unittest.TestCase):
