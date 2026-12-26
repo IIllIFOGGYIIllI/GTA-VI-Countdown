@@ -197,7 +197,7 @@ class SiteTests(unittest.TestCase):
             self.assertFalse(item['title'].endswith('.'))
         self.assertEqual(len(urls),len(set(urls)))
     def test_spoiler_gate_never_precaches_opt_in_story(self):
-        guide=(ROOT/'assets/official-guide.js').read_text(encoding='utf-8')
+        guide=source_path(ROOT,'assets/official-guide.js',ROUTES).read_text(encoding='utf-8')
         self.assertIn("if(!toggle||!panel||!grid",guide)
         self.assertIn("panel.hidden",guide)
         self.assertIn("vc-strict-spoilers",guide)
@@ -232,7 +232,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('assets/after-launch.css?v=1.0.1',sw)
     def test_after_launch_hub_keeps_release_and_spoiler_contract(self):
         html=self.pages['after-launch.html']
-        js=(ROOT/'assets/after-launch.js').read_text(encoding='utf-8')
+        js=source_path(ROOT,'assets/after-launch.js',ROUTES).read_text(encoding='utf-8')
         home=self.pages['index.html']
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         self.assertIn('id="after-news-grid"',html)
@@ -280,14 +280,14 @@ class SiteTests(unittest.TestCase):
     def test_one_interactive_map_and_legacy_alias(self):
         legacy=self.pages['leonida-map.html']
         atlas=self.pages['guide-collectible-map.html']
-        source=(ROOT/'assets/site-pages.js').read_text(encoding='utf-8')
+        source=source_path(ROOT,'assets/site-pages.js',ROUTES).read_text(encoding='utf-8')
         self.assertIn("location.replace('./guide-collectible-map.html'+location.search)",source)
         self.assertIn('href="./guide-collectible-map.html"',legacy)
         self.assertNotIn('id="leonida-map-viewport"',legacy)
         self.assertIn('id="collect-map-canvas"',atlas)
         self.assertIn('id="atlas-selection"',atlas)
         self.assertIn('assets/leonida-atlas.js',atlas)
-        self.assertIn('open();', (ROOT/'assets/leonida-atlas.js').read_text(encoding='utf-8'))
+        self.assertIn('open();', source_path(ROOT,'assets/leonida-atlas.js',ROUTES).read_text(encoding='utf-8'))
 
     def test_story_journal_has_spoiler_free_chapter_one_and_is_separate(self):
         journal=self.pages['story-journal.html']
@@ -310,7 +310,7 @@ class SiteTests(unittest.TestCase):
 
     def test_guides_standalone_and_spoiler_data_not_precached(self):
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
-        source=(ROOT/'assets/guides.js').read_text(encoding='utf-8')
+        source=source_path(ROOT,'assets/guides.js',ROUTES).read_text(encoding='utf-8')
         data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
         self.assertEqual(data['schema'],2)
         self.assertGreaterEqual(len(data['entries']),11)
@@ -326,7 +326,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('just-a-scratch',data['entries'])
         self.assertIn('chapter-one-warning',data['entries'])
         self.assertIn('completion-details',data['entries'])
-        self.assertIn('vice-launch-preferences-v1', (ROOT/'assets/site-pages.js').read_text(encoding='utf-8'))
+        self.assertIn('vice-launch-preferences-v1', source_path(ROOT,'assets/site-pages.js',ROUTES).read_text(encoding='utf-8'))
         self.assertIn('vc-strict-spoilers',source)
         self.assertIn('data-guide-reveal',source)
         self.assertIn("cache:'no-store'",source)
@@ -357,7 +357,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-guide-target="animals"',self.pages['guide-completion.html'])
         self.assertIn('id="explore-cars"',self.pages['guide-exploration.html'])
         self.assertIn('id="controls-ui"',self.pages['guide-controls.html'])
-        self.assertIn('vc-guide-targets-v1',(ROOT/'assets/guides.js').read_text(encoding='utf-8'))
+        self.assertIn('vc-guide-targets-v1',source_path(ROOT,'assets/guides.js',ROUTES).read_text(encoding='utf-8'))
 
         self.assertNotIn('impound lot in Hamlet',self.pages['guide-missions.html'].lower())
         self.assertIn('href="./field-guide.html"',self.pages['index.html'])
@@ -386,7 +386,7 @@ class SiteTests(unittest.TestCase):
         collectibles=self.pages['guide-collectibles.html']
         self.assertIn('data-guide-progress-group="collectibles"',collectibles)
         self.assertIn('assets/guide-personal.js?v=4.6.0',collectibles)
-        self.assertIn('vice-city-hub-collectible-plan-v1',(ROOT/'assets/guide-personal.js').read_text(encoding='utf-8'))
+        self.assertIn('vice-city-hub-collectible-plan-v1',source_path(ROOT,'assets/guide-personal.js',ROUTES).read_text(encoding='utf-8'))
 
     def test_individual_missions_and_community_map(self):
         data=json.loads((ROOT/'data/guides-spoilers.json').read_text(encoding='utf-8'))
@@ -414,7 +414,7 @@ class SiteTests(unittest.TestCase):
                        'data-vh-year="2021"','data-vh-year="2026"',
                        'data-vh-station="flash"','data-vh-compare="coast"','id="vh-modern-image"'):
             self.assertIn(marker,page)
-        history=(ROOT/'assets/vice-city-history.js').read_text(encoding='utf-8')
+        history=source_path(ROOT,'assets/vice-city-history.js',ROUTES).read_text(encoding='utf-8')
         self.assertIn('vc-strict-spoilers',history)
         self.assertIn('removeAttribute(\'src\')',history)
         self.assertIn('ViceHistory',history)
@@ -428,7 +428,7 @@ class SiteTests(unittest.TestCase):
 
     def test_expanded_vice_city_archive_and_sources(self):
         html=self.pages['vice-city-history.html']
-        script=(ROOT/'assets/vice-city-history.js').read_text(encoding='utf-8')
+        script=source_path(ROOT,'assets/vice-city-history.js',ROUTES).read_text(encoding='utf-8')
         self.assertEqual(html.count('data-vh-place="'),12)
         self.assertEqual(html.count('data-vh-vehicle="'),12)
         self.assertEqual(html.count('data-vh-gallery-index="'),8)
@@ -472,7 +472,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('data-vh-source="https://www.rockstargames.com/VI/',content)
         for url in re.findall(r'data-image="([^"]+)"',content):
             self.assertTrue(url.startswith('https://'))
-        script=(ROOT/'assets/vice-city-history.js').read_text(encoding='utf-8')
+        script=source_path(ROOT,'assets/vice-city-history.js',ROUTES).read_text(encoding='utf-8')
         self.assertIn('data-vh-open-art',script)
         self.assertIn('hideModernTimeline()',script)
         self.assertIn('if(locked()||!eraImage)return',script)
@@ -492,7 +492,7 @@ class SiteTests(unittest.TestCase):
 
     def test_modern_comparison_has_a_visible_opt_in(self):
         html=self.pages['vice-city-history.html']
-        script=(ROOT/'assets/vice-city-history.js').read_text(encoding='utf-8')
+        script=source_path(ROOT,'assets/vice-city-history.js',ROUTES).read_text(encoding='utf-8')
         self.assertIn('id="vh-compare-reveal-inline"',html)
         self.assertIn('id="vh-preview-overlay"',html)
         self.assertIn("inlineButton?.addEventListener('click',toggleModernComparison)",script)
@@ -501,7 +501,7 @@ class SiteTests(unittest.TestCase):
 
     def test_cinematic_launch_has_no_preview_simulator(self):
         home=self.pages['countdown-archive.html']
-        script=(ROOT/'assets/cinematic-launch.js').read_text(encoding='utf-8')
+        script=source_path(ROOT,'assets/cinematic-launch.js',ROUTES).read_text(encoding='utf-8')
         self.assertNotIn('id="vc-cinema-preview"',home)
         self.assertNotIn('id="vc-cinema-sim-controls"',home)
         self.assertNotIn('id="vc-cinema-restart"',home)
@@ -512,11 +512,11 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('GrandFireworks',script)
         self.assertNotIn('vc-cinema-replay-fireworks',home)
         self.assertIn('            <button id="vc-cinema-reopen"',home)
-        self.assertIn('position:static;', (ROOT/'assets/cinematic-launch.css').read_text(encoding='utf-8'))
+        self.assertIn('position:static;', source_path(ROOT,'assets/cinematic-launch.css',ROUTES).read_text(encoding='utf-8'))
 
     def test_launch_guard_and_midnight_welcome(self):
-        shared=(ROOT/'assets/site-pages.js').read_text(encoding='utf-8')
-        cinema=(ROOT/'assets/cinematic-launch.js').read_text(encoding='utf-8')
+        shared=source_path(ROOT,'assets/site-pages.js',ROUTES).read_text(encoding='utf-8')
+        cinema=source_path(ROOT,'assets/cinematic-launch.js',ROUTES).read_text(encoding='utf-8')
         home=self.pages['countdown-archive.html']
         self.assertIn('isLaunchProtected()',shared)
         self.assertIn("document.body.classList.contains('vc-cinema-open')",shared)
@@ -591,8 +591,8 @@ class SiteTests(unittest.TestCase):
         home=self.pages['countdown-archive.html']
         html=(ROOT/'obs/countdown.html').read_text(encoding='utf-8')
         script=(ROOT/'obs/obs.js').read_text(encoding='utf-8')
-        cinema=(ROOT/'assets/cinematic-launch.js').read_text(encoding='utf-8')
-        css=(ROOT/'assets/cinematic-launch.css').read_text(encoding='utf-8')
+        cinema=source_path(ROOT,'assets/cinematic-launch.js',ROUTES).read_text(encoding='utf-8')
+        css=source_path(ROOT,'assets/cinematic-launch.css',ROUTES).read_text(encoding='utf-8')
         sw=(ROOT/'sw.js').read_text(encoding='utf-8')
         workflow=(ROOT/'.github/workflows/deploy-pages.yml').read_text(encoding='utf-8')
         for content in (home,html,script,cinema,css,sw,workflow):
@@ -612,7 +612,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('python3 scripts/build_site.py dist',w)
         self.assertIn('node --check',w)
         self.assertTrue((ROOT/'tests/browser-readiness.cjs').exists())
-        self.assertTrue((ROOT/'assets/launch-week.js').read_text(encoding='utf-8').find("if(banner)")>=0)
+        self.assertTrue(source_path(ROOT,'assets/launch-week.js',ROUTES).read_text(encoding='utf-8').find("if(banner)")>=0)
 
 if __name__=='__main__':
     unittest.main()

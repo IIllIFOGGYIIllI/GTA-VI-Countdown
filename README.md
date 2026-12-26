@@ -84,7 +84,8 @@ The frontend is a static multi-page HTML/CSS/JavaScript application hosted on Gi
 | `index.html` | Home page |
 | `pages/` | Organised source pages (map, progress, guides, missions, catalogues, account, news, archive and legal) |
 | `pages/routes.json` | Stable public URL to source-file mapping |
-| `assets/` | Map engine, styles, account integration and progress logic |
+| `assets/` | Feature-grouped JavaScript, CSS, account configuration and branding |
+| `assets/routes.json` | Stable public asset URL to organised source-file mapping |
 | `data/` | Reviewed editorial and reference data; source configuration |
 | `scripts/` | Dataset staging, reconciliation and validation |
 | `tests/` | Python and Node/Playwright regression tests |
@@ -101,7 +102,7 @@ python scripts/build_site.py dist
 python -m http.server 8000 --directory dist
 ```
 
-Edit the HTML source under `pages/`, not the generated `dist/` directory. The build flattens the source pages to their original public filenames; add new source pages to `pages/routes.json`. The OBS and broadcast directories remain unchanged. Rebuild after editing.
+Edit the HTML source under `pages/`, not the generated `dist/` directory. The build flattens the source pages to their original public filenames; add new source pages to `pages/routes.json`. Asset sources are grouped under `assets/`; their public filenames are unchanged through `assets/routes.json`. Register newly added asset files there. The OBS and broadcast directories remain unchanged. Rebuild after editing.
 
 Open http://localhost:8000/. Generated map and knowledge snapshots are staged during publication and may be unavailable in a plain checkout. See the [deployment workflow](.github/workflows/deploy-pages.yml) for staging steps and upstream dependencies.
 

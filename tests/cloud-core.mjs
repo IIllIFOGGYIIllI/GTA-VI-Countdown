@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {diff,apply,parse,serialize,STORES,capture,writeSnapshot} from '../assets/cloud-core.mjs';
+import {diff,apply,parse,serialize,STORES,capture,writeSnapshot} from '../assets/account/cloud-core.mjs';
 const k=STORES[0],cat=STORES[1];
 const base={[k]:{a:true,b:true},[cat]:{trophies:{one:true}}};
 const phone={[k]:{a:true,b:true,c:true},[cat]:{trophies:{one:true}}};

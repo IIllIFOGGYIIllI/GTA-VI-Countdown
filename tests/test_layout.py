@@ -5,12 +5,13 @@ from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from site_layout import page_routes
+from site_layout import page_routes, asset_routes
 from build_site import build
 
 class LayoutTests(unittest.TestCase):
     def test_public_routes_and_source_bytes(self):
         routes = page_routes(ROOT)
+        assets = asset_routes(ROOT)
         self.assertIn("guide-collectible-map.html", routes)
         self.assertIn("guide-completion.html", routes)
         self.assertIn("login.html", routes)
@@ -23,6 +24,10 @@ class LayoutTests(unittest.TestCase):
                 self.assertEqual((out / route).read_bytes(), (ROOT / src).read_bytes(), route)
             for name in ("manifest.webmanifest", "sw.js", "obs/countdown.html", "broadcast/index.html"):
                 self.assertEqual((out / name).read_bytes(), (ROOT / name).read_bytes(), name)
+            self.assertEqual({p.relative_to(out).as_posix() for p in (out / "assets").rglob("*") if p.is_file()}, set(assets))
+            for route, src in assets.items():
+                self.assertEqual((out / route).read_bytes(), (ROOT / src).read_bytes(), route)
+            self.assertFalse((out / "assets/routes.json").exists())
             self.assertFalse((out / "pages").exists())
             self.assertFalse((out / "tests").exists())
 

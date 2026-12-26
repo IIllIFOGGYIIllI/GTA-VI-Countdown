@@ -31,41 +31,41 @@ jobs:
           node tests/test_launch.cjs
           node tests/test_launch_week.cjs
           node --check app.js
-          node --check assets/cinematic-launch.js
-          node --check assets/leonida-map.js
-          node --check assets/guides.js
-          node --check assets/guide-library.js
-          node --check assets/companion.js
-          node --check assets/player-progress.js
-          node --check assets/player-dashboard.js
-          node --check assets/acquisition-planner.js
-          node --check assets/playthrough-planner.js
-          node --check assets/cloud-sync.mjs
-          node --check assets/cloud-core.mjs
+          node --check assets/archive/cinematic-launch.js
+          node --check assets/map/leonida-map.js
+          node --check assets/guides/guides.js
+          node --check assets/guides/guide-library.js
+          node --check assets/progress/companion.js
+          node --check assets/progress/player-progress.js
+          node --check assets/progress/player-dashboard.js
+          node --check assets/progress/acquisition-planner.js
+          node --check assets/progress/playthrough-planner.js
+          node --check assets/account/cloud-sync.mjs
+          node --check assets/account/cloud-core.mjs
           node tests/cloud-core.mjs
-          node --check assets/knowledge.js
-          node --check assets/native-collectibles.js
-          node --check assets/no-flushers.js
-          node --check assets/atlas-icons.js
-          node --check assets/leonida-atlas.js
-          node --check assets/atlas-selectors.js
-          node --check assets/guide-personal.js
-          node --check assets/guides-tracker.js
-          node --check assets/hub-home.js
-          node --check assets/player-hub.js
-          node --check assets/after-launch.js
+          node --check assets/guides/knowledge.js
+          node --check assets/map/native-collectibles.js
+          node --check assets/guides/no-flushers.js
+          node --check assets/map/atlas-icons.js
+          node --check assets/map/leonida-atlas.js
+          node --check assets/map/atlas-selectors.js
+          node --check assets/progress/guide-personal.js
+          node --check assets/progress/guides-tracker.js
+          node --check assets/shared/hub-home.js
+          node --check assets/progress/player-hub.js
+          node --check assets/archive/after-launch.js
           node --check sw.js
-          node --check assets/official-guide.js
-          node --check assets/site-pages.js
-          node --check assets/session-tracker.js
-          node --check assets/atlas-verification.js
-          node --check assets/launch-week-core.js
-          node --check assets/launch-week.js
-          node --check assets/region-clock.js
-          node --check assets/news.js
-          node --check assets/media.js
-          node --check assets/install.js
-          node --check assets/vice-city-history.js
+          node --check assets/guides/official-guide.js
+          node --check assets/shared/site-pages.js
+          node --check assets/progress/session-tracker.js
+          node --check assets/map/atlas-verification.js
+          node --check assets/archive/launch-week-core.js
+          node --check assets/archive/launch-week.js
+          node --check assets/archive/region-clock.js
+          node --check assets/news/news.js
+          node --check assets/archive/media.js
+          node --check assets/shared/install.js
+          node --check assets/archive/vice-city-history.js
           node --check tests/browser-readiness.cjs
           node --check obs/obs.js
           python3 -m json.tool data/news.json > /dev/null

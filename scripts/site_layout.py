@@ -24,7 +24,28 @@ def page_routes(root):
         raise ValueError("Unexpected HTML file in repository root")
     return routes
 
+def asset_routes(root):
+    root = Path(root)
+    routes = json.loads((root / "assets/routes.json").read_text(encoding="utf-8"))
+    if not isinstance(routes, dict) or not routes:
+        raise ValueError("Invalid asset route manifest")
+    sources = set()
+    for route, source in routes.items():
+        r, p = Path(route), Path(source)
+        if len(r.parts) != 2 or r.parts[0] != "assets" or r.name == "routes.json" or len(p.parts) != 3 or p.parts[0] != "assets" or p.name != r.name or ".." in p.parts or p.is_absolute():
+            raise ValueError("Invalid asset mapping: " + str(route))
+        if source in sources or not (root / p).is_file():
+            raise ValueError("Duplicate or missing asset source: " + source)
+        sources.add(source)
+    actual = {p.relative_to(root).as_posix() for p in (root / "assets").rglob("*") if p.is_file() and p.name != "routes.json"}
+    if actual != sources:
+        raise ValueError("Unregistered or missing organised asset")
+    return routes
+
 def source_path(root, route, routes=None):
     root = Path(root)
     routes = page_routes(root) if routes is None else routes
-    return root / routes.get(str(route), str(route))
+    route = str(route)
+    if route.startswith("assets/"):
+        return root / asset_routes(root).get(route, route)
+    return root / routes.get(route, route)

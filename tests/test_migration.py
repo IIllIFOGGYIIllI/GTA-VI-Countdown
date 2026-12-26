@@ -19,5 +19,5 @@ class MigrationTests(unittest.TestCase):
         self.assertRegex(version, r"^\d+\.\d+\.\d+(?:-[a-z0-9.]+)?$")
         for path in ("app.html", "login.html"):
             self.assertIn(f'name="app-version" content="{version}"', source_path(ROOT,path,ROUTES).read_text(encoding="utf-8"))
-        self.assertIn(f"Vice City Hub · v{version}", (ROOT / "assets/site-pages.js").read_text(encoding="utf-8"))
+        self.assertIn(f"Vice City Hub · v{version}", source_path(ROOT,"assets/site-pages.js",ROUTES).read_text(encoding="utf-8"))
         self.assertIn(f"PWA v{version}", (ROOT / "sw.js").read_text(encoding="utf-8"))

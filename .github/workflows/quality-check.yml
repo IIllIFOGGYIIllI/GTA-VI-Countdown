@@ -26,8 +26,8 @@ jobs:
         run: |
           node --check app.js
           node --check sw.js
-          node --check assets/launch-week-core.js
-          node --check assets/launch-week.js
+          node --check assets/archive/launch-week-core.js
+          node --check assets/archive/launch-week.js
       - name: Validate JSON
         run: |
           python3 -m json.tool data/news.json > /dev/null
