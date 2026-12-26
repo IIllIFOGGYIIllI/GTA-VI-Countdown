@@ -2,6 +2,7 @@ import importlib.util
 import json
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('knowledge',ROOT/'scripts/stage_knowledge.py')
 kb=importlib.util.module_from_spec(spec)
@@ -37,7 +38,10 @@ class KnowledgeTests(unittest.TestCase):
         for guide in guides:
             self.assertTrue(guide['steps'] and guide['tip'] and guide['when'])
             self.assertTrue(guide['source'].startswith('https://'))
-            self.assertTrue((ROOT/guide['link'].split('#')[0]).is_file())
+            with self.subTest(trophy=guide['name'], link=guide['link']):
+                destination=urlparse(guide['link'])
+                self.assertFalse(destination.scheme or destination.netloc, 'Expected a local guide URL')
+                self.assertTrue(destination.path and (ROOT/destination.path).is_file(), 'Missing guide destination: '+guide['link'])
         hidden=json.loads((ROOT/'data/trophy-names.json').read_text())['names']
         self.assertTrue({entry['name'] for entry in hidden.values()} <= {g['name'] for g in guides})
         self.assertIn('./data/trophy-guides.json',(ROOT/'sw.js').read_text())
