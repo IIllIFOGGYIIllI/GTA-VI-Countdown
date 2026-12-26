@@ -6,7 +6,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse,unquote
 
+from scripts.site_layout import page_routes, source_path
 ROOT=Path(__file__).resolve().parents[1]
+ROUTES = page_routes(ROOT)
 PAGE_SECTIONS={
     'index.html':{'hub-intro','hub-news','hub-explore'},
     'countdown-archive.html':{'countdown','launch-hub','after-home'},
@@ -119,7 +121,7 @@ class Inspect(HTMLParser):
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages={file:(ROOT/file).read_text(encoding='utf-8') for file in PAGE_SECTIONS}
+        cls.pages={file:source_path(ROOT,file,ROUTES).read_text(encoding='utf-8') for file in PAGE_SECTIONS}
         cls.parsed={}
         for f,t in cls.pages.items():
             p=Inspect();p.feed(t);cls.parsed[f]=p
@@ -158,14 +160,14 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue(local.startswith('./') or local.startswith('/'))
                 if local.startswith('/'):continue
                 base=local[2:].split('#')[0]
-                self.assertTrue(base=='' or (ROOT/base).exists(),(file,link))
+                self.assertTrue(base=='' or source_path(ROOT,base,ROUTES).exists(),(file,link))
             for asset in re.findall(r'(?:src|href)="(\./(?:assets|data|preview)/[^"]+)"',content):
                 local=urlparse(asset).path[2:]
                 if local.startswith('assets/posters/'):
                     # Generated at Pages deploy time and backed by an exact public mirror.
                     self.assertIn('data-fallback="https://leonidainteractive.com/img/media/',content)
                     continue
-                self.assertTrue((ROOT/local).exists(),(file,asset))
+                self.assertTrue(source_path(ROOT,local,ROUTES).exists(),(file,asset))
     def test_clean_heading_punctuation_and_unique_h1(self):
         for f,p in self.parsed.items():
             for heading in p.headings:self.assertFalse(heading.strip().endswith('.'),(f,heading))
@@ -551,7 +553,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('1920px;height:1080px',css)
         self.assertIn('.is-overlay .scene{background:transparent}',css)
         self.assertIn('prefers-reduced-motion:reduce',css)
-        self.assertIn('cp -R assets data obs broadcast dist/',workflow)
+        self.assertIn('python3 scripts/build_site.py dist',workflow)
         self.assertIn('test -s dist/broadcast/index.html',workflow)
         self.assertTrue((ROOT/'broadcast/index.html').is_file())
         self.assertIn('node --check obs/obs.js',workflow)
@@ -606,7 +608,8 @@ class SiteTests(unittest.TestCase):
 
     def test_qa_and_deployment_preserved(self):
         w=(ROOT/'.github/workflows/deploy-pages.yml').read_text(encoding='utf-8')
-        for file in PAGE_SECTIONS:self.assertIn(file,w)
+        for file in PAGE_SECTIONS:self.assertIn(file,ROUTES)
+        self.assertIn('python3 scripts/build_site.py dist',w)
         self.assertIn('node --check',w)
         self.assertTrue((ROOT/'tests/browser-readiness.cjs').exists())
         self.assertTrue((ROOT/'assets/launch-week.js').read_text(encoding='utf-8').find("if(banner)")>=0)

@@ -3,7 +3,9 @@ import json
 import unittest
 from pathlib import Path
 from urllib.parse import urlparse
+from scripts.site_layout import page_routes, source_path
 ROOT=Path(__file__).resolve().parents[1]
+ROUTES = page_routes(ROOT)
 spec=importlib.util.spec_from_file_location('knowledge',ROOT/'scripts/stage_knowledge.py')
 kb=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(kb)
@@ -41,7 +43,7 @@ class KnowledgeTests(unittest.TestCase):
             with self.subTest(trophy=guide['name'], link=guide['link']):
                 destination=urlparse(guide['link'])
                 self.assertFalse(destination.scheme or destination.netloc, 'Expected a local guide URL')
-                self.assertTrue(destination.path and (ROOT/destination.path).is_file(), 'Missing guide destination: '+guide['link'])
+                self.assertTrue(destination.path and source_path(ROOT,destination.path,ROUTES).is_file(), 'Missing guide destination: '+guide['link'])
         hidden=json.loads((ROOT/'data/trophy-names.json').read_text())['names']
         self.assertTrue({entry['name'] for entry in hidden.values()} <= {g['name'] for g in guides})
         self.assertIn('./data/trophy-guides.json',(ROOT/'sw.js').read_text())
@@ -52,10 +54,10 @@ class KnowledgeTests(unittest.TestCase):
         deploy=(ROOT/'.github/workflows/deploy-pages.yml').read_text()
         for key,item in config.items():
             filename=item['slug']+'.html'
-            html=(ROOT/filename).read_text()
+            html=source_path(ROOT,filename,ROUTES).read_text()
             self.assertIn('data-catalogue="'+key+'"',html)
             self.assertIn('id="knowledge-panel" hidden',html)
             self.assertIn('./'+filename,sw)
-            self.assertIn(filename,deploy)
+            self.assertIn(filename,ROUTES)
         self.assertIn("url.pathname.includes('/data/knowledge/')",sw)
         self.assertIn('stage_knowledge.py dist',deploy)

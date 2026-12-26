@@ -4,6 +4,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const core=require('../assets/launch-week-core.js');
+const routes=require('../pages/routes.json');
+const pagePath=name=>path.join(__dirname,'..',routes[name]);
 
 const minute=60000, hour=60*minute,day=24*hour;
 assert.equal(core.phase(3*day),'normal');
@@ -43,10 +45,10 @@ assert.equal(core.calendarUTC(SydneyRelease),'20261118T130000Z');
 assert.throws(()=>core.buildCalendar(NaN,'Australia/Sydney'),/Release time missing/);
 assert.ok(core.buildCalendar(SydneyRelease,'New\nLocation').includes('New Location'));
 
-const kit=fs.readFileSync(path.join(__dirname,'../launch-kit.html'),'utf8');
-const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-const guide=fs.readFileSync(path.join(__dirname,'../leonida-files.html'),'utf8');
-const media=fs.readFileSync(path.join(__dirname,'../media.html'),'utf8');
+const kit=fs.readFileSync(pagePath('launch-kit.html'),'utf8');
+const home=fs.readFileSync(pagePath('index.html'),'utf8');
+const guide=fs.readFileSync(pagePath('leonida-files.html'),'utf8');
+const media=fs.readFileSync(pagePath('media.html'),'utf8');
 const sw=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 const js=fs.readFileSync(path.join(__dirname,'../assets/launch-week.js'),'utf8');
 for(const id of [

@@ -1,12 +1,13 @@
 /* Vice City Hub v4.6 — responsive, isolation, spoiler, PWA and midnight QA. */
 'use strict';
 const {chromium}=require('playwright');
-const {spawn}=require('node:child_process');
+const {spawn,execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
 const BASE='http://127.0.0.1:4173/';
+const SITE=path.join(ROOT,'.build','browser-readiness');
 const SHOTS=path.join(ROOT,'browser-screenshots');
 fs.mkdirSync(SHOTS,{recursive:true});
 async function ready(){
@@ -45,8 +46,9 @@ async function runCase(name,fn){
  catch(e){failures.push(name);console.error('FAIL '+name+'\n'+(e.stack||e));}
 }
 async function main(){
+ execFileSync('python3',['scripts/build_site.py',SITE],{cwd:ROOT,stdio:'inherit'});
  const server=spawn('python3',['-m','http.server','4173','--bind','127.0.0.1'],{
-  cwd:ROOT,stdio:['ignore','ignore','pipe']});
+  cwd:SITE,stdio:['ignore','ignore','pipe']});
  let browser,serverLog='';
  server.stderr.on('data',chunk=>{serverLog+=String(chunk).slice(0,600)});
  try{
@@ -202,7 +204,7 @@ async function main(){
   });
   await runCase('Remaining public website pages at mobile and desktop widths',async()=>{
    const covered=new Set(routes.map(([file])=>file));covered.add('leonida-map.html');
-   const remaining=fs.readdirSync(ROOT).filter(file=>file.endsWith('.html')&&!covered.has(file));
+   const remaining=fs.readdirSync(SITE).filter(file=>file.endsWith('.html')&&!covered.has(file));
    for(const width of [375,1366]){
     const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});
     try{

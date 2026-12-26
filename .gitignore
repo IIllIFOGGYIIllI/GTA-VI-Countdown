@@ -1,0 +1,6 @@
+/dist/
+/.build/
+/node_modules/
+/browser-screenshots/
+__pycache__/
+*.py[cod]

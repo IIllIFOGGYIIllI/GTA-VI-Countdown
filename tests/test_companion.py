@@ -3,7 +3,9 @@ import re
 import unittest
 from pathlib import Path
 
+from scripts.site_layout import page_routes, source_path
 ROOT = Path(__file__).resolve().parents[1]
+ROUTES = page_routes(ROOT)
 
 class CompanionTests(unittest.TestCase):
     def test_mission_shells_and_spoiler_links(self):
@@ -13,7 +15,7 @@ class CompanionTests(unittest.TestCase):
             for link in entries[f'chapter-{chapter}-milestones']['links']:
                 path = link['url'][2:]
                 self.assertRegex(path, r'^mission-ch[2-5]-\d{2}\.html$')
-                html = (ROOT/path).read_text()
+                html = source_path(ROOT,path,ROUTES).read_text()
                 self.assertNotIn(link['label'], html)
                 self.assertIn('id="mission-steps" hidden', html)
                 key = re.search(r'data-guide-reveal="([^"]+)"', html).group(1)
@@ -26,9 +28,9 @@ class CompanionTests(unittest.TestCase):
         deploy = (ROOT/'.github/workflows/deploy-pages.yml').read_text()
         for path in seen | {'guide-progress.html','guide-vehicles.html','guide-weapons.html','guide-missables.html'}:
             self.assertIn('./'+path, worker)
-            self.assertIn(path, deploy)
+            self.assertIn(path, ROUTES)
     def test_new_planner_fields(self):
-        html = (ROOT/'guide-progress.html').read_text()
+        html = source_path(ROOT,'guide-progress.html',ROUTES).read_text()
         self.assertEqual(html.count('data-companion-count='), 12)
         self.assertEqual(html.count('data-companion-check="trophy-'), 11)
         self.assertIn('id="companion-export"', html)

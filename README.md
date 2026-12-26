@@ -81,7 +81,9 @@ The frontend is a static multi-page HTML/CSS/JavaScript application hosted on Gi
 
 | Path | Purpose |
 | --- | --- |
-| `index.html`, `guide-*.html` | Companion pages and player tools |
+| `index.html` | Home page |
+| `pages/` | Organised source pages (map, progress, guides, missions, catalogues, account, news, archive and legal) |
+| `pages/routes.json` | Stable public URL to source-file mapping |
 | `assets/` | Map engine, styles, account integration and progress logic |
 | `data/` | Reviewed editorial and reference data; source configuration |
 | `scripts/` | Dataset staging, reconciliation and validation |
@@ -95,8 +97,11 @@ The frontend is a static multi-page HTML/CSS/JavaScript application hosted on Gi
 Requires Python 3; Node.js is required for browser QA.
 
 ```sh
-python -m http.server 8000
+python scripts/build_site.py dist
+python -m http.server 8000 --directory dist
 ```
+
+Edit the HTML source under `pages/`, not the generated `dist/` directory. The build flattens the source pages to their original public filenames; add new source pages to `pages/routes.json`. The OBS and broadcast directories remain unchanged. Rebuild after editing.
 
 Open http://localhost:8000/. Generated map and knowledge snapshots are staged during publication and may be unavailable in a plain checkout. See the [deployment workflow](.github/workflows/deploy-pages.yml) for staging steps and upstream dependencies.
 
